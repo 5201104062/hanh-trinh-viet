@@ -1,0 +1,145 @@
+[
+  {
+    "id": "hue-3n2d",
+    "ten": "Huế: cố đô bên dòng Hương",
+    "vung": "trung",
+    "khuVuc": "Miền Trung",
+    "diemDen": "Huế",
+    "tinh": "TP. Huế",
+    "viDo": 16.46,
+    "soNgay": 3,
+    "soDem": 2,
+    "gia": 3190000,
+    "giaKhachSan": 1200000,
+    "giaXe": 400000,
+    "moTa": "Ba ngày đi chậm ở cố đô: dạo Đại Nội, thăm lăng tẩm các vua Nguyễn, nghe ca Huế trên sông Hương và thử những món ăn làm nên tên tuổi ẩm thực Huế.",
+    "noiBat": ["Quần thể di tích Cố đô Huế, di sản văn hóa thế giới", "Nghe ca Huế trên thuyền rồng sông Hương", "Bún bò, cơm hến, bánh bèo đúng vị Huế"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Đại Nội và chùa Thiên Mụ", "hoatDong": "Tham quan Hoàng thành, Tử Cấm Thành; chiều đi thuyền trên sông Hương tới chùa Thiên Mụ. Tối nghe ca Huế trên thuyền."},
+      {"ngay": 2, "tieuDe": "Lăng tẩm các vua Nguyễn", "hoatDong": "Thăm lăng Minh Mạng, lăng Khải Định, lăng Tự Đức. Chiều ghé làng hương Thủy Xuân."},
+      {"ngay": 3, "tieuDe": "Chợ Đông Ba và ẩm thực Huế", "hoatDong": "Dạo chợ Đông Ba, học làm bánh bèo, bánh lọc. Trưa kết thúc chương trình."}
+    ],
+    "loaiHinh": ["van-hoa", "am-thuc"],
+    "muaDep": [1, 2, 3, 4],
+    "anh": ["images/tours/hue-3n2d-1.webp", "images/tours/hue-3n2d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Supanut Arunoprayote", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Gate_in_Imperial_City,_Hu%E1%BA%BF_(III).jpg", "moTa": "Một cổng trong Hoàng thành Huế"},
+      {"tacGia": "Vyacheslav Argenberg", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Vietnam,_Hue,_Imperial_City_of_Hue,_Moat.jpg", "moTa": "Hào nước quanh Hoàng thành Huế"}
+    ],
+    "nguoiDang": "Khánh Nguyên"
+  },
+  {
+    "id": "da-nang-3n2d",
+    "ten": "Đà Nẵng: biển xanh và bán đảo Sơn Trà",
+    "vung": "trung",
+    "khuVuc": "Miền Trung",
+    "diemDen": "Đà Nẵng",
+    "tinh": "TP. Đà Nẵng",
+    "viDo": 16.05,
+    "soNgay": 3,
+    "soDem": 2,
+    "gia": 3490000,
+    "giaKhachSan": 1500000,
+    "giaXe": 450000,
+    "moTa": "Thành phố biển trẻ trung với bãi Mỹ Khê, bán đảo Sơn Trà, Ngũ Hành Sơn và những cây cầu bắc qua sông Hàn.",
+    "noiBat": ["Tắm biển Mỹ Khê", "Ngắm toàn cảnh thành phố từ bán đảo Sơn Trà", "Xem cầu Rồng phun lửa vào tối cuối tuần"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Biển Mỹ Khê và sông Hàn", "hoatDong": "Nhận phòng, tắm biển Mỹ Khê. Tối dạo cầu Rồng, cầu Tình Yêu bên sông Hàn."},
+      {"ngay": 2, "tieuDe": "Sơn Trà và Ngũ Hành Sơn", "hoatDong": "Sáng lên bán đảo Sơn Trà, viếng chùa Linh Ứng. Chiều tham quan Ngũ Hành Sơn và làng đá Non Nước."},
+      {"ngay": 3, "tieuDe": "Chợ Hàn và đặc sản", "hoatDong": "Mua đặc sản ở chợ Hàn, thưởng thức mì Quảng. Trưa kết thúc chương trình."}
+    ],
+    "loaiHinh": ["bien", "am-thuc"],
+    "muaDep": [3, 4, 5, 6, 7, 8],
+    "anh": ["images/tours/da-nang-3n2d-1.webp", "images/tours/da-nang-3n2d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Kuroczynski", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Da_Nang_Dragon_Bridge_2020_IMG_4019.jpg", "moTa": "Cầu Rồng bắc qua sông Hàn, Đà Nẵng"},
+      {"tacGia": "Person-with-No Name", "giayPhep": "CC BY 2.0", "link": "https://commons.wikimedia.org/wiki/File:%C4%90%C3%A0_N%E1%BA%B5ng_Dragon_Bridge.jpg", "moTa": "Sông Hàn và trung tâm Đà Nẵng"}
+    ],
+    "nguoiDang": "Khánh Nguyên"
+  },
+  {
+    "id": "hoi-an-2n1d",
+    "ten": "Hội An: phố cổ đèn lồng",
+    "vung": "trung",
+    "khuVuc": "Miền Trung",
+    "diemDen": "Hội An",
+    "tinh": "TP. Đà Nẵng",
+    "viDo": 15.88,
+    "soNgay": 2,
+    "soDem": 1,
+    "gia": 2290000,
+    "giaKhachSan": 800000,
+    "giaXe": 300000,
+    "moTa": "Phố cổ Hội An với những dãy nhà tường vàng, Chùa Cầu và đêm thả đèn hoa đăng trên sông Hoài. Kết hợp thăm thánh địa Mỹ Sơn.",
+    "noiBat": ["Phố cổ Hội An, di sản văn hóa thế giới", "Thả đèn hoa đăng trên sông Hoài", "Thánh địa Mỹ Sơn của văn hóa Chăm Pa"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Phố cổ về đêm", "hoatDong": "Dạo phố cổ, Chùa Cầu, hội quán Phúc Kiến. Tối thả đèn hoa đăng, ăn cao lầu và bánh mì Hội An."},
+      {"ngay": 2, "tieuDe": "Thánh địa Mỹ Sơn", "hoatDong": "Sáng tham quan thánh địa Mỹ Sơn. Chiều ghé làng rau Trà Quế rồi kết thúc chương trình."}
+    ],
+    "loaiHinh": ["van-hoa", "am-thuc"],
+    "muaDep": [2, 3, 4, 5],
+    "anh": ["images/tours/hoi-an-2n1d-1.webp", "images/tours/hoi-an-2n1d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Steffen Schmitz", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-06.jpg", "moTa": "Dãy nhà tường vàng ở phố cổ Hội An"},
+      {"tacGia": "Steffen Schmitz", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-10.jpg", "moTa": "Con phố treo đèn lồng ở Hội An"}
+    ],
+    "nguoiDang": "Khánh Nguyên"
+  },
+  {
+    "id": "phong-nha-2n1d",
+    "ten": "Phong Nha: khám phá vương quốc hang động",
+    "vung": "trung",
+    "khuVuc": "Miền Trung",
+    "diemDen": "Phong Nha – Kẻ Bàng",
+    "tinh": "Quảng Trị",
+    "viDo": 17.59,
+    "soNgay": 2,
+    "soDem": 1,
+    "gia": 2690000,
+    "giaKhachSan": 700000,
+    "giaXe": 400000,
+    "moTa": "Vườn quốc gia Phong Nha – Kẻ Bàng, di sản thiên nhiên thế giới, nổi tiếng với hệ thống hang động đá vôi kỳ vĩ.",
+    "noiBat": ["Đi thuyền trên sông Son vào động Phong Nha", "Động Thiên Đường với nhũ đá nhiều hình dạng", "Trải nghiệm sông Chày, hang Tối"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Động Phong Nha", "hoatDong": "Đi thuyền trên sông Son, tham quan động Phong Nha và động Tiên Sơn. Tối nghỉ tại homestay."},
+      {"ngay": 2, "tieuDe": "Động Thiên Đường và sông Chày", "hoatDong": "Sáng tham quan động Thiên Đường. Chiều trải nghiệm sông Chày, hang Tối rồi kết thúc chương trình."}
+    ],
+    "loaiHinh": ["kham-pha", "nui"],
+    "muaDep": [3, 4, 5, 6, 7, 8],
+    "anh": ["images/tours/phong-nha-2n1d-1.webp", "images/tours/phong-nha-2n1d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Tycho", "giayPhep": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:Phong_Nha-Ke_Bang_cave3.jpg", "moTa": "Lòng hang động ở Phong Nha - Kẻ Bàng"},
+      {"tacGia": "Andre Hospers", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Dong_Hoi_Phong_Nha_grotten_(68776).jpg", "moTa": "Thuyền chở khách vào động Phong Nha"}
+    ],
+    "nguoiDang": "Khánh Nguyên"
+  },
+  {
+    "id": "quy-nhon-3n2d",
+    "ten": "Quy Nhơn: Kỳ Co, Eo Gió và biển lặng",
+    "vung": "trung",
+    "khuVuc": "Miền Trung",
+    "diemDen": "Quy Nhơn",
+    "tinh": "Gia Lai",
+    "viDo": 13.77,
+    "soNgay": 3,
+    "soDem": 2,
+    "gia": 3290000,
+    "giaKhachSan": 1300000,
+    "giaXe": 450000,
+    "moTa": "Thành phố biển yên bình với bãi Kỳ Co nước trong, con đường đi bộ ở Eo Gió và những ngọn tháp Chăm cổ.",
+    "noiBat": ["Tắm biển và lặn ngắm san hô ở Kỳ Co", "Ngắm hoàng hôn trên đường đi bộ Eo Gió", "Tháp Đôi và văn hóa Chăm Pa"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Ghềnh Ráng Tiên Sa", "hoatDong": "Nhận phòng, tham quan Ghềnh Ráng Tiên Sa và tháp Đôi. Tối ăn bánh xèo tôm nhảy."},
+      {"ngay": 2, "tieuDe": "Kỳ Co và Eo Gió", "hoatDong": "Đi cano ra Kỳ Co, tắm biển, lặn ngắm san hô. Chiều đi bộ ở Eo Gió ngắm hoàng hôn."},
+      {"ngay": 3, "tieuDe": "Chợ hải sản", "hoatDong": "Sáng dạo chợ, mua đặc sản chả cá, nem chợ Huyện. Trưa kết thúc chương trình."}
+    ],
+    "loaiHinh": ["bien", "am-thuc"],
+    "muaDep": [3, 4, 5, 6, 7, 8],
+    "anh": ["images/tours/quy-nhon-3n2d-1.webp", "images/tours/quy-nhon-3n2d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Lê Hồ Bắc", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Ky_Co_beach,_Quy_Nhon_city,_Binh_Dinh_province,_Vietnam.jpg", "moTa": "Bãi Kỳ Co nhìn từ trên cao"},
+      {"tacGia": "Lê Hồ Bắc", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Queen%27s_beach,_Quy_Nhon_city,_Binh_Dinh_province,_Vietnam.jpg", "moTa": "Bãi Trứng ở Quy Nhơn lúc hoàng hôn"}
+    ],
+    "nguoiDang": "Khánh Nguyên"
+  }
+]

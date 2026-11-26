@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giới thiệu | Hành Trình Việt</title>
+  <meta name="description" content="Câu chuyện dự án Hành Trình Việt, nhóm 5 thành viên và nguồn ảnh.">
+  <meta name="theme-color" content="#0f5c4d">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module">
+    import './js/main.js';
+    import { initAboutPage } from './js/products.js';
+    initAboutPage();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua menu, đến nội dung chính</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 6.5c5 0 8.5 1.9 8.5 5.1 0 3.5-4.4 4.6-7 6.6-2.3 1.8-2.5 3.8-1.2 5.3 1.2 1.4 3.5 2.1 6.7 2.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="6.5" r="3" fill="currentColor"/><circle cx="19" cy="25.6" r="3" fill="currentColor"/></svg><span>Hành Trình Việt</span></a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-menu"></use></svg></button>
+      <nav class="nav" id="site-nav" aria-label="Menu chính">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Trang chủ</a></li>
+          <li><a class="nav__link" href="products.html">Tour</a></li>
+          <li><a class="nav__link" href="journey.html">Chọn hành trình</a></li>
+          <li><a class="nav__link" href="suggest.html">Gợi ý tour</a></li>
+          <li><a class="nav__link" href="about.html" aria-current="page">Giới thiệu</a></li>
+          <li><a class="nav__link" href="contact.html">Liên hệ</a></li>
+        </ul>
+        <div class="account" data-account>
+          <a class="btn btn--ghost btn--sm" href="login.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-log-in"></use></svg>Đăng nhập</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <div class="page-head">
+      <h1>Về Hành Trình Việt</h1>
+    </div>
+    <div class="about-intro">
+      <div>
+        <p>Hành Trình Việt là web đặt tour du lịch giả lập, làm cho đồ án môn Thiết kế Web (COMP1802) do thầy Lương Trần Hy Hiến hướng dẫn. Web gom 25 tour ngắn ngày trải từ Hà Giang đến Côn Đảo; mỗi bạn trong nhóm phụ trách 5 tour ở một vùng.</p>
+        <p>Nhóm muốn làm một web dễ đọc, đặt nhanh: tour nào cũng ghi rõ lịch trình từng ngày, mùa nên đi và giá tham khảo. Đặt kèm khách sạn và xe thì được giảm 10%, giá được tính sẵn từ dữ liệu.</p>
+      </div>
+      <div>
+        <p>Web viết bằng HTML, CSS và JavaScript thuần, không dùng framework. Dữ liệu tour nằm trong các file JSON; tài khoản, đơn đặt tour, góp ý và tour yêu thích lưu bằng localStorage ngay trên trình duyệt.</p>
+        <p>Vì là bản demo nên web không thu tiền thật, giá và lịch trình chỉ để tham khảo.</p>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="team-title">
+      <div class="section-head"><div><h2 id="team-title">Nhóm thực hiện</h2><p>Lớp 52.01.CNTT.C, Trường Đại học Sư phạm Thành phố Hồ Chí Minh. Mỗi bạn làm 5 tour và một phần mở rộng.</p></div></div>
+      <ul class="team">
+        <li class="member">
+          <span class="member__initials" aria-hidden="true">KN</span>
+          <h3>Đỗ Khánh Nguyên</h3>
+          <p class="num">MSSV 52.01.104.062</p>
+          <p><strong data-member-count="nguyen">5 tour</strong> ở miền Trung</p>
+          <p>Trang Chọn hành trình, viết bằng Web Component. Dựng toàn bộ website, đưa web lên GitHub Pages.</p>
+        </li>
+        <li class="member">
+          <span class="member__initials" aria-hidden="true">TH</span>
+          <h3>Phạm Thị Thanh Hà</h3>
+          <p class="num">MSSV 52.01.104.025</p>
+          <p><strong data-member-count="ha">5 tour</strong> ở Đồng bằng Bắc Bộ</p>
+          <p>Tìm kiếm khi đang gõ, lọc theo miền, loại hình, giá, số ngày và sắp xếp tour.</p>
+        </li>
+        <li class="member">
+          <span class="member__initials" aria-hidden="true">HV</span>
+          <h3>Vỏ Hoàng Vĩnh</h3>
+          <p class="num">MSSV 52.01.104.111</p>
+          <p><strong data-member-count="hoang">5 tour</strong> ở miền núi phía Bắc</p>
+          <p>Trang quản trị: thêm, sửa, xóa tour, nén ảnh tải lên. Sitemap, wireframe và file slide.</p>
+        </li>
+        <li class="member">
+          <span class="member__initials" aria-hidden="true">VT</span>
+          <h3>Bùi Văn Tuyển</h3>
+          <p class="num">MSSV 52.01.104.108</p>
+          <p><strong data-member-count="tuyen">5 tour</strong> ở Nam Bộ</p>
+          <p>Đặt tour: tính tiền theo số khách, combo giảm 10%, mã xác nhận, trang Tour đã đặt.</p>
+        </li>
+        <li class="member">
+          <span class="member__initials" aria-hidden="true">NP</span>
+          <h3>Trần Phương Nhật Phi</h3>
+          <p class="num">MSSV 52.01.104.077</p>
+          <p><strong data-member-count="phi">5 tour</strong> ở Tây Nguyên và Nam Trung Bộ</p>
+          <p>Gợi ý tour theo nhu cầu và tour yêu thích. Kiểm thử web, thu góp ý người dùng.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="tech-title">
+      <div class="section-head"><div><h2 id="tech-title">Web được làm thế nào</h2></div></div>
+      <ul class="tech">
+        <li><strong>HTML5 có ngữ nghĩa</strong><span>header, nav, main, article, dialog; thuộc tính ARIA cho menu, thẻ tab và băng chuyền.</span></li>
+        <li><strong>CSS thuần</strong><span>Biến thiết kế ở :root, Grid, Flexbox, color-mix(), giao diện từ 360px đến 1440px.</span></li>
+        <li><strong>JavaScript module</strong><span>fetch đọc JSON, localStorage, Web Component &lt;journey-stage&gt;, canvas nén ảnh, Web Crypto băm mật khẩu.</span></li>
+        <li><strong>Hỗ trợ người dùng</strong><span>Điều khiển được bằng bàn phím, có viền khi chọn bằng phím, tôn trọng chế độ giảm chuyển động.</span></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="credit-title">
+      <div class="section-head"><div><h2 id="credit-title">Nguồn ảnh</h2><p>Ảnh lấy từ Wikimedia Commons theo giấy phép Creative Commons hoặc thuộc phạm vi công cộng; nhóm đã thu nhỏ, cắt khung và nén sang WebP. Bấm tên giấy phép để xem trang gốc của ảnh. Biểu tượng: Lucide (giấy phép ISC). Phông chữ: Be Vietnam Pro (giấy phép SIL Open Font License).</p></div></div>
+      <ul class="credits" data-credits><li>Đang tải...</li></ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 6.5c5 0 8.5 1.9 8.5 5.1 0 3.5-4.4 4.6-7 6.6-2.3 1.8-2.5 3.8-1.2 5.3 1.2 1.4 3.5 2.1 6.7 2.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="6.5" r="3" fill="currentColor"/><circle cx="19" cy="25.6" r="3" fill="currentColor"/></svg><span>Hành Trình Việt</span></a>
+          <p class="site-footer__about">Web đặt tour du lịch giả lập. Đồ án môn Thiết kế Web của nhóm 5 sinh viên lớp 52.01.CNTT.C, Trường Đại học Sư phạm Thành phố Hồ Chí Minh.</p>
+        </div>
+        <div>
+          <h2>Khám phá</h2>
+          <ul>
+            <li><a href="products.html">Tất cả tour</a></li>
+            <li><a href="journey.html">Chọn hành trình</a></li>
+            <li><a href="suggest.html">Gợi ý tour</a></li>
+            <li><a href="about.html">Giới thiệu nhóm</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Tài khoản</h2>
+          <ul>
+            <li><a href="login.html">Đăng nhập</a></li>
+            <li><a href="register.html">Đăng ký</a></li>
+            <li><a href="bookings.html">Tour đã đặt</a></li>
+            <li><a href="contact.html">Liên hệ và góp ý</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="site-footer__note">Đây là dự án demo, không thu tiền thật. Giá và lịch trình là dữ liệu giả lập để học tập. Ảnh lấy từ Wikimedia Commons, xem nguồn từng ảnh ở trang Giới thiệu.</p>
+    </div>
+  </footer>
+  <div class="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,143 @@
+[
+  {
+    "id": "da-lat-3n2d",
+    "ten": "Đà Lạt: thành phố ngàn hoa",
+    "vung": "trung",
+    "khuVuc": "Tây Nguyên và Nam Trung Bộ",
+    "diemDen": "Đà Lạt",
+    "tinh": "Lâm Đồng",
+    "viDo": 11.94,
+    "soNgay": 3,
+    "soDem": 2,
+    "gia": 2890000,
+    "giaKhachSan": 1200000,
+    "giaXe": 400000,
+    "moTa": "Không khí se lạnh quanh năm, hồ Xuân Hương, đồi chè Cầu Đất và những con dốc rợp thông của thành phố cao nguyên.",
+    "noiBat": ["Hồ Xuân Hương và chợ đêm Đà Lạt", "Đồi chè Cầu Đất lúc sáng sớm", "Ngắm toàn cảnh từ đỉnh Langbiang"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Hồ Xuân Hương", "hoatDong": "Nhận phòng, dạo hồ Xuân Hương, ga Đà Lạt. Tối đi chợ đêm, ăn bánh tráng nướng."},
+      {"ngay": 2, "tieuDe": "Cầu Đất và Langbiang", "hoatDong": "Sáng sớm săn mây ở đồi chè Cầu Đất. Chiều lên đỉnh Langbiang."},
+      {"ngay": 3, "tieuDe": "Vườn dâu và đặc sản", "hoatDong": "Thăm vườn dâu, mua mứt và atiso. Trưa kết thúc chương trình."}
+    ],
+    "loaiHinh": ["nui", "am-thuc"],
+    "muaDep": [1, 2, 3, 11, 12],
+    "anh": ["images/tours/da-lat-3n2d-1.webp"],
+    "nguonAnh": [
+      {"tacGia": "P. Hughes", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Da_Lat_-_Xuan_Huong_Lake.jpg", "moTa": "Hồ Xuân Hương, Đà Lạt"}
+    ],
+    "nguoiDang": "Nhật Phi"
+  },
+  {
+    "id": "nha-trang-3n2d",
+    "ten": "Nha Trang: vịnh biển và tháp Chăm",
+    "vung": "trung",
+    "khuVuc": "Tây Nguyên và Nam Trung Bộ",
+    "diemDen": "Nha Trang",
+    "tinh": "Khánh Hòa",
+    "viDo": 12.24,
+    "soNgay": 3,
+    "soDem": 2,
+    "gia": 3290000,
+    "giaKhachSan": 1400000,
+    "giaXe": 350000,
+    "moTa": "Vịnh Nha Trang với các đảo nhỏ, lặn ngắm san hô ở Hòn Mun, thăm tháp Bà Ponagar và tắm bùn khoáng.",
+    "noiBat": ["Đi tàu thăm các đảo trong vịnh", "Lặn ngắm san hô Hòn Mun", "Tháp Bà Ponagar"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Tháp Bà Ponagar", "hoatDong": "Nhận phòng, tham quan tháp Bà Ponagar, tắm bùn khoáng. Tối ăn bún chả cá."},
+      {"ngay": 2, "tieuDe": "Vịnh Nha Trang", "hoatDong": "Đi tàu ra các đảo, lặn ngắm san hô Hòn Mun, ăn trưa hải sản."},
+      {"ngay": 3, "tieuDe": "Chợ Đầm", "hoatDong": "Sáng mua đặc sản ở chợ Đầm. Trưa kết thúc chương trình."}
+    ],
+    "loaiHinh": ["bien", "van-hoa"],
+    "muaDep": [2, 3, 4, 5, 6, 7, 8],
+    "anh": ["images/tours/nha-trang-3n2d-1.webp"],
+    "nguonAnh": [
+      {"tacGia": "Christophe95", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Nha_Trang_Beach_10.jpg", "moTa": "Bãi biển Nha Trang lúc chiều tà"}
+    ],
+    "nguoiDang": "Nhật Phi"
+  },
+  {
+    "id": "mui-ne-2n1d",
+    "ten": "Mũi Né: đồi cát và làng chài",
+    "vung": "trung",
+    "khuVuc": "Tây Nguyên và Nam Trung Bộ",
+    "diemDen": "Mũi Né",
+    "tinh": "Lâm Đồng",
+    "viDo": 10.93,
+    "soNgay": 2,
+    "soDem": 1,
+    "gia": 1990000,
+    "giaKhachSan": 800000,
+    "giaXe": 400000,
+    "moTa": "Đồi cát bay, đồi cát trắng Bàu Trắng, suối Tiên và làng chài với hàng trăm thuyền thúng.",
+    "noiBat": ["Ngắm bình minh trên đồi cát trắng", "Lội suối Tiên", "Làng chài Mũi Né"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Đồi cát bay và suối Tiên", "hoatDong": "Nhận phòng, chiều tham quan đồi cát bay, lội suối Tiên. Tối ăn hải sản."},
+      {"ngay": 2, "tieuDe": "Bình minh Bàu Trắng", "hoatDong": "Sáng sớm ngắm bình minh ở đồi cát trắng, ghé làng chài. Trưa kết thúc chương trình."}
+    ],
+    "loaiHinh": ["bien", "kham-pha"],
+    "muaDep": [1, 2, 3, 4, 11, 12],
+    "anh": ["images/tours/mui-ne-2n1d-1.webp", "images/tours/mui-ne-2n1d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Vyacheslav Argenberg", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Vietnam,_Mui_Ne_sand_dune.jpg", "moTa": "Đồi cát ở Mũi Né"},
+      {"tacGia": "Vyacheslav Argenberg", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Vietnam,_Mui_Ne_sand_dunes,_trees_on_the_sand.jpg", "moTa": "Cây xanh trên đồi cát Mũi Né"}
+    ],
+    "nguoiDang": "Nhật Phi"
+  },
+  {
+    "id": "buon-ma-thuot-3n2d",
+    "ten": "Buôn Ma Thuột: thủ phủ cà phê",
+    "vung": "trung",
+    "khuVuc": "Tây Nguyên và Nam Trung Bộ",
+    "diemDen": "Buôn Ma Thuột",
+    "tinh": "Đắk Lắk",
+    "viDo": 12.67,
+    "soNgay": 3,
+    "soDem": 2,
+    "gia": 2990000,
+    "giaKhachSan": 900000,
+    "giaXe": 500000,
+    "moTa": "Tìm hiểu văn hóa cà phê Tây Nguyên, ngắm thác Dray Nur, đi thuyền độc mộc trên hồ Lắk và nghe cồng chiêng.",
+    "noiBat": ["Bảo tàng Thế giới Cà phê", "Thác Dray Nur", "Không gian văn hóa cồng chiêng Tây Nguyên"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Thành phố cà phê", "hoatDong": "Nhận phòng, tham quan Bảo tàng Thế giới Cà phê. Tối thưởng thức cà phê Tây Nguyên."},
+      {"ngay": 2, "tieuDe": "Thác Dray Nur", "hoatDong": "Tham quan thác Dray Nur. Chiều ghé buôn làng, nghe cồng chiêng."},
+      {"ngay": 3, "tieuDe": "Hồ Lắk", "hoatDong": "Đi thuyền độc mộc trên hồ Lắk. Trưa kết thúc chương trình."}
+    ],
+    "loaiHinh": ["van-hoa", "am-thuc"],
+    "muaDep": [1, 2, 3, 11, 12],
+    "anh": ["images/tours/buon-ma-thuot-3n2d-1.webp", "images/tours/buon-ma-thuot-3n2d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Sketyl", "giayPhep": "CC BY 2.0", "link": "https://commons.wikimedia.org/wiki/File:Dray_Nur_Waterfall_(49483462012).jpg", "moTa": "Thác Dray Nur, Đắk Lắk"},
+      {"tacGia": "Y Kpia Mlo", "giayPhep": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:Dray_nur_waterfall.jpg", "moTa": "Thác Dray Nur mùa nước"}
+    ],
+    "nguoiDang": "Nhật Phi"
+  },
+  {
+    "id": "mang-den-2n1d",
+    "ten": "Măng Đen: rừng thông và hồ thác",
+    "vung": "trung",
+    "khuVuc": "Tây Nguyên và Nam Trung Bộ",
+    "diemDen": "Măng Đen",
+    "tinh": "Quảng Ngãi",
+    "viDo": 14.62,
+    "soNgay": 2,
+    "soDem": 1,
+    "gia": 2190000,
+    "giaKhachSan": 700000,
+    "giaXe": 450000,
+    "moTa": "Vùng cao nguyên mát mẻ với rừng thông nguyên sinh, hồ Đăk Ke, thác Pa Sỹ và nhịp sống chậm của núi rừng.",
+    "noiBat": ["Hồ Đăk Ke giữa rừng thông", "Thác Pa Sỹ", "Không khí mát lành quanh năm"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Hồ Đăk Ke", "hoatDong": "Tới Măng Đen, dạo hồ Đăk Ke và rừng thông. Tối ăn gà nướng, cơm lam."},
+      {"ngay": 2, "tieuDe": "Thác Pa Sỹ", "hoatDong": "Sáng tham quan thác Pa Sỹ, tượng Đức Mẹ Măng Đen. Trưa kết thúc chương trình."}
+    ],
+    "loaiHinh": ["nui", "kham-pha"],
+    "muaDep": [1, 2, 3, 4, 11, 12],
+    "anh": ["images/tours/mang-den-2n1d-1.webp", "images/tours/mang-den-2n1d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Trile Media", "giayPhep": "CC BY 3.0", "link": "https://commons.wikimedia.org/wiki/File:Th%E1%BB%8B_tr%E1%BA%A5n_M%C4%83ng_%C4%90en.jpg", "moTa": "Thị trấn Măng Đen"},
+      {"tacGia": "Weendang", "giayPhep": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:Pa_S%C4%A9_Waterfall,_Mang_Den_Vietnam.jpg", "moTa": "Thác Pa Sỹ ở Măng Đen"}
+    ],
+    "nguoiDang": "Nhật Phi"
+  }
+]

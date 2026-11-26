@@ -1,0 +1,145 @@
+[
+  {
+    "id": "tp-hcm-2n1d",
+    "ten": "TP. Hồ Chí Minh: Sài Gòn xưa và nay",
+    "vung": "nam",
+    "khuVuc": "Nam Bộ",
+    "diemDen": "TP. Hồ Chí Minh",
+    "tinh": "TP. Hồ Chí Minh",
+    "viDo": 10.78,
+    "soNgay": 2,
+    "soDem": 1,
+    "gia": 1790000,
+    "giaKhachSan": 900000,
+    "giaXe": 300000,
+    "moTa": "Đi qua những công trình gắn với lịch sử thành phố, khám phá Địa đạo Củ Chi và thưởng thức ẩm thực đường phố Sài Gòn.",
+    "noiBat": ["Dinh Độc Lập, Bưu điện Thành phố", "Địa đạo Củ Chi", "Ẩm thực đường phố Sài Gòn"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Trung tâm thành phố", "hoatDong": "Tham quan Dinh Độc Lập, Bưu điện Thành phố, chợ Bến Thành. Tối dạo phố đi bộ Nguyễn Huệ."},
+      {"ngay": 2, "tieuDe": "Địa đạo Củ Chi", "hoatDong": "Sáng tham quan Địa đạo Củ Chi. Chiều về trung tâm, kết thúc chương trình."}
+    ],
+    "loaiHinh": ["van-hoa", "am-thuc"],
+    "muaDep": [1, 2, 3, 4, 12],
+    "anh": ["images/tours/tp-hcm-2n1d-1.webp", "images/tours/tp-hcm-2n1d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Diego Delso", "giayPhep": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:R%C3%ADo_Saig%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_29.JPG", "moTa": "Sông Sài Gòn và các tòa nhà cao tầng"},
+      {"tacGia": "Pimnl", "giayPhep": "CC0", "link": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City_Skyline.jpg", "moTa": "Toàn cảnh Thành phố Hồ Chí Minh"}
+    ],
+    "nguoiDang": "Bùi Tuyển"
+  },
+  {
+    "id": "can-tho-2n1d",
+    "ten": "Cần Thơ: chợ nổi Cái Răng",
+    "vung": "nam",
+    "khuVuc": "Nam Bộ",
+    "diemDen": "Cần Thơ",
+    "tinh": "TP. Cần Thơ",
+    "viDo": 10.03,
+    "soNgay": 2,
+    "soDem": 1,
+    "gia": 1890000,
+    "giaKhachSan": 700000,
+    "giaXe": 350000,
+    "moTa": "Đi xuồng ra chợ nổi Cái Răng lúc bình minh, ghé vườn trái cây, nghe đờn ca tài tử bên bến Ninh Kiều.",
+    "noiBat": ["Chợ nổi Cái Răng lúc sáng sớm", "Vườn trái cây miệt vườn", "Nghe đờn ca tài tử Nam Bộ"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Bến Ninh Kiều", "hoatDong": "Tới Cần Thơ, thăm nhà cổ Bình Thủy. Tối dạo bến Ninh Kiều, nghe đờn ca tài tử."},
+      {"ngay": 2, "tieuDe": "Chợ nổi Cái Răng", "hoatDong": "Sáng sớm đi xuồng ra chợ nổi, ăn hủ tiếu trên ghe, ghé vườn trái cây. Trưa kết thúc chương trình."}
+    ],
+    "loaiHinh": ["van-hoa", "am-thuc"],
+    "muaDep": [9, 10, 11, 12],
+    "anh": ["images/tours/can-tho-2n1d-1.webp", "images/tours/can-tho-2n1d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Christophe95", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Cai_Rang_Floating_Market_3.jpg", "moTa": "Ghe hàng ở chợ nổi Cái Răng, Cần Thơ"},
+      {"tacGia": "Christophe95", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Cai_Rang_Floating_Market_1.jpg", "moTa": "Đi thuyền trong chợ nổi Cái Răng"}
+    ],
+    "nguoiDang": "Bùi Tuyển"
+  },
+  {
+    "id": "phu-quoc-4n3d",
+    "ten": "Phú Quốc: đảo ngọc phương Nam",
+    "vung": "nam",
+    "khuVuc": "Nam Bộ",
+    "diemDen": "Phú Quốc",
+    "tinh": "An Giang",
+    "viDo": 10.22,
+    "soNgay": 4,
+    "soDem": 3,
+    "gia": 5490000,
+    "giaKhachSan": 2100000,
+    "giaXe": 500000,
+    "moTa": "Những bãi biển cát trắng như bãi Sao, bãi Khem, đi cáp treo vượt biển ra Hòn Thơm và lặn ngắm san hô ở Nam đảo.",
+    "noiBat": ["Bãi Sao cát trắng", "Cáp treo vượt biển Hòn Thơm", "Lặn ngắm san hô Nam đảo"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Nhận phòng", "hoatDong": "Tới Phú Quốc, nhận phòng, tắm biển. Tối dạo chợ đêm Phú Quốc."},
+      {"ngay": 2, "tieuDe": "Nam đảo", "hoatDong": "Đi cano khám phá các đảo phía Nam, lặn ngắm san hô, câu cá."},
+      {"ngay": 3, "tieuDe": "Hòn Thơm", "hoatDong": "Đi cáp treo ra Hòn Thơm. Chiều tắm biển bãi Sao."},
+      {"ngay": 4, "tieuDe": "Đặc sản đảo", "hoatDong": "Thăm nhà thùng nước mắm, vườn tiêu. Trưa kết thúc chương trình."}
+    ],
+    "loaiHinh": ["bien", "am-thuc"],
+    "muaDep": [1, 2, 3, 4, 11, 12],
+    "anh": ["images/tours/phu-quoc-4n3d-1.webp", "images/tours/phu-quoc-4n3d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Elmschrat", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Phu_Quoc_beach_01.jpg", "moTa": "Bãi biển Phú Quốc"},
+      {"tacGia": "Elmschrat", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:2_Phu_Quoc_beach.jpg", "moTa": "Biển xanh ở Phú Quốc"}
+    ],
+    "nguoiDang": "Bùi Tuyển"
+  },
+  {
+    "id": "con-dao-3n2d",
+    "ten": "Côn Đảo: biển hoang sơ và di tích",
+    "vung": "nam",
+    "khuVuc": "Nam Bộ",
+    "diemDen": "Côn Đảo",
+    "tinh": "TP. Hồ Chí Minh",
+    "viDo": 8.68,
+    "soNgay": 3,
+    "soDem": 2,
+    "gia": 4890000,
+    "giaKhachSan": 1600000,
+    "giaXe": 400000,
+    "moTa": "Quần đảo Côn Đảo với hệ thống di tích nhà tù, nghĩa trang Hàng Dương và những bãi biển còn giữ được vẻ hoang sơ.",
+    "noiBat": ["Hệ thống di tích nhà tù Côn Đảo", "Nghĩa trang Hàng Dương", "Bãi Đầm Trầu, lặn ngắm san hô"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Di tích Côn Đảo", "hoatDong": "Tới Côn Đảo, tham quan hệ thống nhà tù. Tối viếng nghĩa trang Hàng Dương."},
+      {"ngay": 2, "tieuDe": "Biển đảo", "hoatDong": "Đi cano ra các đảo nhỏ, lặn ngắm san hô. Chiều tắm biển bãi Đầm Trầu."},
+      {"ngay": 3, "tieuDe": "Chợ Côn Đảo", "hoatDong": "Mua đặc sản hạt bàng, hải sản khô. Trưa kết thúc chương trình."}
+    ],
+    "loaiHinh": ["bien", "van-hoa"],
+    "muaDep": [3, 4, 5, 6, 7, 8, 9],
+    "anh": ["images/tours/con-dao-3n2d-1.webp", "images/tours/con-dao-3n2d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Terminalwlyonline", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:M%C5%A9i_C%C3%A1_M%E1%BA%ADp_(ph%C3%ADa_nh%C3%ACn_ra_H%C3%B2n_B%C3%A0)_-_C%C3%B4n_%C4%90%E1%BA%A3o.jpg", "moTa": "Mũi Cá Mập nhìn ra Hòn Bà, Côn Đảo"},
+      {"tacGia": "Tycho", "giayPhep": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:C%C3%B4n_%C4%90%E1%BA%A3o_National_Park.jpg", "moTa": "Rừng ven biển ở Vườn quốc gia Côn Đảo"}
+    ],
+    "nguoiDang": "Bùi Tuyển"
+  },
+  {
+    "id": "vung-tau-2n1d",
+    "ten": "Vũng Tàu: biển gần thành phố",
+    "vung": "nam",
+    "khuVuc": "Nam Bộ",
+    "diemDen": "Vũng Tàu",
+    "tinh": "TP. Hồ Chí Minh",
+    "viDo": 10.35,
+    "soNgay": 2,
+    "soDem": 1,
+    "gia": 1590000,
+    "giaKhachSan": 700000,
+    "giaXe": 300000,
+    "moTa": "Chuyến đi ngắn cuối tuần: tắm biển Bãi Sau, leo núi Nhỏ lên tượng Chúa Kitô Vua, ngắm biển từ ngọn hải đăng và ăn bánh khọt.",
+    "noiBat": ["Tượng Chúa Kitô Vua trên núi Nhỏ", "Ngọn hải đăng Vũng Tàu", "Bánh khọt và hải sản"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Bãi Sau", "hoatDong": "Tới Vũng Tàu, nhận phòng, tắm biển Bãi Sau. Tối ăn hải sản."},
+      {"ngay": 2, "tieuDe": "Núi Nhỏ và hải đăng", "hoatDong": "Leo núi Nhỏ lên tượng Chúa Kitô Vua, thăm ngọn hải đăng. Trưa ăn bánh khọt, kết thúc chương trình."}
+    ],
+    "loaiHinh": ["bien", "am-thuc"],
+    "muaDep": [1, 2, 3, 4, 11, 12],
+    "anh": ["images/tours/vung-tau-2n1d-1.webp", "images/tours/vung-tau-2n1d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Willyvu", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_%C4%91%E1%BA%B9p_V%C5%A9ng_T%C3%A0u_-_On_the_Back_Beach_1.jpg", "moTa": "Bãi Sau, Vũng Tàu"},
+      {"tacGia": "Willyvu", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_%C4%91%E1%BA%B9p_V%C5%A9ng_T%C3%A0u_-_Bi%E1%BB%83n_b%C3%A3i_sau_-_G%E1%BA%A7n_H%C3%B2n_B%C3%A0.jpg", "moTa": "Bãi Sau gần Hòn Bà, Vũng Tàu"}
+    ],
+    "nguoiDang": "Bùi Tuyển"
+  }
+]

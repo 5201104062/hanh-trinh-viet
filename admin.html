@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản trị | Hành Trình Việt</title>
+  <meta name="description" content="Trang quản trị tour, đơn đặt và góp ý.">
+  <meta name="theme-color" content="#0f5c4d">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module">
+    import './js/main.js';
+    import { initAdminPage } from './js/admin.js';
+    initAdminPage();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua menu, đến nội dung chính</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 6.5c5 0 8.5 1.9 8.5 5.1 0 3.5-4.4 4.6-7 6.6-2.3 1.8-2.5 3.8-1.2 5.3 1.2 1.4 3.5 2.1 6.7 2.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="6.5" r="3" fill="currentColor"/><circle cx="19" cy="25.6" r="3" fill="currentColor"/></svg><span>Hành Trình Việt</span></a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-menu"></use></svg></button>
+      <nav class="nav" id="site-nav" aria-label="Menu chính">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Trang chủ</a></li>
+          <li><a class="nav__link" href="products.html">Tour</a></li>
+          <li><a class="nav__link" href="journey.html">Chọn hành trình</a></li>
+          <li><a class="nav__link" href="suggest.html">Gợi ý tour</a></li>
+          <li><a class="nav__link" href="about.html">Giới thiệu</a></li>
+          <li><a class="nav__link" href="contact.html">Liên hệ</a></li>
+        </ul>
+        <div class="account" data-account>
+          <a class="btn btn--ghost btn--sm" href="login.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-log-in"></use></svg>Đăng nhập</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <div class="page-head">
+      <h1>Quản trị</h1>
+      <p>Thêm, sửa, xóa tour; xem đơn đặt tour và góp ý. Mọi thay đổi ở đây lưu trong localStorage của trình duyệt này, file JSON gốc không bị sửa.</p>
+    </div>
+    <div class="empty" data-guard hidden>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-shield-check"></use></svg>
+      <h2>Trang này dành cho tài khoản quản trị</h2>
+      <p class="muted">Bạn đang đăng nhập bằng <strong data-guard-email></strong>. Hãy đăng nhập bằng tài khoản quản trị để tiếp tục.</p>
+      <button class="btn" type="button" data-switch><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-log-in"></use></svg>Đăng nhập tài khoản khác</button>
+    </div>
+    <div class="admin" data-admin hidden>
+      <section class="admin-section" aria-labelledby="stats-title">
+        <h2 class="sr-only" id="stats-title">Thống kê</h2>
+        <div class="admin-stats" data-stats></div>
+      </section>
+
+      <section class="admin-section" aria-labelledby="members-title">
+        <div class="section-head"><div><h2 id="members-title">Tour theo người đăng</h2><p>Mỗi thành viên cần ít nhất 5 tour.</p></div></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Thành viên</th><th scope="col">Khu vực</th><th scope="col">Số tour</th><th scope="col">Tình trạng</th></tr></thead>
+            <tbody data-members></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-section" aria-labelledby="tours-title">
+        <div class="section-head">
+          <div><h2 id="tours-title">Danh sách tour</h2><p data-tour-count></p></div>
+          <div class="admin-tools">
+            <div class="search">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-search"></use></svg>
+              <label class="sr-only" for="admin-search">Tìm tour</label>
+              <input class="input" id="admin-search" type="search" placeholder="Tìm theo tên, điểm đến, người đăng" autocomplete="off">
+            </div>
+            <button class="btn" type="button" data-add><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-plus"></use></svg>Thêm tour</button>
+            <button class="btn btn--ghost" type="button" data-reset-data><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-refresh-ccw"></use></svg>Khôi phục dữ liệu gốc</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Ảnh</th><th scope="col">Tên tour</th><th scope="col">Miền</th><th scope="col">Thời gian</th><th scope="col">Giá</th><th scope="col">Người đăng</th><th scope="col">Nguồn</th><th scope="col">Thao tác</th></tr></thead>
+            <tbody data-tours></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-section" aria-labelledby="orders-title">
+        <div class="section-head"><div><h2 id="orders-title">Đơn đặt tour</h2><p>Đơn của mọi tài khoản trên trình duyệt này.</p></div></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Mã</th><th scope="col">Tour</th><th scope="col">Khách</th><th scope="col">Khởi hành</th><th scope="col">Số khách</th><th scope="col">Tổng tiền</th><th scope="col">Đặt lúc</th></tr></thead>
+            <tbody data-bookings></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-section" aria-labelledby="fb-title">
+        <div class="section-head"><div><h2 id="fb-title">Góp ý</h2><p>Gửi từ form ở trang Liên hệ.</p></div></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Thời gian</th><th scope="col">Người gửi</th><th scope="col">Loại</th><th scope="col">Đánh giá</th><th scope="col">Nội dung</th><th scope="col"><span class="sr-only">Xóa</span></th></tr></thead>
+            <tbody data-feedback></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <dialog class="dialog dialog--wide" id="tour-dialog" aria-labelledby="tour-form-title">
+      <form class="admin-form" id="tour-form" novalidate>
+        <h2 id="tour-form-title">Thêm tour mới</h2>
+        <div class="alert" data-form-alert role="alert" hidden></div>
+        <div class="form-grid">
+        <div class="field span-2">
+          <label for="f-ten">Tên tour</label>
+          <input class="input" id="f-ten" name="ten" required aria-describedby="f-ten-error" placeholder="Ví dụ: Huế: cố đô bên dòng Hương">
+          <p class="field__error" id="f-ten-error"></p>
+        </div>
+        <div class="field">
+          <label for="f-diemDen">Điểm đến</label>
+          <input class="input" id="f-diemDen" name="diemDen" required aria-describedby="f-diemDen-error">
+          <p class="field__error" id="f-diemDen-error"></p>
+        </div>
+        <div class="field">
+          <label for="f-tinh">Tỉnh, thành phố</label>
+          <input class="input" id="f-tinh" name="tinh" required aria-describedby="f-tinh-error" placeholder="Theo địa giới mới, ví dụ TP. Huế">
+          <p class="field__error" id="f-tinh-error"></p>
+        </div>
+        <div class="field">
+          <label for="f-vung">Miền</label>
+          <select class="select" id="f-vung" name="vung"><option value="bac">Miền Bắc</option><option value="trung">Miền Trung</option><option value="nam">Miền Nam</option></select>
+          <p class="field__error" id="f-vung-error"></p>
+        </div>
+        <div class="field">
+          <label for="f-khuVuc">Khu vực</label>
+          <input class="input" id="f-khuVuc" name="khuVuc" placeholder="Ví dụ: Miền núi phía Bắc">
+          <p class="field__error" id="f-khuVuc-error"></p>
+        </div>
+        <div class="field">
+          <label for="f-soNgay">Số ngày</label>
+          <input class="input num" id="f-soNgay" name="soNgay" type="number" min="0" step="1" inputmode="numeric" aria-describedby="f-soNgay-error" max="15">
+          <p class="field__error" id="f-soNgay-error"></p>
+        </div>
+        <div class="field">
+          <label for="f-soDem">Số đêm</label>
+          <input class="input num" id="f-soDem" name="soDem" type="number" min="0" step="1" inputmode="numeric" aria-describedby="f-soDem-error" max="14">
+          <p class="field__error" id="f-soDem-error"></p>
+        </div>
+        <div class="field">
+          <label for="f-gia">Giá người lớn (đ)</label>
+          <input class="input num" id="f-gia" name="gia" type="number" min="0" step="10000" inputmode="numeric" aria-describedby="f-gia-error" >
+          <p class="field__error" id="f-gia-error"></p>
+        </div>
+        <div class="field">
+          <label for="f-giaKhachSan">Giá khách sạn mỗi người (đ)</label>
+          <input class="input num" id="f-giaKhachSan" name="giaKhachSan" type="number" min="0" step="10000" inputmode="numeric" aria-describedby="f-giaKhachSan-error" >
+          <p class="field__error" id="f-giaKhachSan-error"></p>
+        </div>
+        <div class="field">
+          <label for="f-giaXe">Giá xe mỗi người (đ)</label>
+          <input class="input num" id="f-giaXe" name="giaXe" type="number" min="0" step="10000" inputmode="numeric" aria-describedby="f-giaXe-error" >
+          <p class="field__error" id="f-giaXe-error"></p>
+        </div>
+        <div class="field">
+          <label for="f-viDo">Vĩ độ (để xếp Bắc vào Nam)</label>
+          <input class="input num" id="f-viDo" name="viDo" type="number" min="0" step="0.01" inputmode="numeric" aria-describedby="f-viDo-error" min="8" max="24" placeholder="Ví dụ: 16.46">
+          <p class="field__error" id="f-viDo-error"></p>
+        </div>
+        <div class="field">
+          <label for="f-nguoiDang">Người đăng</label>
+          <select class="select" id="f-nguoiDang" name="nguoiDang"></select>
+          <p class="field__error" id="f-nguoiDang-error"></p>
+        </div>
+        <div class="field span-2">
+          <label for="f-moTa">Mô tả ngắn</label>
+          <textarea class="textarea" id="f-moTa" name="moTa" rows="3" aria-describedby="f-moTa-error"></textarea>
+          <p class="field__error" id="f-moTa-error"></p>
+        </div>
+        <div class="field span-2">
+          <label for="f-noiBat">Điểm nổi bật</label>
+          <textarea class="textarea" id="f-noiBat" name="noiBat" rows="3" aria-describedby="f-noiBat-hint"></textarea>
+          <p class="field__hint" id="f-noiBat-hint">Mỗi dòng một ý.</p>
+          <p class="field__error" id="f-noiBat-error"></p>
+        </div>
+        <div class="field span-2">
+          <label for="f-lichTrinh">Lịch trình</label>
+          <textarea class="textarea" id="f-lichTrinh" name="lichTrinh" rows="4" aria-describedby="f-lichTrinh-hint f-lichTrinh-error"></textarea>
+          <p class="field__hint" id="f-lichTrinh-hint">Mỗi dòng là một ngày, viết dạng "Tiêu đề: hoạt động trong ngày".</p>
+          <p class="field__error" id="f-lichTrinh-error"></p>
+        </div>
+          <fieldset class="field span-2">
+            <legend class="field__label">Loại hình</legend>
+            <div class="chips" data-types></div>
+            <p class="field__error" id="f-loaiHinh-error"></p>
+          </fieldset>
+          <fieldset class="field span-2">
+            <legend class="field__label">Mùa đẹp (các tháng nên đi)</legend>
+            <div class="chips month-grid" data-months></div>
+            <p class="field__error" id="f-muaDep-error"></p>
+          </fieldset>
+          <div class="field span-2">
+            <label for="f-anh">Ảnh tour (tối đa 3 ảnh)</label>
+            <input class="input input--file" id="f-anh" name="anh" type="file" accept="image/*" multiple aria-describedby="f-anh-note">
+            <p class="field__hint" id="f-anh-note" data-image-note></p>
+            <div class="previews" data-previews></div>
+          </div>
+        <div class="field span-2">
+          <label for="f-nguonAnh">Nguồn ảnh</label>
+          <input class="input" id="f-nguonAnh" name="nguonAnh" placeholder="Ví dụ: Ảnh tự chụp, hoặc tên tác giả và giấy phép">
+          <p class="field__error" id="f-nguonAnh-error"></p>
+        </div>
+        </div>
+        <div class="dialog__actions">
+          <button class="btn" type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-check"></use></svg>Lưu tour</button>
+          <button class="btn btn--ghost" type="button" data-cancel>Hủy</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 6.5c5 0 8.5 1.9 8.5 5.1 0 3.5-4.4 4.6-7 6.6-2.3 1.8-2.5 3.8-1.2 5.3 1.2 1.4 3.5 2.1 6.7 2.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="6.5" r="3" fill="currentColor"/><circle cx="19" cy="25.6" r="3" fill="currentColor"/></svg><span>Hành Trình Việt</span></a>
+          <p class="site-footer__about">Web đặt tour du lịch giả lập. Đồ án môn Thiết kế Web của nhóm 5 sinh viên lớp 52.01.CNTT.C, Trường Đại học Sư phạm Thành phố Hồ Chí Minh.</p>
+        </div>
+        <div>
+          <h2>Khám phá</h2>
+          <ul>
+            <li><a href="products.html">Tất cả tour</a></li>
+            <li><a href="journey.html">Chọn hành trình</a></li>
+            <li><a href="suggest.html">Gợi ý tour</a></li>
+            <li><a href="about.html">Giới thiệu nhóm</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Tài khoản</h2>
+          <ul>
+            <li><a href="login.html">Đăng nhập</a></li>
+            <li><a href="register.html">Đăng ký</a></li>
+            <li><a href="bookings.html">Tour đã đặt</a></li>
+            <li><a href="contact.html">Liên hệ và góp ý</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="site-footer__note">Đây là dự án demo, không thu tiền thật. Giá và lịch trình là dữ liệu giả lập để học tập. Ảnh lấy từ Wikimedia Commons, xem nguồn từng ảnh ở trang Giới thiệu.</p>
+    </div>
+  </footer>
+  <div class="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

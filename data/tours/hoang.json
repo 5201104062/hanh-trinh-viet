@@ -1,0 +1,146 @@
+[
+  {
+    "id": "sa-pa-3n2d",
+    "ten": "Sa Pa: ruộng bậc thang Mường Hoa",
+    "vung": "bac",
+    "khuVuc": "Miền núi phía Bắc",
+    "diemDen": "Sa Pa",
+    "tinh": "Lào Cai",
+    "viDo": 22.34,
+    "soNgay": 3,
+    "soDem": 2,
+    "gia": 3390000,
+    "giaKhachSan": 1100000,
+    "giaXe": 500000,
+    "moTa": "Đi bộ qua thung lũng Mường Hoa giữa ruộng bậc thang, ghé bản làng người Mông, người Dao và chinh phục đỉnh Fansipan bằng cáp treo.",
+    "noiBat": ["Đi bộ qua ruộng bậc thang Mường Hoa", "Bản Cát Cát, Tả Van", "Đỉnh Fansipan, nóc nhà Đông Dương"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Bản Cát Cát", "hoatDong": "Nhận phòng, đi bộ xuống bản Cát Cát. Tối dạo nhà thờ đá Sa Pa."},
+      {"ngay": 2, "tieuDe": "Thung lũng Mường Hoa", "hoatDong": "Đi bộ qua Lao Chải, Tả Van giữa ruộng bậc thang. Ăn trưa ở bản."},
+      {"ngay": 3, "tieuDe": "Đỉnh Fansipan", "hoatDong": "Đi cáp treo lên đỉnh Fansipan. Chiều kết thúc chương trình."}
+    ],
+    "loaiHinh": ["nui", "kham-pha"],
+    "muaDep": [3, 4, 5, 9, 10],
+    "anh": ["images/tours/sa-pa-3n2d-1.webp", "images/tours/sa-pa-3n2d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Jakub Hałun", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Road_and_paddy_fields_in_Sa_Pa,_Vietnam,_20240126_1202_3586.jpg", "moTa": "Đường làng và ruộng lúa ở Sa Pa"},
+      {"tacGia": "Christophe95", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Rice_terraces_in_Sa_Pa_02.jpg", "moTa": "Ruộng bậc thang ở Sa Pa"}
+    ],
+    "nguoiDang": "Hoàng Vĩnh"
+  },
+  {
+    "id": "ha-giang-4n3d",
+    "ten": "Hà Giang: cao nguyên đá Đồng Văn",
+    "vung": "bac",
+    "khuVuc": "Miền núi phía Bắc",
+    "diemDen": "Hà Giang",
+    "tinh": "Tuyên Quang",
+    "viDo": 23.25,
+    "soNgay": 4,
+    "soDem": 3,
+    "gia": 4290000,
+    "giaKhachSan": 1200000,
+    "giaXe": 900000,
+    "moTa": "Cung đường đèo nổi tiếng qua cao nguyên đá Đồng Văn, công viên địa chất toàn cầu, đèo Mã Pì Lèng và cột cờ Lũng Cú nơi địa đầu Tổ quốc.",
+    "noiBat": ["Đèo Mã Pì Lèng và sông Nho Quế", "Cột cờ Lũng Cú", "Mùa hoa tam giác mạch tháng 10–11"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Lên Hà Giang", "hoatDong": "Đi xe tới thành phố Hà Giang, check-in cột mốc số 0. Tối nghỉ tại thành phố."},
+      {"ngay": 2, "tieuDe": "Quản Bạ, Yên Minh", "hoatDong": "Qua dốc Thẩm Mã, núi đôi Quản Bạ, tới Đồng Văn. Tối dạo phố cổ Đồng Văn."},
+      {"ngay": 3, "tieuDe": "Lũng Cú và Mã Pì Lèng", "hoatDong": "Lên cột cờ Lũng Cú, thăm dinh thự họ Vương. Chiều vượt đèo Mã Pì Lèng, ngắm sông Nho Quế."},
+      {"ngay": 4, "tieuDe": "Trở về", "hoatDong": "Sáng mua đặc sản rồi về lại thành phố, kết thúc chương trình."}
+    ],
+    "loaiHinh": ["nui", "kham-pha"],
+    "muaDep": [1, 2, 3, 10, 11],
+    "anh": ["images/tours/ha-giang-4n3d-1.webp", "images/tours/ha-giang-4n3d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Hoach Le Dinh", "giayPhep": "CC0", "link": "https://commons.wikimedia.org/wiki/File:M%C3%A3_P%C3%AD_L%C3%A8ng,_Vietnam.jpg", "moTa": "Hoàng hôn trên đèo Mã Pí Lèng"},
+      {"tacGia": "Hoach Le Dinh", "giayPhep": "CC0", "link": "https://commons.wikimedia.org/wiki/File:M%C3%A3_P%C3%AD_L%C3%A8ng_Pass,_Vietnam.jpg", "moTa": "Đèo Mã Pí Lèng, Hà Giang"}
+    ],
+    "nguoiDang": "Hoàng Vĩnh"
+  },
+  {
+    "id": "moc-chau-2n1d",
+    "ten": "Mộc Châu: đồi chè và mùa hoa",
+    "vung": "bac",
+    "khuVuc": "Miền núi phía Bắc",
+    "diemDen": "Mộc Châu",
+    "tinh": "Sơn La",
+    "viDo": 20.85,
+    "soNgay": 2,
+    "soDem": 1,
+    "gia": 1890000,
+    "giaKhachSan": 600000,
+    "giaXe": 400000,
+    "moTa": "Cao nguyên Mộc Châu với đồi chè trái tim, thác Dải Yếm và những mùa hoa cải, hoa mận trắng trời cuối năm.",
+    "noiBat": ["Đồi chè trái tim", "Thác Dải Yếm", "Sữa và bánh sữa Mộc Châu"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Đồi chè và thác Dải Yếm", "hoatDong": "Tới Mộc Châu, tham quan đồi chè trái tim, thác Dải Yếm. Tối ăn lẩu cá suối."},
+      {"ngay": 2, "tieuDe": "Mùa hoa", "hoatDong": "Sáng thăm vườn mận, đồi hoa theo mùa, rừng thông bản Áng. Trưa kết thúc chương trình."}
+    ],
+    "loaiHinh": ["nui", "am-thuc"],
+    "muaDep": [1, 2, 3, 11, 12],
+    "anh": ["images/tours/moc-chau-2n1d-1.webp", "images/tours/moc-chau-2n1d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Linh Pham", "giayPhep": "CC0", "link": "https://commons.wikimedia.org/wiki/File:M%E1%BB%99c_Ch%C3%A2u_District,_Vietnam_(Unsplash).jpg", "moTa": "Đồi núi Mộc Châu"},
+      {"tacGia": "Linh Pham", "giayPhep": "CC0", "link": "https://commons.wikimedia.org/wiki/File:Foggy_mountain_(Unsplash).jpg", "moTa": "Sương mù trên núi Mộc Châu"}
+    ],
+    "nguoiDang": "Hoàng Vĩnh"
+  },
+  {
+    "id": "mai-chau-2n1d",
+    "ten": "Mai Châu: một đêm nhà sàn bản Lác",
+    "vung": "bac",
+    "khuVuc": "Miền núi phía Bắc",
+    "diemDen": "Mai Châu",
+    "tinh": "Phú Thọ",
+    "viDo": 20.66,
+    "soNgay": 2,
+    "soDem": 1,
+    "gia": 1690000,
+    "giaKhachSan": 500000,
+    "giaXe": 350000,
+    "moTa": "Thung lũng Mai Châu yên bình, nghỉ nhà sàn của người Thái ở bản Lác, đạp xe qua đồng lúa và xem múa xòe bên bếp lửa.",
+    "noiBat": ["Ngủ nhà sàn người Thái", "Đạp xe qua cánh đồng Mai Châu", "Xem múa xòe, uống rượu cần"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Bản Lác", "hoatDong": "Tới Mai Châu, nhận nhà sàn ở bản Lác, đạp xe quanh thung lũng. Tối xem múa xòe."},
+      {"ngay": 2, "tieuDe": "Bản Pom Coọng", "hoatDong": "Đi bộ sang bản Pom Coọng, xem dệt thổ cẩm. Trưa kết thúc chương trình."}
+    ],
+    "loaiHinh": ["nui", "van-hoa"],
+    "muaDep": [4, 5, 9, 10],
+    "anh": ["images/tours/mai-chau-2n1d-1.webp", "images/tours/mai-chau-2n1d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Shyamal", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Mai_Chau_rice_field.jpg", "moTa": "Cánh đồng lúa ở Mai Châu"},
+      {"tacGia": "Greg Willis", "giayPhep": "CC BY-SA 2.0", "link": "https://commons.wikimedia.org/wiki/File:View_over_rice_fields._(4115407612).jpg", "moTa": "Ruộng lúa nhìn từ bản Lác"}
+    ],
+    "nguoiDang": "Hoàng Vĩnh"
+  },
+  {
+    "id": "ban-gioc-3n2d",
+    "ten": "Cao Bằng: thác Bản Giốc",
+    "vung": "bac",
+    "khuVuc": "Miền núi phía Bắc",
+    "diemDen": "Thác Bản Giốc",
+    "tinh": "Cao Bằng",
+    "viDo": 22.85,
+    "soNgay": 3,
+    "soDem": 2,
+    "gia": 3490000,
+    "giaKhachSan": 1000000,
+    "giaXe": 700000,
+    "moTa": "Thác Bản Giốc trên sông Quây Sơn ở biên giới phía Bắc, động Ngườm Ngao và khu di tích Pác Bó.",
+    "noiBat": ["Đi bè ra sát chân thác Bản Giốc", "Động Ngườm Ngao", "Khu di tích Pác Bó"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Tới Cao Bằng", "hoatDong": "Đi xe tới thành phố Cao Bằng, nhận phòng. Tối thưởng thức vịt quay bảy vị."},
+      {"ngay": 2, "tieuDe": "Thác Bản Giốc", "hoatDong": "Tham quan thác Bản Giốc, đi bè ra chân thác. Chiều thăm động Ngườm Ngao."},
+      {"ngay": 3, "tieuDe": "Pác Bó", "hoatDong": "Thăm khu di tích Pác Bó, suối Lênin. Chiều kết thúc chương trình."}
+    ],
+    "loaiHinh": ["nui", "kham-pha"],
+    "muaDep": [8, 9, 10],
+    "anh": ["images/tours/ban-gioc-3n2d-1.webp", "images/tours/ban-gioc-3n2d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "jankgo", "giayPhep": "CC BY 2.0", "link": "https://commons.wikimedia.org/wiki/File:Ban_Gioc_-_Detian_Falls2.jpg", "moTa": "Thác Bản Giốc, Cao Bằng"},
+      {"tacGia": "Adam Jones", "giayPhep": "CC BY-SA 2.0", "link": "https://commons.wikimedia.org/wiki/File:Ban_Gioc_Waterfall_-_Trung_Kanh_District_-_Cao_Bang_Province_-_Vietnam_-_11_(48119809353).jpg", "moTa": "Thác Bản Giốc nhìn gần"}
+    ],
+    "nguoiDang": "Hoàng Vĩnh"
+  }
+]

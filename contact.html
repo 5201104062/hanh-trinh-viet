@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liên hệ và góp ý | Hành Trình Việt</title>
+  <meta name="description" content="Thông tin liên hệ, bản đồ và form góp ý cho web Hành Trình Việt.">
+  <meta name="theme-color" content="#0f5c4d">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module">
+    import './js/main.js';
+    import { initContactPage } from './js/auth.js';
+    initContactPage();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua menu, đến nội dung chính</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 6.5c5 0 8.5 1.9 8.5 5.1 0 3.5-4.4 4.6-7 6.6-2.3 1.8-2.5 3.8-1.2 5.3 1.2 1.4 3.5 2.1 6.7 2.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="6.5" r="3" fill="currentColor"/><circle cx="19" cy="25.6" r="3" fill="currentColor"/></svg><span>Hành Trình Việt</span></a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-menu"></use></svg></button>
+      <nav class="nav" id="site-nav" aria-label="Menu chính">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Trang chủ</a></li>
+          <li><a class="nav__link" href="products.html">Tour</a></li>
+          <li><a class="nav__link" href="journey.html">Chọn hành trình</a></li>
+          <li><a class="nav__link" href="suggest.html">Gợi ý tour</a></li>
+          <li><a class="nav__link" href="about.html">Giới thiệu</a></li>
+          <li><a class="nav__link" href="contact.html" aria-current="page">Liên hệ</a></li>
+        </ul>
+        <div class="account" data-account>
+          <a class="btn btn--ghost btn--sm" href="login.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-log-in"></use></svg>Đăng nhập</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <div class="page-head">
+      <h1>Liên hệ và góp ý</h1>
+      <p>Nhóm muốn biết web dùng có dễ không. Mỗi góp ý được lưu lại và hiện trong trang quản trị.</p>
+    </div>
+    <div class="contact">
+      <div class="contact-info">
+        <dl>
+          <div><dt class="label">Địa chỉ</dt><dd>280 An Dương Vương, TP. Hồ Chí Minh<br><span class="muted">Trường Đại học Sư phạm Thành phố Hồ Chí Minh</span></dd></div>
+          <div><dt class="label">Email</dt><dd><a class="text-link" href="mailto:lienhe@hanhtrinhviet.example">lienhe@hanhtrinhviet.example</a> <span class="muted">(địa chỉ minh họa)</span></dd></div>
+          <div><dt class="label">Giờ trả lời</dt><dd>8:00 đến 17:00, thứ Hai đến thứ Sáu</dd></div>
+        </dl>
+        <iframe class="map" title="Bản đồ Trường Đại học Sư phạm Thành phố Hồ Chí Minh" src="https://www.google.com/maps?q=Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20S%C6%B0%20ph%E1%BA%A1m%20TP.HCM%2C%20280%20An%20D%C6%B0%C6%A1ng%20V%C6%B0%C6%A1ng&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <form class="form-card" id="feedback-form" novalidate>
+        <h2>Gửi góp ý</h2>
+        <div class="alert" data-alert role="alert" tabindex="-1" hidden></div>
+        <div class="field">
+          <label for="fb-name">Họ tên</label>
+          <input class="input" id="fb-name" name="name" autocomplete="name" required aria-describedby="fb-name-error">
+          <p class="field__error" id="fb-name-error"></p>
+        </div>
+        <div class="field">
+          <label for="fb-email">Email</label>
+          <input class="input" id="fb-email" name="email" type="email" autocomplete="email" required aria-describedby="fb-email-error">
+          <p class="field__error" id="fb-email-error"></p>
+        </div>
+        <div class="field">
+          <label for="fb-type">Loại góp ý</label>
+          <select class="select" id="fb-type" name="type" required aria-describedby="fb-type-error"><option value="">Chọn loại góp ý</option><option>Giao diện</option><option>Thông tin tour và giá</option><option>Đặt tour</option><option>Tài khoản</option><option>Khác</option></select>
+          <p class="field__error" id="fb-type-error"></p>
+        </div>
+        <div class="field">
+          <label for="fb-message">Nội dung</label>
+          <textarea class="textarea" id="fb-message" name="message" maxlength="500" required aria-describedby="fb-message-error fb-message-count" placeholder="Bạn thấy chỗ nào khó dùng, hoặc muốn web có thêm gì?"></textarea>
+          <p class="field__hint num" id="fb-message-count" data-counter>0/500</p>
+          <p class="field__error" id="fb-message-error"></p>
+        </div>
+        <fieldset class="field">
+          <legend class="field__label">Chấm điểm trải nghiệm</legend>
+          <div class="stars"><input type="radio" id="rating-5" name="rating" value="5"><label for="rating-5"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-star"></use></svg><span class="sr-only">5 sao</span></label><input type="radio" id="rating-4" name="rating" value="4"><label for="rating-4"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-star"></use></svg><span class="sr-only">4 sao</span></label><input type="radio" id="rating-3" name="rating" value="3"><label for="rating-3"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-star"></use></svg><span class="sr-only">3 sao</span></label><input type="radio" id="rating-2" name="rating" value="2"><label for="rating-2"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-star"></use></svg><span class="sr-only">2 sao</span></label><input type="radio" id="rating-1" name="rating" value="1"><label for="rating-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-star"></use></svg><span class="sr-only">1 sao</span></label></div>
+          <p class="field__error" id="rating-error"></p>
+        </fieldset>
+        <button class="btn" type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-send"></use></svg>Gửi góp ý</button>
+      </form>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 6.5c5 0 8.5 1.9 8.5 5.1 0 3.5-4.4 4.6-7 6.6-2.3 1.8-2.5 3.8-1.2 5.3 1.2 1.4 3.5 2.1 6.7 2.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="6.5" r="3" fill="currentColor"/><circle cx="19" cy="25.6" r="3" fill="currentColor"/></svg><span>Hành Trình Việt</span></a>
+          <p class="site-footer__about">Web đặt tour du lịch giả lập. Đồ án môn Thiết kế Web của nhóm 5 sinh viên lớp 52.01.CNTT.C, Trường Đại học Sư phạm Thành phố Hồ Chí Minh.</p>
+        </div>
+        <div>
+          <h2>Khám phá</h2>
+          <ul>
+            <li><a href="products.html">Tất cả tour</a></li>
+            <li><a href="journey.html">Chọn hành trình</a></li>
+            <li><a href="suggest.html">Gợi ý tour</a></li>
+            <li><a href="about.html">Giới thiệu nhóm</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Tài khoản</h2>
+          <ul>
+            <li><a href="login.html">Đăng nhập</a></li>
+            <li><a href="register.html">Đăng ký</a></li>
+            <li><a href="bookings.html">Tour đã đặt</a></li>
+            <li><a href="contact.html">Liên hệ và góp ý</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="site-footer__note">Đây là dự án demo, không thu tiền thật. Giá và lịch trình là dữ liệu giả lập để học tập. Ảnh lấy từ Wikimedia Commons, xem nguồn từng ảnh ở trang Giới thiệu.</p>
+    </div>
+  </footer>
+  <div class="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

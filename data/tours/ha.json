@@ -1,0 +1,143 @@
+[
+  {
+    "id": "ha-noi-2n1d",
+    "ten": "Hà Nội: phố cổ và hương vị Tràng An",
+    "vung": "bac",
+    "khuVuc": "Đồng bằng Bắc Bộ",
+    "diemDen": "Hà Nội",
+    "tinh": "TP. Hà Nội",
+    "viDo": 21.03,
+    "soNgay": 2,
+    "soDem": 1,
+    "gia": 1990000,
+    "giaKhachSan": 900000,
+    "giaXe": 300000,
+    "moTa": "Hai ngày đi bộ quanh hồ Hoàn Kiếm, len lỏi trong phố cổ, thăm Văn Miếu và Hoàng thành Thăng Long, nếm phở, bún chả, cà phê trứng.",
+    "noiBat": ["Hồ Hoàn Kiếm và phố cổ Hà Nội", "Hoàng thành Thăng Long, di sản văn hóa thế giới", "Phở, bún chả và cà phê trứng"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Hồ Hoàn Kiếm và phố cổ", "hoatDong": "Dạo hồ Hoàn Kiếm, đền Ngọc Sơn, phố cổ. Tối ăn bún chả và đi phố đi bộ."},
+      {"ngay": 2, "tieuDe": "Văn Miếu và Hoàng thành", "hoatDong": "Tham quan Văn Miếu – Quốc Tử Giám, Hoàng thành Thăng Long. Chiều uống cà phê trứng rồi kết thúc chương trình."}
+    ],
+    "loaiHinh": ["van-hoa", "am-thuc"],
+    "muaDep": [3, 4, 9, 10, 11],
+    "anh": ["images/tours/ha-noi-2n1d-1.webp", "images/tours/ha-noi-2n1d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Bùi Thụy Đào Nguyên", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:H%E1%BB%93_Ho%C3%A0n_Ki%E1%BA%BFm.jpg", "moTa": "Hồ Hoàn Kiếm giữa lòng Hà Nội"},
+      {"tacGia": "Vyacheslav Argenberg", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Hanoi,_Vietnam,_Sunset_at_Hoan_Kiem_Lake.jpg", "moTa": "Hoàng hôn trên hồ Hoàn Kiếm"}
+    ],
+    "nguoiDang": "Thanh Hà"
+  },
+  {
+    "id": "ha-long-2n1d",
+    "ten": "Vịnh Hạ Long: một đêm trên du thuyền",
+    "vung": "bac",
+    "khuVuc": "Đồng bằng Bắc Bộ",
+    "diemDen": "Vịnh Hạ Long",
+    "tinh": "Quảng Ninh",
+    "viDo": 20.91,
+    "soNgay": 2,
+    "soDem": 1,
+    "gia": 3590000,
+    "giaKhachSan": 600000,
+    "giaXe": 450000,
+    "moTa": "Ngủ một đêm trên du thuyền giữa vịnh Hạ Long, di sản thiên nhiên thế giới, chèo kayak qua các hang đá và ngắm bình minh trên vịnh.",
+    "noiBat": ["Ngủ đêm trên du thuyền giữa vịnh", "Chèo kayak, thăm hang Sửng Sốt", "Leo đảo Ti Tốp ngắm toàn cảnh vịnh"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Lên du thuyền", "hoatDong": "Lên du thuyền, ăn trưa trên tàu. Chiều thăm hang Sửng Sốt, chèo kayak. Tối câu mực, nghỉ đêm trên vịnh."},
+      {"ngay": 2, "tieuDe": "Bình minh trên vịnh", "hoatDong": "Tập thể dục ngắm bình minh, leo đảo Ti Tốp. Trưa tàu cập bến, kết thúc chương trình."}
+    ],
+    "loaiHinh": ["bien", "kham-pha"],
+    "muaDep": [3, 4, 5, 9, 10, 11],
+    "anh": ["images/tours/ha-long-2n1d-1.webp", "images/tours/ha-long-2n1d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Thomas Hirsch", "giayPhep": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:Halong_Bay_in_Vietnam.jpg", "moTa": "Núi đá vôi giữa vịnh Hạ Long"},
+      {"tacGia": "Shyamal", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_23.jpg", "moTa": "Các đảo đá trên vịnh Hạ Long"}
+    ],
+    "nguoiDang": "Thanh Hà"
+  },
+  {
+    "id": "ninh-binh-2n1d",
+    "ten": "Ninh Bình: thuyền nan Tràng An",
+    "vung": "bac",
+    "khuVuc": "Đồng bằng Bắc Bộ",
+    "diemDen": "Tràng An",
+    "tinh": "Ninh Bình",
+    "viDo": 20.25,
+    "soNgay": 2,
+    "soDem": 1,
+    "gia": 1890000,
+    "giaKhachSan": 600000,
+    "giaXe": 350000,
+    "moTa": "Ngồi thuyền nan qua những hang đá ở Tràng An, di sản hỗn hợp văn hóa và thiên nhiên thế giới, rồi leo Hang Múa ngắm cánh đồng Tam Cốc.",
+    "noiBat": ["Đi thuyền nan qua hang động Tràng An", "Leo Hang Múa ngắm toàn cảnh Tam Cốc", "Cố đô Hoa Lư"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Tràng An và Hoa Lư", "hoatDong": "Sáng đi thuyền Tràng An. Chiều thăm cố đô Hoa Lư, đền vua Đinh, vua Lê. Tối ăn dê núi, cơm cháy."},
+      {"ngay": 2, "tieuDe": "Hang Múa và Tam Cốc", "hoatDong": "Leo Hang Múa, đạp xe quanh Tam Cốc. Trưa kết thúc chương trình."}
+    ],
+    "loaiHinh": ["van-hoa", "nui"],
+    "muaDep": [1, 2, 3, 5, 6],
+    "anh": ["images/tours/ninh-binh-2n1d-1.webp", "images/tours/ninh-binh-2n1d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Jakub Hałun", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Trang_An_Landscape_Complex,_Ninh_Binh_Province,_Vietnam,_20240202_1456_5313.jpg", "moTa": "Thuyền nan trên sông ở Tràng An"},
+      {"tacGia": "Jakub Hałun", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Trang_An_Landscape_Complex,_Ninh_Binh_Province,_Vietnam,_20240202_1447_5310.jpg", "moTa": "Núi đá vôi ở quần thể Tràng An"}
+    ],
+    "nguoiDang": "Thanh Hà"
+  },
+  {
+    "id": "cat-ba-3n2d",
+    "ten": "Cát Bà: vịnh Lan Hạ và rừng quốc gia",
+    "vung": "bac",
+    "khuVuc": "Đồng bằng Bắc Bộ",
+    "diemDen": "Cát Bà",
+    "tinh": "TP. Hải Phòng",
+    "viDo": 20.73,
+    "soNgay": 3,
+    "soDem": 2,
+    "gia": 2990000,
+    "giaKhachSan": 1000000,
+    "giaXe": 400000,
+    "moTa": "Đảo Cát Bà với vườn quốc gia nhiều cây rừng, vịnh Lan Hạ yên ả và làng chài nổi Cái Bèo.",
+    "noiBat": ["Chèo kayak trên vịnh Lan Hạ", "Đi bộ trong Vườn quốc gia Cát Bà", "Làng chài nổi Cái Bèo"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Ra đảo", "hoatDong": "Đi tàu ra đảo Cát Bà, nhận phòng, tắm biển. Tối dạo thị trấn."},
+      {"ngay": 2, "tieuDe": "Vịnh Lan Hạ", "hoatDong": "Đi thuyền trên vịnh Lan Hạ, chèo kayak, ghé làng chài Cái Bèo."},
+      {"ngay": 3, "tieuDe": "Vườn quốc gia", "hoatDong": "Đi bộ trong Vườn quốc gia Cát Bà. Chiều về đất liền, kết thúc chương trình."}
+    ],
+    "loaiHinh": ["bien", "kham-pha"],
+    "muaDep": [4, 5, 6, 7, 8],
+    "anh": ["images/tours/cat-ba-3n2d-1.webp", "images/tours/cat-ba-3n2d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "Jakub Hałun", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:View_of_the_sea_from_Cannon_Fort_Park_on_Cat_Ba_Island,_Vietnam,_20240130_1601_4441.jpg", "moTa": "Biển và núi nhìn từ pháo đài Cát Bà"},
+      {"tacGia": "Jakub Hałun", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Fisherman_boat_near_Cat_Ba_Island,_Vietnam,_20240131_1434_4709.jpg", "moTa": "Thuyền đánh cá gần đảo Cát Bà"}
+    ],
+    "nguoiDang": "Thanh Hà"
+  },
+  {
+    "id": "tam-dao-2n1d",
+    "ten": "Tam Đảo: thị trấn trong mây",
+    "vung": "bac",
+    "khuVuc": "Đồng bằng Bắc Bộ",
+    "diemDen": "Tam Đảo",
+    "tinh": "Phú Thọ",
+    "viDo": 21.46,
+    "soNgay": 2,
+    "soDem": 1,
+    "gia": 1590000,
+    "giaKhachSan": 700000,
+    "giaXe": 300000,
+    "moTa": "Thị trấn nghỉ mát trên núi, mát mẻ quanh năm, có nhà thờ đá cổ, thác Bạc và những con đường dốc phủ sương.",
+    "noiBat": ["Khí hậu mát mẻ, mây phủ quanh thị trấn", "Nhà thờ đá Tam Đảo", "Thác Bạc giữa rừng"],
+    "lichTrinh": [
+      {"ngay": 1, "tieuDe": "Lên núi", "hoatDong": "Đi xe lên Tam Đảo, nhận phòng, tham quan nhà thờ đá, quảng trường. Tối nướng su su, gà đồi."},
+      {"ngay": 2, "tieuDe": "Thác Bạc", "hoatDong": "Sáng đi bộ tới thác Bạc, ngắm mây trên đèo. Trưa xuống núi, kết thúc chương trình."}
+    ],
+    "loaiHinh": ["nui", "am-thuc"],
+    "muaDep": [4, 5, 6, 7, 8],
+    "anh": ["images/tours/tam-dao-2n1d-1.webp", "images/tours/tam-dao-2n1d-2.webp"],
+    "nguonAnh": [
+      {"tacGia": "NKSTTSSHNVN", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Th%E1%BB%8B_tr%E1%BA%A5n_Tam_%C4%90%E1%BA%A3o_-_NKS.jpg", "moTa": "Thị trấn Tam Đảo trên sườn núi"},
+      {"tacGia": "Phuongcacanh", "giayPhep": "CC BY 3.0", "link": "https://commons.wikimedia.org/wiki/File:Phong_c%E1%BA%A3nh_Tam_%C4%90%E1%BA%A3o.JPG", "moTa": "Phong cảnh núi Tam Đảo"}
+    ],
+    "nguoiDang": "Thanh Hà"
+  }
+]
