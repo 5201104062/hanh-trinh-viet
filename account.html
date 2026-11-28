@@ -24,7 +24,7 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 6.5c5 0 8.5 1.9 8.5 5.1 0 3.5-4.4 4.6-7 6.6-2.3 1.8-2.5 3.8-1.2 5.3 1.2 1.4 3.5 2.1 6.7 2.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="6.5" r="3" fill="currentColor"/><circle cx="19" cy="25.6" r="3" fill="currentColor"/></svg><span>Hành Trình Việt</span></a>
-      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-menu"></use></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu" data-tip="Mở menu" data-tip-pos="end"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-menu"></use></svg></button>
       <nav class="nav" id="site-nav" aria-label="Menu chính">
         <ul class="nav__list">
           <li><a class="nav__link" href="index.html">Trang chủ</a></li>
@@ -54,8 +54,8 @@
           <div><dt class="label">Vai trò</dt><dd data-user-role></dd></div>
           <div><dt class="label">Ngày tạo</dt><dd data-user-since></dd></div>
         </dl>
-        <a class="btn btn--ghost btn--block" href="bookings.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-ticket"></use></svg>Tour đã đặt</a>
-        <a class="btn btn--ghost btn--block" href="admin.html" data-admin-link hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-sliders-horizontal"></use></svg>Trang quản trị</a>
+        <a class="btn btn--ghost btn--block" href="bookings.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-ticket"></use></svg>Xem tour đã đặt</a>
+        <a class="btn btn--ghost btn--block" href="admin.html" data-admin-link hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-sliders-horizontal"></use></svg>Mở trang quản trị</a>
         <button class="btn btn--danger btn--block" type="button" data-logout-here><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-log-out"></use></svg>Đăng xuất</button>
       </aside>
       <div class="account-main">
@@ -87,7 +87,7 @@
         </div>
         <div class="field span-2">
           <label for="p-address">Địa chỉ</label>
-          <input class="input" id="p-address" name="address" autocomplete="street-address" placeholder="Số nhà, đường, phường, tỉnh hoặc thành phố" aria-describedby="p-address-error">
+          <input class="input" id="p-address" name="address" autocomplete="street-address" placeholder="Ví dụ: 12 Lê Lợi, phường Thuận Hóa, TP. Huế" aria-describedby="p-address-error">
           <p class="field__error" id="p-address-error"></p>
         </div>
             <div class="span-2 form-actions">
@@ -105,7 +105,7 @@
           <label for="pw-old">Mật khẩu hiện tại</label>
           <div class="password">
             <input class="input" id="pw-old" name="old" type="password" autocomplete="current-password" required aria-describedby="pw-old-error">
-            <button class="password__toggle" type="button" data-toggle-password="pw-old" aria-label="Hiện mật khẩu" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-eye"></use></svg></button>
+            <button class="password__toggle" type="button" data-toggle-password="pw-old" aria-label="Hiện mật khẩu" data-tip="Hiện mật khẩu" data-tip-pos="end" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-eye"></use></svg></button>
           </div>
           <p class="field__error" id="pw-old-error"></p>
         </div>
@@ -114,7 +114,7 @@
           <label for="pw-new">Mật khẩu mới</label>
           <div class="password">
             <input class="input" id="pw-new" name="fresh" type="password" autocomplete="new-password" required aria-describedby="pw-new-error pw-new-hint">
-            <button class="password__toggle" type="button" data-toggle-password="pw-new" aria-label="Hiện mật khẩu" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-eye"></use></svg></button>
+            <button class="password__toggle" type="button" data-toggle-password="pw-new" aria-label="Hiện mật khẩu" data-tip="Hiện mật khẩu" data-tip-pos="end" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-eye"></use></svg></button>
           </div>
           <p class="field__hint" id="pw-new-hint">Ít nhất 8 ký tự, có cả chữ và số.</p>
           <p class="field__error" id="pw-new-error"></p>
@@ -123,7 +123,7 @@
           <label for="pw-confirm">Nhập lại mật khẩu mới</label>
           <div class="password">
             <input class="input" id="pw-confirm" name="confirm" type="password" autocomplete="new-password" required aria-describedby="pw-confirm-error">
-            <button class="password__toggle" type="button" data-toggle-password="pw-confirm" aria-label="Hiện mật khẩu" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-eye"></use></svg></button>
+            <button class="password__toggle" type="button" data-toggle-password="pw-confirm" aria-label="Hiện mật khẩu" data-tip="Hiện mật khẩu" data-tip-pos="end" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-eye"></use></svg></button>
           </div>
           <p class="field__error" id="pw-confirm-error"></p>
         </div>

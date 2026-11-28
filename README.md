@@ -26,15 +26,16 @@ Web đặt tour du lịch Việt Nam. Đồ án môn **Thiết kế Web (COMP180
 - Trang chủ có ảnh nền tràn màn hình và thanh tìm kiếm nổi: tìm theo điểm đến, miền, số ngày, ngân sách.
 - Thẻ tour dạng lưới 3 cột: ảnh chiếm 2/3 chiều cao thẻ, góc ảnh ghi điểm đến.
 - Chi tiết tour có nơi khởi hành, phương tiện, chỗ ở và bản đồ OpenStreetMap quanh điểm đến.
-- Trạng thái đang tải (thẻ xám giữ chỗ), báo lỗi kèm nút tải lại, nút hiện vòng xoay khi đang xử lý, thông báo thành công hoặc lỗi sau mỗi thao tác.
+- Trạng thái đang tải (thẻ xám giữ chỗ), báo lỗi kèm nút "Tải lại trang" và "Sao chép chi tiết lỗi", vòng xoay trên nút khi thao tác lâu hơn 0,1 giây, thông báo thành công hoặc lỗi kèm cách khắc phục; form đặt tour và góp ý tự lưu bản nháp.
+- Trải nghiệm đã rà theo bộ VectorLab UI/UX Skills: form báo lỗi khi rời ô, chữ trên nút bắt đầu bằng động từ, ô nhập luôn có nhãn hiện rõ, nút chỉ có biểu tượng có chú thích, vùng bấm tối thiểu 44 × 44px, chuyển động 0,1 đến 0,3 giây và tắt khi máy bật giảm chuyển động.
 - Responsive từ 360px đến 1440px; hiệu ứng động; tương tác người dùng.
 - Thông tin tour lưu được bằng localStorage (thêm, sửa, xóa ở trang quản trị).
 
 **Phần mở rộng**
 
 1. **Chọn hành trình** (`journey.html`): các tour xếp thành hàng ảnh lùi dần về phía sau, chiều sâu làm hoàn toàn bằng CSS. Kéo chuột, vuốt, nút mũi tên hoặc phím ← → để đổi tour; tự chạy mỗi 5 giây, có nút tạm dừng; panel bên phải hiện lịch trình rút gọn và giá combo tính từ dữ liệu.
-2. **Tìm kiếm, lọc, sắp xếp** (`products.html`): tìm khi đang gõ, không cần gõ dấu ("ha long" vẫn ra "Hạ Long"); lọc theo miền, loại hình, khoảng giá, số ngày; sắp xếp; phân trang. Bộ lọc được ghi lên địa chỉ trang.
-3. **Trang quản trị** (`admin.html`): thống kê, thêm, sửa, xóa tour, tải ảnh lên và nén sang WebP bằng canvas, xem đơn đặt và góp ý.
+2. **Tìm kiếm, lọc, sắp xếp** (`products.html`): tìm khi đang gõ, không cần gõ dấu ("ha long" vẫn ra "Hạ Long"), phím `/` để tới ô tìm; lọc theo miền, loại hình, khoảng giá, số ngày trong nút "Lọc tour", lựa chọn đang bật hiện thành chip; sắp xếp; phân trang. Bộ lọc được ghi lên địa chỉ trang.
+3. **Trang quản trị** (`admin.html`): thống kê, thêm, sửa, xóa tour, tải ảnh lên và nén sang WebP bằng canvas, xem đơn đặt và góp ý. Thêm, sửa tour ở trang form riêng (`admin.html?tour=moi`, `admin.html?tour=<mã tour>`): ô bắt buộc có dấu *, thanh Lưu / Hủy luôn hiện, tự lưu nháp, bấm Hủy khi đã nhập thì hỏi lại.
 4. **Đặt tour** (`tour.html`, `bookings.html`): kiểm tra dữ liệu khi đang nhập, tính tiền theo số khách (trẻ em 70%), combo khách sạn và xe giảm 10%, bước xem lại toàn bộ thông tin trước khi xác nhận đặt, mã xác nhận ngẫu nhiên, hủy đơn.
 5. **Gợi ý tour** (`suggest.html`): chấm điểm từng tour theo số ngày, ngân sách, sở thích, tháng đi; hiện 3 tour hợp nhất kèm lý do. Lưu tour yêu thích theo từng tài khoản.
 
@@ -135,6 +136,8 @@ Mỗi tour là một đối tượng trong file JSON của thành viên phụ tr
 | `htv_tours_custom` | Tour thêm mới hoặc đã sửa ở trang quản trị |
 | `htv_tours_hidden` | Mã các tour gốc đã xóa |
 | `htv_suggest_last` | Lựa chọn gần nhất ở trang Gợi ý tour |
+| `htv_draft_<tên form>` | Bản nháp form đang nhập dở (đặt tour, góp ý, thêm, sửa tour); gửi xong thì xóa |
+| `htv_flash` | Thông báo chờ hiện ở trang kế tiếp (sessionStorage), ví dụ "Đã thêm tour" sau khi lưu |
 
 Mọi lần đọc, ghi localStorage đều bọc trong `try...catch`. Khi bộ nhớ đầy (khoảng 5 MB), web báo lỗi thay vì dừng chạy.
 

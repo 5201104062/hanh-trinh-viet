@@ -16,7 +16,7 @@ export const KEYS = {
   favorites: 'htv_favorites',
   feedback: 'htv_feedback',
   suggestLast: 'htv_suggest_last',
-  bookingDraft: 'htv_booking_draft',
+  flash: 'htv_flash', // thông báo chờ hiện ở trang kế tiếp (sessionStorage)
 };
 
 /** 5 thành viên, mỗi người phụ trách một file tour và một phần mở rộng. */
@@ -76,6 +76,16 @@ export const storage = {
     }
   },
 };
+
+/**
+ * Câu báo lỗi khi không lưu được vào bộ nhớ trình duyệt: việc gì chưa xong, vì sao, và cách khắc phục.
+ * action là việc đang làm, ví dụ "lưu đơn".
+ */
+export function storageErrorText(action, result) {
+  return result?.quota
+    ? `Chưa ${action} vì bộ nhớ của trình duyệt đã đầy. Xóa bớt tour có ảnh tải lên ở trang Quản trị rồi thử lại.`
+    : `Chưa ${action} vì trình duyệt đang chặn lưu dữ liệu. Mở trang bằng tab thường (không ẩn danh) hoặc cho phép trang lưu dữ liệu, rồi thử lại.`;
+}
 
 /* ---------- Đọc dữ liệu tour ---------- */
 

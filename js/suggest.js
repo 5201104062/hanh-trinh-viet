@@ -7,7 +7,7 @@
      + giá trong ngân sách: +2 điểm; vượt ngân sách: trừ 1 điểm cho mỗi 500.000 đ vượt
    Lấy 3 tour điểm cao nhất, kèm lý do.
    ========================================================================= */
-import { KEYS, storage, getTours, TYPES, formatVND, durationText, monthsText, regionName, tourImage } from './data.js';
+import { KEYS, storage, getTours, TYPES, formatVND, durationText, monthsText, regionName, tourImage, storageErrorText } from './data.js';
 import { currentUser, currentPage } from './auth.js';
 import { icon, escapeHtml, toast, tourCard, showLoadError } from './main.js';
 
@@ -38,7 +38,8 @@ export function toggleFavorite(id) {
   if (on) list.add(id);
   else list.delete(id);
   data[user.email] = [...list];
-  return storage.set(KEYS.favorites, data).ok ? { ok: true, on } : { ok: false };
+  const saved = storage.set(KEYS.favorites, data);
+  return saved.ok ? { ok: true, on } : { ok: false, saved };
 }
 
 let favoritesBound = false;
@@ -58,7 +59,7 @@ export function enableFavorites() {
       return;
     }
     if (!result.ok) {
-      toast('Không lưu được: trình duyệt đang chặn bộ nhớ.', { type: 'error' });
+      toast(storageErrorText('lưu tour yêu thích', result.saved), { type: 'error' });
       return;
     }
     document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach((b) => b.setAttribute('aria-pressed', String(result.on)));
@@ -78,8 +79,8 @@ export async function initFavoritesSection() {
   let tours;
   try {
     tours = await getTours();
-  } catch {
-    showLoadError(box);
+  } catch (err) {
+    showLoadError(box, err);
     return;
   }
   const render = () => {
@@ -87,7 +88,7 @@ export async function initFavoritesSection() {
     const list = ids.map((id) => tours.find((t) => t.id === id)).filter(Boolean);
     box.innerHTML = list.length
       ? `<div class="tour-grid">${list.map((t) => tourCard(t, { fav: true })).join('')}</div>`
-      : `<div class="empty"><p>Chưa có tour yêu thích. Bấm biểu tượng trái tim trên thẻ tour để lưu lại.</p><a class="btn btn--ghost" href="products.html">Xem danh sách tour</a></div>`;
+      : `<div class="empty">${icon('heart')}<h3>Chưa có tour yêu thích</h3><p class="muted">Bấm biểu tượng trái tim trên thẻ tour để lưu lại, lần sau mở đây là thấy ngay để đặt.</p><a class="btn" href="products.html">Xem danh sách tour</a></div>`;
   };
   render();
   document.addEventListener('htv:favorite', render);
@@ -180,7 +181,7 @@ function resultHtml({ t, percent, reasons }, rank, favs) {
         </ul>
         <div class="dialog__actions">
           <a class="btn btn--sm" href="tour.html?id=${encodeURIComponent(t.id)}#dat-tour">Đặt tour này</a>
-          <button class="btn btn--ghost btn--sm" type="button" data-fav="${escapeHtml(t.id)}" aria-pressed="${favs.has(t.id)}" aria-label="Yêu thích: ${escapeHtml(t.diemDen)}">${icon('heart')}Lưu</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-fav="${escapeHtml(t.id)}" aria-pressed="${favs.has(t.id)}">${icon('heart')}Lưu vào yêu thích</button>
         </div>
       </div>
     </article>`;
@@ -194,8 +195,8 @@ export async function initSuggestPage() {
   let tours;
   try {
     tours = await getTours();
-  } catch {
-    showLoadError(out);
+  } catch (err) {
+    showLoadError(out, err);
     return;
   }
   // Mặc định: tháng sau, 3 ngày, 4 triệu. Lần sau mở lại thì dùng lựa chọn cũ.

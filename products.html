@@ -22,7 +22,7 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 6.5c5 0 8.5 1.9 8.5 5.1 0 3.5-4.4 4.6-7 6.6-2.3 1.8-2.5 3.8-1.2 5.3 1.2 1.4 3.5 2.1 6.7 2.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="6.5" r="3" fill="currentColor"/><circle cx="19" cy="25.6" r="3" fill="currentColor"/></svg><span>Hành Trình Việt</span></a>
-      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-menu"></use></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu" data-tip="Mở menu" data-tip-pos="end"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-menu"></use></svg></button>
       <nav class="nav" id="site-nav" aria-label="Menu chính">
         <ul class="nav__list">
           <li><a class="nav__link" href="index.html">Trang chủ</a></li>
@@ -43,22 +43,28 @@
       <h1>Tất cả tour</h1>
       <p>Tour 2 đến 4 ngày ở cả ba miền. Giá trên thẻ là giá tham khảo cho 1 người lớn; gõ tên nơi muốn đến hoặc dùng bộ lọc để thu hẹp.</p>
     </div>
-    <div class="toolbar">
-      <div class="search">
-        <svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-search"></use></svg>
-        <label class="sr-only" for="search">Tìm tour</label>
-        <input class="input" id="search" type="search" placeholder="Tìm theo tên tour, điểm đến, tỉnh" autocomplete="off">
+    <div class="toolbar" role="search">
+      <div class="field toolbar__search">
+        <label for="search">Tìm tour</label>
+        <div class="search">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-search"></use></svg>
+          <input class="input" id="search" type="search" placeholder="Ví dụ: Hạ Long, Đà Lạt" autocomplete="off" aria-describedby="search-hint">
+        </div>
+        <p class="sr-only" id="search-hint">Gõ tên tour, điểm đến hoặc tỉnh, không cần gõ dấu. Phím tắt: dấu gạch chéo.</p>
       </div>
-      <label class="sr-only" for="sort">Sắp xếp</label>
-      <select class="select" id="sort">
+      <div class="field toolbar__sort">
+        <label for="sort">Sắp xếp</label>
+        <select class="select" id="sort">
         <option value="bac-nam">Từ Bắc vào Nam</option>
         <option value="gia-tang">Giá thấp đến cao</option>
         <option value="gia-giam">Giá cao đến thấp</option>
         <option value="ngay-tang">Ít ngày trước</option>
         <option value="ten">Tên từ A đến Z</option>
-      </select>
-      <button class="btn btn--ghost filters-toggle" type="button" aria-expanded="false" aria-controls="filters"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-funnel"></use></svg><span data-filter-label>Bộ lọc</span></button>
+        </select>
+      </div>
+      <button class="btn btn--ghost filters-toggle" type="button" aria-expanded="false" aria-controls="filters"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-funnel"></use></svg><span data-filter-label>Lọc tour</span></button>
     </div>
+    <div class="active-filters" data-active-filters aria-label="Bộ lọc đang bật"></div>
     <div class="catalog">
       <form class="filters" id="filters" aria-label="Bộ lọc tour">
         <fieldset>

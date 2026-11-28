@@ -8,10 +8,10 @@
    ========================================================================= */
 import {
   KEYS, storage, getTours, formatVND, formatDay, formatDateTime, todayISO, durationText,
-  unitPrices, comboPrice, comboSaving, CHILD_RATE, tourImage,
+  unitPrices, comboPrice, comboSaving, CHILD_RATE, tourImage, plain, storageErrorText,
 } from './data.js';
-import { currentUser, requireLogin, watchField, validateAll, checkName, checkEmail, checkPhone, setBusy, wait } from './auth.js';
-import { icon, escapeHtml, toast, confirmDialog, showLoadError } from './main.js';
+import { currentUser, requireLogin, watchField, validateAll, checkName, checkEmail, checkPhone, withBusy, keepDraft } from './auth.js';
+import { icon, escapeHtml, toast, confirmDialog, showLoadError, pagerHtml } from './main.js';
 
 const MAX_GUESTS = 20;
 
@@ -19,7 +19,7 @@ const MAX_GUESTS = 20;
 
 function checkDate(value) {
   if (!value) return 'Chọn ngày khởi hành.';
-  if (value < todayISO()) return 'Ngày khởi hành không được ở quá khứ.';
+  if (value < todayISO()) return 'Ngày khởi hành đã qua. Chọn một ngày từ hôm nay trở đi.';
   return '';
 }
 
@@ -57,18 +57,18 @@ function formHtml(t) {
       <p class="field__error" id="b-date-error"></p>
     </div>
     <div class="book__row">
-      <div><strong>Người lớn</strong><p class="field__hint">Từ 12 tuổi</p></div>
+      <div><label class="book__label" for="b-adults">Người lớn</label><p class="field__hint">Từ 12 tuổi</p></div>
       <div class="stepper">
         <button type="button" data-step="adults:-1" aria-label="Bớt 1 người lớn">−</button>
-        <input id="b-adults" name="adults" type="number" inputmode="numeric" min="1" max="${MAX_GUESTS}" value="2" aria-label="Số người lớn">
+        <input id="b-adults" name="adults" type="number" inputmode="numeric" min="1" max="${MAX_GUESTS}" value="2">
         <button type="button" data-step="adults:1" aria-label="Thêm 1 người lớn">+</button>
       </div>
     </div>
     <div class="book__row">
-      <div><strong>Trẻ em</strong><p class="field__hint">Dưới 12 tuổi</p></div>
+      <div><label class="book__label" for="b-children">Trẻ em</label><p class="field__hint">Dưới 12 tuổi</p></div>
       <div class="stepper">
         <button type="button" data-step="children:-1" aria-label="Bớt 1 trẻ em">−</button>
-        <input id="b-children" name="children" type="number" inputmode="numeric" min="0" max="${MAX_GUESTS}" value="0" aria-label="Số trẻ em">
+        <input id="b-children" name="children" type="number" inputmode="numeric" min="0" max="${MAX_GUESTS}" value="0">
         <button type="button" data-step="children:1" aria-label="Thêm 1 trẻ em">+</button>
       </div>
     </div>
@@ -119,26 +119,14 @@ export function mountBooking(t, form) {
   const f = form.elements;
   const user = currentUser();
 
-  // Khôi phục đơn đang điền dở (nếu vừa phải đi đăng nhập), hoặc điền sẵn thông tin tài khoản.
-  const draft = storage.get(KEYS.bookingDraft, null, { session: true });
-  if (draft?.tourId === t.id) {
-    f.date.value = draft.date || '';
-    f.adults.value = draft.adults ?? 2;
-    f.children.value = draft.children ?? 0;
-    f.combo.checked = !!draft.combo;
-    f.name.value = draft.name || '';
-    f.phone.value = draft.phone || '';
-    f.email.value = draft.email || '';
-    f.note.value = draft.note || '';
-    storage.remove(KEYS.bookingDraft, { session: true });
-  }
-  if (user) {
+  // Điền sẵn thông tin tài khoản vào các ô còn trống
+  const fillUser = () => {
+    if (!user) return;
     f.name.value ||= user.name;
     f.email.value ||= user.email;
     f.phone.value ||= user.phone || '';
-  } else {
-    form.querySelector('[data-submit]').innerHTML = `${icon('log-in')}Đăng nhập để đặt tour`;
-  }
+  };
+  if (!user) form.querySelector('[data-submit]').innerHTML = `${icon('log-in')}Đăng nhập để đặt tour`;
 
   const update = () => {
     const adults = Number(f.adults.value) || 0;
@@ -158,10 +146,20 @@ export function mountBooking(t, form) {
     input.value = String(Number(input.value || 0) + Number(delta));
     clampGuests(input, name === 'adults' ? 1 : 0);
     update();
+    draft.save();
   });
   f.adults.addEventListener('change', () => { clampGuests(f.adults, 1); update(); });
   f.children.addEventListener('change', () => { clampGuests(f.children, 0); update(); });
   form.addEventListener('input', update);
+
+  // Nội dung nhập dở được tự lưu (kể cả khi phải đi đăng nhập giữa chừng), mở lại trang là điền lại
+  const draft = keepDraft(form, `dat-tour-${t.id}`, {
+    onChange: (kind) => {
+      if (kind === 'discard') fillUser();
+      update();
+    },
+  });
+  fillUser();
 
   const checks = [
     [f.date, watchField(f.date, checkDate)],
@@ -187,8 +185,8 @@ export function mountBooking(t, form) {
       note: f.note.value.trim(),
     };
     if (!currentUser()) {
-      // Lưu tạm đơn đang điền rồi đi đăng nhập, đăng nhập xong quay lại đúng chỗ này.
-      storage.set(KEYS.bookingDraft, values, { session: true });
+      // Bản nháp đã tự lưu; đi đăng nhập, xong quay lại đúng chỗ này và điền lại.
+      draft.save();
       location.href = `login.html?next=${encodeURIComponent(`tour.html?id=${t.id}#dat-tour`)}`;
       return;
     }
@@ -197,6 +195,7 @@ export function mountBooking(t, form) {
     // Bước xác nhận: xem lại thông tin, bấm "Xác nhận đặt tour" thì mới lưu đơn.
     const booking = await reviewBooking(t, values);
     if (!booking) return;
+    draft.clear();
     showConfirmation(booking);
     f.note.value = '';
   });
@@ -246,7 +245,7 @@ function saveBooking(t, values) {
   };
   const saved = storage.set(KEYS.bookings, [booking, ...list]);
   if (!saved.ok) {
-    return { ok: false, message: saved.quota ? 'Bộ nhớ trình duyệt đã đầy, chưa lưu được đơn.' : 'Trình duyệt đang chặn bộ nhớ, chưa lưu được đơn.' };
+    return { ok: false, message: storageErrorText('lưu đơn', saved) };
   }
   return { ok: true, booking };
 }
@@ -290,18 +289,13 @@ function reviewBooking(t, values) {
       </form>`;
     document.body.append(dialog);
     const confirmBtn = dialog.querySelector('[data-confirm]');
-    const editBtn = dialog.querySelector('[data-edit]');
     const alert = dialog.querySelector('[data-review-alert]');
     let done = null;
     confirmBtn.addEventListener('click', async () => {
       alert.hidden = true;
-      setBusy(confirmBtn, true, 'Đang gửi đơn...');
-      editBtn.disabled = true;
-      await wait(700); // để khách thấy đơn đang được gửi, không bấm hai lần
-      const result = saveBooking(t, values);
+      const result = await withBusy(confirmBtn, 'Đang gửi đơn...', async () => saveBooking(t, values));
+      if (!result) return;
       if (!result.ok) {
-        setBusy(confirmBtn, false);
-        editBtn.disabled = false;
         alert.textContent = result.message;
         alert.hidden = false;
         toast(result.message, { type: 'error' });
@@ -360,6 +354,10 @@ export async function initBookingsPage() {
   if (!user) return;
   const box = document.querySelector('[data-bookings]');
   const summary = document.querySelector('[data-summary]');
+  const search = document.querySelector('#bk-q');
+  const pages = document.querySelector('[data-pages]');
+  const PAGE = 10;
+  let page = 1;
   let tours = [];
   try {
     tours = await getTours();
@@ -368,9 +366,25 @@ export async function initBookingsPage() {
   }
 
   const render = () => {
-    const mine = allBookings()
+    const all = allBookings()
       .filter((b) => b.taiKhoan === user.email)
       .sort((a, b) => b.ngayDat.localeCompare(a.ngayDat));
+    const q = plain(search.value);
+    const mine = q ? all.filter((b) => plain(`${b.code} ${b.tourTen} ${b.diemDen}`).includes(q)) : all;
+    const total = Math.max(1, Math.ceil(mine.length / PAGE));
+    page = Math.min(page, total);
+    pages.innerHTML = pagerHtml(page, total);
+    if (all.length && !mine.length) {
+      summary.textContent = `${all.length} đơn.`;
+      box.innerHTML = `
+        <div class="empty">
+          ${icon('search')}
+          <h2>Không có đơn khớp "${escapeHtml(search.value.trim())}"</h2>
+          <p class="muted">Tìm theo mã đơn (ví dụ HTV-7K2M9Q) hoặc tên tour.</p>
+          <button class="btn btn--ghost" type="button" data-clear-search>${icon('refresh-ccw')}Xóa tìm kiếm</button>
+        </div>`;
+      return;
+    }
     if (!mine.length) {
       summary.textContent = '';
       box.innerHTML = `
@@ -382,9 +396,10 @@ export async function initBookingsPage() {
         </div>`;
       return;
     }
-    const sum = mine.reduce((s, b) => s + b.tongTien, 0);
-    summary.textContent = `${mine.length} đơn, tổng tạm tính ${formatVND(sum)}.`;
+    const sum = all.reduce((s, b) => s + b.tongTien, 0);
+    summary.textContent = `${all.length} đơn, tổng tạm tính ${formatVND(sum)}.`;
     box.innerHTML = mine
+      .slice((page - 1) * PAGE, page * PAGE)
       .map((b) => {
         const t = tours.find((x) => x.id === b.tourId);
         const img = t ? tourImage(t, 0, 'sm') : 'images/placeholder.webp';
@@ -411,7 +426,23 @@ export async function initBookingsPage() {
       .join('');
   };
 
+  search.addEventListener('input', () => {
+    page = 1;
+    render();
+  });
+  pages.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-page]');
+    if (!btn) return;
+    page = Number(btn.dataset.page);
+    render();
+  });
   box.addEventListener('click', async (e) => {
+    if (e.target.closest('[data-clear-search]')) {
+      search.value = '';
+      render();
+      search.focus();
+      return;
+    }
     const btn = e.target.closest('[data-cancel]');
     if (!btn) return;
     const code = btn.dataset.cancel;
@@ -419,12 +450,13 @@ export async function initBookingsPage() {
       title: `Hủy đơn ${code}?`,
       message: 'Đơn sẽ bị xóa khỏi danh sách. Đơn chưa thanh toán nên không mất phí hủy.',
       confirmText: 'Hủy đơn',
+      cancelText: 'Giữ đơn',
       danger: true,
     });
     if (!ok) return;
     const saved = storage.set(KEYS.bookings, allBookings().filter((b) => b.code !== code));
     if (!saved.ok) {
-      toast('Không hủy được đơn: trình duyệt đang chặn bộ nhớ.', { type: 'error' });
+      toast(storageErrorText('hủy đơn', saved), { type: 'error' });
       return;
     }
     toast(`Đã hủy đơn ${code}.`);
@@ -434,8 +466,8 @@ export async function initBookingsPage() {
 
   try {
     render();
-  } catch {
-    showLoadError(box);
+  } catch (err) {
+    showLoadError(box, err);
   }
 }
 

@@ -2,7 +2,9 @@
    admin.js: trang quản trị (phần mở rộng của Hoàng Vĩnh)
    - Chỉ tài khoản quản trị mới vào được.
    - Thống kê: số tour theo miền và theo người đăng, số đơn đặt, số góp ý.
-   - Thêm, sửa, xóa tour. Tour gốc (file JSON) không bị sửa trực tiếp:
+   - Thêm, sửa tour ở trang form riêng: admin.html?tour=moi (thêm) hoặc admin.html?tour=<mã tour> (sửa).
+     Có đường dẫn quay lại, thanh Lưu / Hủy luôn hiện, tự lưu nháp, bấm Hủy khi đã nhập thì hỏi lại.
+   - Xóa tour. Tour gốc (file JSON) không bị sửa trực tiếp:
      bản sửa lưu trong localStorage và ghi đè khi hiển thị; tour gốc bị xóa thì được ghi vào danh sách ẩn.
    - Tải ảnh lên: thu nhỏ và nén sang WebP bằng canvas trước khi lưu,
      vì localStorage chỉ chứa được khoảng 5 MB. Báo lỗi khi bộ nhớ đầy (QuotaExceededError).
@@ -11,7 +13,7 @@ import {
   KEYS, storage, getTours, MEMBERS, REGIONS, TYPES, formatVND, formatDay, formatDateTime, durationText, plain,
   tourImage, regionName,
 } from './data.js';
-import { requireLogin, logout, setBusy, wait } from './auth.js';
+import { requireLogin, logout, withBusy, keepDraft } from './auth.js';
 import { icon, escapeHtml, toast, confirmDialog, showLoadError } from './main.js';
 
 const MAX_IMAGES = 3;
@@ -37,8 +39,8 @@ function hiddenIds() {
 
 function quotaMessage(result) {
   return result.quota
-    ? 'Bộ nhớ trình duyệt đã đầy (localStorage chỉ chứa khoảng 5 MB). Hãy bớt ảnh hoặc xóa bớt tour tự thêm rồi lưu lại.'
-    : 'Trình duyệt đang chặn bộ nhớ, chưa lưu được.';
+    ? 'Chưa lưu được vì bộ nhớ trình duyệt đã đầy (localStorage chỉ chứa khoảng 5 MB). Bớt ảnh hoặc xóa bớt tour tự thêm rồi lưu lại.'
+    : 'Chưa lưu được vì trình duyệt đang chặn lưu dữ liệu. Mở trang bằng tab thường (không ẩn danh) rồi thử lại.';
 }
 
 async function reload() {
@@ -113,7 +115,7 @@ function renderTours() {
         <td><span class="badge badge--${t.nguon}">${SOURCE_LABEL[t.nguon] || ''}</span></td>
         <td>
           <div class="actions">
-            <button class="btn btn--ghost btn--sm" type="button" data-edit="${escapeHtml(t.id)}" aria-label="Sửa ${escapeHtml(t.ten)}">${icon('pencil')}Sửa</button>
+            <a class="btn btn--ghost btn--sm" href="admin.html?tour=${encodeURIComponent(t.id)}" data-edit="${escapeHtml(t.id)}" aria-label="Sửa ${escapeHtml(t.ten)}">${icon('pencil')}Sửa</a>
             <button class="btn btn--danger btn--sm" type="button" data-delete="${escapeHtml(t.id)}" aria-label="Xóa ${escapeHtml(t.ten)}">${icon('trash-2')}Xóa</button>
           </div>
         </td>
@@ -136,7 +138,7 @@ function renderBookings() {
         <td class="num">${formatVND(b.tongTien)}</td>
         <td>${formatDateTime(b.ngayDat)}</td>
       </tr>`).join('')
-    : '<tr><td colspan="7">Chưa có đơn đặt tour.</td></tr>';
+    : '<tr><td colspan="7">Chưa có đơn đặt tour. Đơn khách đặt ở trang chi tiết tour sẽ hiện ở đây. <a class="text-link toolbar-link" href="products.html">Mở trang Tour</a></td></tr>';
 }
 
 function renderFeedback() {
@@ -149,9 +151,9 @@ function renderFeedback() {
         <td>${escapeHtml(f.type)}</td>
         <td class="num" aria-label="${f.rating} trên 5 sao">${'★'.repeat(f.rating)}${'☆'.repeat(5 - f.rating)}</td>
         <td class="table__message">${escapeHtml(f.message)}</td>
-        <td><button class="btn btn--danger btn--sm" type="button" data-delete-feedback="${escapeHtml(f.id)}" aria-label="Xóa góp ý của ${escapeHtml(f.name)}">${icon('trash-2')}</button></td>
+        <td><button class="btn btn--danger btn--sm" type="button" data-delete-feedback="${escapeHtml(f.id)}" aria-label="Xóa góp ý của ${escapeHtml(f.name)}" data-tip="Xóa góp ý" data-tip-pos="end">${icon('trash-2')}</button></td>
       </tr>`).join('')
-    : '<tr><td colspan="6">Chưa có góp ý.</td></tr>';
+    : '<tr><td colspan="6">Chưa có góp ý. Góp ý gửi từ trang Liên hệ sẽ hiện ở đây. <a class="text-link toolbar-link" href="contact.html">Mở trang Liên hệ</a></td></tr>';
 }
 
 /* ---------- Form thêm, sửa tour ---------- */
@@ -161,6 +163,8 @@ function fillForm(t) {
   f.reset();
   pendingImages = null;
   document.querySelector('#tour-form-title').textContent = t ? `Sửa tour: ${t.diemDen}` : 'Thêm tour mới';
+  document.querySelector('[data-form-crumb]').textContent = t ? `Sửa tour ${t.diemDen}` : 'Thêm tour';
+  document.title = `${t ? `Sửa tour ${t.diemDen}` : 'Thêm tour mới'} | Hành Trình Việt`;
   f.querySelectorAll('[aria-invalid]').forEach((el) => el.setAttribute('aria-invalid', 'false'));
   f.querySelectorAll('.field__error').forEach((el) => { el.textContent = ''; });
   f.querySelector('[data-form-alert]').hidden = true;
@@ -273,7 +277,7 @@ function makeId(data) {
   return id;
 }
 
-async function saveForm(e) {
+async function saveForm(e, draft) {
   e.preventDefault();
   const data = readForm();
   if (!data) return;
@@ -293,20 +297,22 @@ async function saveForm(e) {
   delete tour.nguon;
 
   const button = document.querySelector('#tour-form [type="submit"]');
-  setBusy(button, true, 'Đang lưu tour...');
-  await wait(400);
-  setBusy(button, false);
   const list = customTours().filter((t) => t.id !== id);
-  const result = storage.set(KEYS.customTours, [...list, tour]);
+  const result = await withBusy(button, 'Đang lưu tour...', async () => storage.set(KEYS.customTours, [...list, tour]));
+  if (!result) return;
   if (!result.ok) {
     alert.textContent = quotaMessage(result);
     alert.hidden = false;
     return;
   }
-  document.querySelector('#tour-dialog').close();
-  toast(editing ? `Đã lưu thay đổi cho tour ${tour.diemDen}.` : `Đã thêm tour ${tour.diemDen}.`, { href: `tour.html?id=${encodeURIComponent(id)}`, linkText: 'Xem tour' });
-  editing = null;
-  await reload();
+  draft.clear();
+  // Quay về danh sách, thông báo hiện ở đó (lưu tạm trong sessionStorage)
+  storage.set(KEYS.flash, {
+    message: editing ? `Đã lưu thay đổi cho tour ${tour.diemDen}.` : `Đã thêm tour ${tour.diemDen}.`,
+    href: `tour.html?id=${encodeURIComponent(id)}`,
+    linkText: 'Xem tour',
+  }, { session: true });
+  location.href = 'admin.html';
 }
 
 async function deleteTour(id) {
@@ -331,6 +337,75 @@ async function deleteTour(id) {
   await reload();
 }
 
+/* ---------- Trang form thêm, sửa tour ---------- */
+
+function initTourForm(tourParam) {
+  const f = document.querySelector('#tour-form');
+  // Các ô chọn trong form: người đăng, loại hình, tháng
+  f.elements.nguoiDang.innerHTML = MEMBERS.map((m) => `<option value="${escapeHtml(m.tenNgan)}">${escapeHtml(m.ten)}</option>`).join('');
+  f.querySelector('[data-types]').innerHTML = Object.entries(TYPES)
+    .map(([k, t]) => `<label class="chip"><input type="checkbox" name="loaiHinh" value="${k}"><span>${t.ten}</span></label>`).join('');
+  f.querySelector('[data-months]').innerHTML = Array.from({ length: 12 }, (_, i) => i + 1)
+    .map((m) => `<label class="chip"><input type="checkbox" name="muaDep" value="${m}"><span>T${m}</span></label>`).join('');
+
+  const isNew = !tourParam || tourParam === 'moi';
+  editing = isNew ? null : tours.find((t) => t.id === tourParam) || null;
+  if (!isNew && !editing) {
+    document.querySelector('[data-view="form"]').innerHTML = `
+      <div class="empty">
+        ${icon('circle-alert')}
+        <h1>Không tìm thấy tour "${escapeHtml(tourParam)}"</h1>
+        <p class="muted">Tour có thể đã bị xóa. Quay lại danh sách để chọn tour khác, hoặc thêm tour mới.</p>
+        <div class="dialog__actions">
+          <a class="btn" href="admin.html">Quay lại danh sách tour</a>
+          <a class="btn btn--ghost" href="admin.html?tour=moi">Thêm tour mới</a>
+        </div>
+      </div>`;
+    return;
+  }
+  fillForm(editing);
+  // Nội dung đang nhập được tự lưu nháp (trừ ảnh); mở lại trang này là điền lại
+  const draft = keepDraft(f, editing ? `tour-${editing.id}` : 'tour-moi', { skip: ['anh'] });
+  let dirty = false;
+  f.addEventListener('input', () => { dirty = true; });
+  f.addEventListener('change', () => { dirty = true; });
+  f.addEventListener('submit', (e) => saveForm(e, draft));
+
+  // Hủy: đã nhập gì thì hỏi lại trước khi bỏ
+  f.querySelector('[data-cancel]').addEventListener('click', async (e) => {
+    if (!dirty && !f.querySelector('.draft-note')) return; // chưa nhập gì: đi luôn
+    e.preventDefault();
+    const ok = await confirmDialog({
+      title: editing ? `Bỏ thay đổi cho tour ${editing.diemDen}?` : 'Bỏ tour đang thêm?',
+      message: 'Nội dung vừa nhập và bản nháp sẽ bị xóa, tour không bị đổi.',
+      confirmText: 'Bỏ thay đổi',
+      cancelText: 'Tiếp tục sửa',
+      danger: true,
+    });
+    if (!ok) return;
+    draft.clear();
+    location.href = 'admin.html';
+  });
+
+  // Chọn ảnh: nén ngay để xem trước và biết dung lượng
+  f.elements.anh.addEventListener('change', async () => {
+    const files = [...f.elements.anh.files].filter((file) => file.type.startsWith('image/')).slice(0, MAX_IMAGES);
+    if (!files.length) return;
+    document.querySelector('[data-image-note]').textContent = 'Đang nén ảnh...';
+    try {
+      const results = await Promise.all(files.map(compressImage));
+      pendingImages = results.map((r) => r.dataUrl);
+      const before = results.reduce((s, r) => s + r.before, 0);
+      const after = results.reduce((s, r) => s + r.after, 0);
+      renderPreviews(pendingImages, `${results.length} ảnh, đã nén từ ${kb(before)} còn ${kb(after)} (WebP, tối đa ${IMAGE_MAX_WIDTH}px).`);
+    } catch {
+      pendingImages = null;
+      document.querySelector('[data-image-note]').textContent = 'Không đọc được ảnh này. Hãy chọn ảnh JPG, PNG hoặc WebP.';
+    }
+  });
+  f.elements.ten.focus();
+}
+
 /* ---------- Khởi động trang ---------- */
 
 export async function initAdminPage() {
@@ -350,66 +425,42 @@ export async function initAdminPage() {
   root.hidden = false;
   try {
     tours = await getTours({ fresh: true });
-  } catch {
-    showLoadError(root);
+  } catch (err) {
+    showLoadError(root, err);
     return;
   }
 
-  // Các ô chọn trong form: người đăng, loại hình, tháng
-  const f = document.querySelector('#tour-form');
-  f.elements.nguoiDang.innerHTML = MEMBERS.map((m) => `<option value="${escapeHtml(m.tenNgan)}">${escapeHtml(m.ten)}</option>`).join('');
-  f.querySelector('[data-types]').innerHTML = Object.entries(TYPES)
-    .map(([k, t]) => `<label class="chip"><input type="checkbox" name="loaiHinh" value="${k}"><span>${t.ten}</span></label>`).join('');
-  f.querySelector('[data-months]').innerHTML = Array.from({ length: 12 }, (_, i) => i + 1)
-    .map((m) => `<label class="chip"><input type="checkbox" name="muaDep" value="${m}"><span>T${m}</span></label>`).join('');
+  // admin.html?tour=... là trang form thêm, sửa tour; không có thì là trang danh sách
+  const tourParam = new URLSearchParams(location.search).get('tour');
+  const formMode = tourParam !== null;
+  document.querySelectorAll('[data-view="list"]').forEach((el) => { el.hidden = formMode; });
+  document.querySelector('[data-view="form"]').hidden = !formMode;
+  if (formMode) {
+    initTourForm(tourParam);
+    return;
+  }
+  const flash = storage.get(KEYS.flash, null, { session: true });
+  if (flash?.message) {
+    storage.remove(KEYS.flash, { session: true });
+    toast(flash.message, { href: flash.href, linkText: flash.linkText });
+  }
 
   renderStats();
   renderTours();
   renderBookings();
   renderFeedback();
 
-  const dialog = document.querySelector('#tour-dialog');
   document.querySelector('#admin-search').addEventListener('input', renderTours);
-  document.querySelector('[data-add]').addEventListener('click', () => {
-    editing = null;
-    fillForm(null);
-    dialog.showModal();
-  });
   document.querySelector('[data-tours]').addEventListener('click', (e) => {
-    const edit = e.target.closest('[data-edit]');
     const del = e.target.closest('[data-delete]');
-    if (edit) {
-      editing = tours.find((t) => t.id === edit.dataset.edit) || null;
-      fillForm(editing);
-      dialog.showModal();
-    }
     if (del) deleteTour(del.dataset.delete);
-  });
-  dialog.querySelector('[data-cancel]').addEventListener('click', () => dialog.close());
-  f.addEventListener('submit', saveForm);
-
-  // Chọn ảnh: nén ngay để xem trước và biết dung lượng
-  f.elements.anh.addEventListener('change', async () => {
-    const files = [...f.elements.anh.files].filter((file) => file.type.startsWith('image/')).slice(0, MAX_IMAGES);
-    if (!files.length) return;
-    document.querySelector('[data-image-note]').textContent = 'Đang nén ảnh...';
-    try {
-      const results = await Promise.all(files.map(compressImage));
-      pendingImages = results.map((r) => r.dataUrl);
-      const before = results.reduce((s, r) => s + r.before, 0);
-      const after = results.reduce((s, r) => s + r.after, 0);
-      renderPreviews(pendingImages, `${results.length} ảnh, đã nén từ ${kb(before)} còn ${kb(after)} (WebP, tối đa ${IMAGE_MAX_WIDTH}px).`);
-    } catch {
-      pendingImages = null;
-      document.querySelector('[data-image-note]').textContent = 'Không đọc được ảnh này. Hãy chọn ảnh JPG, PNG hoặc WebP.';
-    }
   });
 
   document.querySelector('[data-reset-data]').addEventListener('click', async () => {
     const ok = await confirmDialog({
-      title: 'Khôi phục dữ liệu gốc?',
+      title: 'Khôi phục 25 tour gốc?',
       message: 'Mọi tour đã thêm, sửa hoặc xóa ở trang này sẽ trở về như trong các file JSON. Đơn đặt tour và góp ý vẫn giữ nguyên.',
-      confirmText: 'Khôi phục',
+      confirmText: 'Khôi phục dữ liệu gốc',
       danger: true,
     });
     if (!ok) return;
@@ -422,7 +473,8 @@ export async function initAdminPage() {
   document.querySelector('[data-feedback]').addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-delete-feedback]');
     if (!btn) return;
-    const ok = await confirmDialog({ title: 'Xóa góp ý này?', message: 'Góp ý sẽ bị xóa khỏi trình duyệt.', confirmText: 'Xóa', danger: true });
+    const item = storage.get(KEYS.feedback, []).find((x) => x.id === btn.dataset.deleteFeedback);
+    const ok = await confirmDialog({ title: `Xóa góp ý của ${item?.name || 'khách'}?`, message: 'Góp ý sẽ bị xóa khỏi trình duyệt này, không lấy lại được.', confirmText: 'Xóa góp ý', danger: true });
     if (!ok) return;
     const list = storage.get(KEYS.feedback, []).filter((x) => x.id !== btn.dataset.deleteFeedback);
     const r = storage.set(KEYS.feedback, list);

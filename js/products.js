@@ -11,7 +11,7 @@ import {
   getTours, findTour, REGIONS, TYPES, MEMBERS, plain, durationText, monthsText,
   regionName, regionInline, tourImage, imageAlt,
 } from './data.js';
-import { icon, escapeHtml, tourCard, showLoadError, revealOnScroll, replay } from './main.js';
+import { icon, escapeHtml, tourCard, showLoadError, revealOnScroll, replay, pagerHtml } from './main.js';
 import { favoriteSet, enableFavorites } from './suggest.js';
 import { mountBooking } from './booking.js';
 
@@ -41,8 +41,8 @@ export async function initHome() {
   let tours;
   try {
     tours = await getTours();
-  } catch {
-    showLoadError(document.querySelector('[data-route-grid]'));
+  } catch (err) {
+    showLoadError(document.querySelector('[data-route-grid]'), err);
     return;
   }
   const favs = favoriteSet();
@@ -176,22 +176,26 @@ export async function initProducts() {
   const search = document.querySelector('#search');
   const sort = document.querySelector('#sort');
   const toggle = document.querySelector('.filters-toggle');
+  const chipsBox = document.querySelector('[data-active-filters]');
   let tours;
   try {
     tours = await getTours();
-  } catch {
-    showLoadError(grid);
+  } catch (err) {
+    showLoadError(grid, err);
     return;
   }
   const state = readState();
 
-  // Đưa trạng thái từ địa chỉ trang lên các ô lọc
+  // Đưa trạng thái (từ địa chỉ trang hoặc vừa bỏ chip) lên các ô lọc
+  const syncForm = () => {
+    form.querySelectorAll('[name="vung"]').forEach((el) => { el.checked = state.vung.includes(el.value); });
+    form.querySelectorAll('[name="loai"]').forEach((el) => { el.checked = state.loai.includes(el.value); });
+    form.querySelectorAll('[name="gia"]').forEach((el) => { el.checked = el.value === state.gia; });
+    form.querySelectorAll('[name="ngay"]').forEach((el) => { el.checked = el.value === state.ngay; });
+  };
   search.value = state.q;
   sort.value = state.sap;
-  form.querySelectorAll('[name="vung"]').forEach((el) => { el.checked = state.vung.includes(el.value); });
-  form.querySelectorAll('[name="loai"]').forEach((el) => { el.checked = state.loai.includes(el.value); });
-  form.elements.gia.value = state.gia;
-  form.elements.ngay.value = state.ngay;
+  syncForm();
 
   const activeCount = () => state.vung.length + state.loai.length + (state.gia ? 1 : 0) + (state.ngay ? 1 : 0);
 
@@ -201,7 +205,18 @@ export async function initProducts() {
     state.trang = Math.min(state.trang, totalPages);
     writeState(state);
     const n = activeCount();
-    toggle.querySelector('[data-filter-label]').textContent = n ? `Bộ lọc (${n})` : 'Bộ lọc';
+    toggle.querySelector('[data-filter-label]').textContent = n ? `Lọc tour (${n})` : 'Lọc tour';
+    // Lựa chọn đang bật hiện thành chip ngay dưới thanh công cụ, bấm chip để bỏ
+    const chips = [
+      ...state.vung.map((v) => [`vung:${v}`, REGIONS[v]]),
+      ...state.loai.map((v) => [`loai:${v}`, TYPES[v]?.ten]),
+      ...(state.gia ? [[`gia:${state.gia}`, PRICE_RANGES[state.gia].ten]] : []),
+      ...(state.ngay ? [[`ngay:${state.ngay}`, state.ngay === '4' ? 'Từ 4 ngày' : `${state.ngay} ngày`]] : []),
+    ];
+    chipsBox.innerHTML = chips.length
+      ? chips.map(([k, label]) => `<button type="button" class="chip-x" data-remove="${escapeHtml(k)}" aria-label="Bỏ lọc ${escapeHtml(label)}">${escapeHtml(label)}${icon('x')}</button>`).join('')
+        + '<button type="button" class="btn btn--ghost btn--sm" data-clear-all>Xóa tất cả bộ lọc</button>'
+      : '';
 
     if (!result.length) {
       count.textContent = 'Không có tour nào khớp.';
@@ -212,7 +227,7 @@ export async function initProducts() {
           <p class="muted">${state.q ? `Không thấy tour nào có chữ "${escapeHtml(state.q)}". ` : ''}Thử bỏ bớt bộ lọc, hoặc gõ tên tỉnh, thành phố khác.</p>
           <button class="btn btn--ghost" type="button" data-clear-all>${icon('refresh-ccw')}Xóa tìm kiếm và bộ lọc</button>
         </div>`;
-      pages.innerHTML = '';
+      pages.innerHTML = pagerHtml(1, 1);
       return;
     }
     const start = (state.trang - 1) * PAGE_SIZE;
@@ -221,12 +236,7 @@ export async function initProducts() {
     const favs = favoriteSet();
     grid.innerHTML = shown.map((t, i) => tourCard(t, { fav: favs.has(t.id), level: 2, eager: i < 3 })).join('');
     if (animate) replay(grid);
-    pages.innerHTML =
-      totalPages > 1
-        ? Array.from({ length: totalPages }, (_, i) => i + 1)
-            .map((p) => `<li><button type="button" data-page="${p}" ${p === state.trang ? 'aria-current="page"' : ''} aria-label="Trang ${p}">${p}</button></li>`)
-            .join('')
-        : '';
+    pages.innerHTML = pagerHtml(state.trang, totalPages);
     if (scroll) count.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
@@ -283,6 +293,29 @@ export async function initProducts() {
     const open = !form.classList.contains('is-open');
     form.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
+  });
+  chipsBox.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-remove]');
+    if (chip) {
+      const [key, value] = chip.dataset.remove.split(':');
+      if (key === 'vung' || key === 'loai') state[key] = state[key].filter((x) => x !== value);
+      else state[key] = '';
+      syncForm();
+      state.trang = 1;
+      render({ animate: true });
+      (chipsBox.querySelector('.chip-x') || toggle).focus();
+      return;
+    }
+    if (e.target.closest('[data-clear-all]')) {
+      clearAll();
+      toggle.focus();
+    }
+  });
+  // Phím "/" đưa con trỏ vào ô tìm (khi không đang gõ ở ô khác)
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    e.preventDefault();
+    search.focus();
   });
   render();
 }
@@ -378,9 +411,9 @@ function openLightbox(t, start) {
     <div class="lightbox__bar">
       <span data-caption></span>
       <span class="lightbox__nav">
-        ${imgs.length > 1 ? `<button class="icon-btn" type="button" data-move="-1" aria-label="Ảnh trước">${icon('chevron-left')}</button>
-        <button class="icon-btn" type="button" data-move="1" aria-label="Ảnh sau">${icon('chevron-right')}</button>` : ''}
-        <button class="icon-btn" type="button" data-close aria-label="Đóng">${icon('x')}</button>
+        ${imgs.length > 1 ? `<button class="icon-btn" type="button" data-move="-1" aria-label="Xem ảnh trước" aria-keyshortcuts="ArrowLeft" data-tip="Xem ảnh trước (←)" data-tip-pos="top">${icon('chevron-left')}</button>
+        <button class="icon-btn" type="button" data-move="1" aria-label="Xem ảnh sau" aria-keyshortcuts="ArrowRight" data-tip="Xem ảnh sau (→)" data-tip-pos="top">${icon('chevron-right')}</button>` : ''}
+        <button class="icon-btn" type="button" data-close aria-label="Đóng ảnh lớn" aria-keyshortcuts="Escape" data-tip="Đóng ảnh lớn (Esc)" data-tip-pos="top end">${icon('x')}</button>
       </span>
     </div>`;
   const img = dialog.querySelector('img');
@@ -415,8 +448,8 @@ export async function initTourDetail() {
   let tours;
   try {
     tours = await getTours();
-  } catch {
-    showLoadError(root);
+  } catch (err) {
+    showLoadError(root, err);
     return;
   }
   const id = new URLSearchParams(location.search).get('id');
@@ -497,8 +530,8 @@ export async function initAboutPage() {
   let tours;
   try {
     tours = await getTours();
-  } catch {
-    showLoadError(list);
+  } catch (err) {
+    showLoadError(list, err);
     return;
   }
   document.querySelectorAll('[data-member-count]').forEach((el) => {

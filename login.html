@@ -22,7 +22,7 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 6.5c5 0 8.5 1.9 8.5 5.1 0 3.5-4.4 4.6-7 6.6-2.3 1.8-2.5 3.8-1.2 5.3 1.2 1.4 3.5 2.1 6.7 2.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="6.5" r="3" fill="currentColor"/><circle cx="19" cy="25.6" r="3" fill="currentColor"/></svg><span>Hành Trình Việt</span></a>
-      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-menu"></use></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu" data-tip="Mở menu" data-tip-pos="end"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-menu"></use></svg></button>
       <nav class="nav" id="site-nav" aria-label="Menu chính">
         <ul class="nav__list">
           <li><a class="nav__link" href="index.html">Trang chủ</a></li>
@@ -55,7 +55,7 @@
           <label for="login-password">Mật khẩu</label>
           <div class="password">
             <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" required aria-describedby="login-password-error">
-            <button class="password__toggle" type="button" data-toggle-password="login-password" aria-label="Hiện mật khẩu" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-eye"></use></svg></button>
+            <button class="password__toggle" type="button" data-toggle-password="login-password" aria-label="Hiện mật khẩu" data-tip="Hiện mật khẩu" data-tip-pos="end" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-eye"></use></svg></button>
           </div>
           <p class="field__error" id="login-password-error"></p>
         </div>

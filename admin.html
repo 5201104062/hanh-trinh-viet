@@ -22,7 +22,7 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 6.5c5 0 8.5 1.9 8.5 5.1 0 3.5-4.4 4.6-7 6.6-2.3 1.8-2.5 3.8-1.2 5.3 1.2 1.4 3.5 2.1 6.7 2.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="6.5" r="3" fill="currentColor"/><circle cx="19" cy="25.6" r="3" fill="currentColor"/></svg><span>Hành Trình Việt</span></a>
-      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-menu"></use></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu" data-tip="Mở menu" data-tip-pos="end"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-menu"></use></svg></button>
       <nav class="nav" id="site-nav" aria-label="Menu chính">
         <ul class="nav__list">
           <li><a class="nav__link" href="index.html">Trang chủ</a></li>
@@ -39,7 +39,7 @@
     </div>
   </header>
   <main id="main" class="container">
-    <div class="page-head">
+    <div class="page-head" data-view="list">
       <h1>Quản trị</h1>
       <p>Thêm, sửa, xóa tour; xem đơn đặt tour và góp ý. Mọi thay đổi ở đây lưu trong localStorage của trình duyệt này, file JSON gốc không bị sửa.</p>
     </div>
@@ -50,6 +50,7 @@
       <button class="btn" type="button" data-switch><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-log-in"></use></svg>Đăng nhập tài khoản khác</button>
     </div>
     <div class="admin" data-admin hidden>
+      <div data-view="list">
       <section class="admin-section" aria-labelledby="stats-title">
         <h2 class="sr-only" id="stats-title">Thống kê</h2>
         <div class="admin-stats" data-stats></div>
@@ -69,12 +70,14 @@
         <div class="section-head">
           <div><h2 id="tours-title">Danh sách tour</h2><p data-tour-count></p></div>
           <div class="admin-tools">
-            <div class="search">
-              <svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-search"></use></svg>
-              <label class="sr-only" for="admin-search">Tìm tour</label>
-              <input class="input" id="admin-search" type="search" placeholder="Tìm theo tên, điểm đến, người đăng" autocomplete="off">
+            <div class="field">
+              <label for="admin-search">Tìm tour</label>
+              <div class="search">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-search"></use></svg>
+                <input class="input" id="admin-search" type="search" placeholder="Ví dụ: Huế, Thanh Hà" autocomplete="off">
+              </div>
             </div>
-            <button class="btn" type="button" data-add><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-plus"></use></svg>Thêm tour</button>
+            <a class="btn" href="admin.html?tour=moi" data-add><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-plus"></use></svg>Thêm tour</a>
             <button class="btn btn--ghost" type="button" data-reset-data><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-refresh-ccw"></use></svg>Khôi phục dữ liệu gốc</button>
           </div>
         </div>
@@ -105,138 +108,151 @@
           </table>
         </div>
       </section>
-    </div>
+      </div>
 
-    <dialog class="dialog dialog--wide" id="tour-dialog" aria-labelledby="tour-form-title">
-      <form class="admin-form" id="tour-form" novalidate>
-        <h2 id="tour-form-title">Thêm tour mới</h2>
-        <div class="alert" data-form-alert role="alert" hidden></div>
-        <div class="form-grid">
+      <div class="tour-editor" data-view="form" hidden>
+        <nav aria-label="Đường dẫn">
+          <ol class="crumbs">
+            <li><a href="admin.html">Quản trị</a></li>
+            <li aria-current="page" data-form-crumb>Thêm tour</li>
+          </ol>
+        </nav>
+        <form class="tour-form" id="tour-form" novalidate aria-labelledby="tour-form-title">
+          <div class="tour-form__head">
+            <h1 id="tour-form-title">Thêm tour mới</h1>
+            <p class="muted">Ô có dấu<span class="req">*</span> là bắt buộc. Nội dung đang nhập được tự lưu nháp trên trình duyệt này.</p>
+          </div>
+          <div class="alert" data-form-alert role="alert" hidden></div>
+          <div class="form-grid">
         <div class="field span-2">
-          <label for="f-ten">Tên tour</label>
+          <label for="f-ten">Tên tour<span class="req" aria-hidden="true">*</span></label>
           <input class="input" id="f-ten" name="ten" required aria-describedby="f-ten-error" placeholder="Ví dụ: Huế: cố đô bên dòng Hương">
           <p class="field__error" id="f-ten-error"></p>
         </div>
         <div class="field">
-          <label for="f-diemDen">Điểm đến</label>
+          <label for="f-diemDen">Điểm đến<span class="req" aria-hidden="true">*</span></label>
           <input class="input" id="f-diemDen" name="diemDen" required aria-describedby="f-diemDen-error">
           <p class="field__error" id="f-diemDen-error"></p>
         </div>
         <div class="field">
-          <label for="f-tinh">Tỉnh, thành phố</label>
-          <input class="input" id="f-tinh" name="tinh" required aria-describedby="f-tinh-error" placeholder="Theo địa giới mới, ví dụ TP. Huế">
+          <label for="f-tinh">Tỉnh, thành phố<span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="f-tinh" name="tinh" required aria-describedby="f-tinh-hint f-tinh-error" placeholder="Ví dụ: TP. Huế">
+          <p class="field__hint" id="f-tinh-hint">Theo địa giới mới sau khi sáp nhập năm 2025.</p>
           <p class="field__error" id="f-tinh-error"></p>
         </div>
         <div class="field">
-          <label for="f-vung">Miền</label>
+          <label for="f-vung">Miền<span class="req" aria-hidden="true">*</span></label>
           <select class="select" id="f-vung" name="vung"><option value="bac">Miền Bắc</option><option value="trung">Miền Trung</option><option value="nam">Miền Nam</option></select>
           <p class="field__error" id="f-vung-error"></p>
         </div>
         <div class="field">
-          <label for="f-khuVuc">Khu vực</label>
+          <label for="f-khuVuc">Khu vực <span class="muted">(không bắt buộc)</span></label>
           <input class="input" id="f-khuVuc" name="khuVuc" placeholder="Ví dụ: Miền núi phía Bắc">
           <p class="field__error" id="f-khuVuc-error"></p>
         </div>
         <div class="field">
-          <label for="f-soNgay">Số ngày</label>
-          <input class="input num" id="f-soNgay" name="soNgay" type="number" min="0" step="1" inputmode="numeric" aria-describedby="f-soNgay-error" max="15">
+          <label for="f-soNgay">Số ngày<span class="req" aria-hidden="true">*</span></label>
+          <input class="input num" id="f-soNgay" name="soNgay" type="number" min="0" step="1" inputmode="numeric" aria-describedby="f-soNgay-hint f-soNgay-error" max="15">
           <p class="field__error" id="f-soNgay-error"></p>
         </div>
         <div class="field">
-          <label for="f-soDem">Số đêm</label>
-          <input class="input num" id="f-soDem" name="soDem" type="number" min="0" step="1" inputmode="numeric" aria-describedby="f-soDem-error" max="14">
+          <label for="f-soDem">Số đêm<span class="req" aria-hidden="true">*</span></label>
+          <input class="input num" id="f-soDem" name="soDem" type="number" min="0" step="1" inputmode="numeric" aria-describedby="f-soDem-hint f-soDem-error" max="14">
           <p class="field__error" id="f-soDem-error"></p>
         </div>
         <div class="field">
-          <label for="f-gia">Giá người lớn (đ)</label>
-          <input class="input num" id="f-gia" name="gia" type="number" min="0" step="10000" inputmode="numeric" aria-describedby="f-gia-error" >
+          <label for="f-gia">Giá người lớn (đ)<span class="req" aria-hidden="true">*</span></label>
+          <input class="input num" id="f-gia" name="gia" type="number" min="0" step="10000" inputmode="numeric" aria-describedby="f-gia-hint f-gia-error" >
           <p class="field__error" id="f-gia-error"></p>
         </div>
         <div class="field">
-          <label for="f-giaKhachSan">Giá khách sạn mỗi người (đ)</label>
-          <input class="input num" id="f-giaKhachSan" name="giaKhachSan" type="number" min="0" step="10000" inputmode="numeric" aria-describedby="f-giaKhachSan-error" >
+          <label for="f-giaKhachSan">Giá khách sạn mỗi người (đ)<span class="req" aria-hidden="true">*</span></label>
+          <input class="input num" id="f-giaKhachSan" name="giaKhachSan" type="number" min="0" step="10000" inputmode="numeric" aria-describedby="f-giaKhachSan-hint f-giaKhachSan-error" >
           <p class="field__error" id="f-giaKhachSan-error"></p>
         </div>
         <div class="field">
-          <label for="f-giaXe">Giá xe mỗi người (đ)</label>
-          <input class="input num" id="f-giaXe" name="giaXe" type="number" min="0" step="10000" inputmode="numeric" aria-describedby="f-giaXe-error" >
+          <label for="f-giaXe">Giá xe mỗi người (đ)<span class="req" aria-hidden="true">*</span></label>
+          <input class="input num" id="f-giaXe" name="giaXe" type="number" min="0" step="10000" inputmode="numeric" aria-describedby="f-giaXe-hint f-giaXe-error" >
           <p class="field__error" id="f-giaXe-error"></p>
         </div>
         <div class="field">
-          <label for="f-viDo">Vĩ độ (xếp Bắc vào Nam, hiện bản đồ)</label>
-          <input class="input num" id="f-viDo" name="viDo" type="number" step="0.01" inputmode="decimal" aria-describedby="f-viDo-error" min="8" max="24" placeholder="Ví dụ: 16.46">
+          <label for="f-viDo">Vĩ độ <span class="muted">(không bắt buộc)</span></label>
+          <input class="input num" id="f-viDo" name="viDo" type="number" step="0.01" inputmode="decimal" aria-describedby="f-viDo-hint f-viDo-error" min="8" max="24" placeholder="Ví dụ: 16.46">
+          <p class="field__hint" id="f-viDo-hint">Dùng để xếp tour từ Bắc vào Nam và đặt ghim trên bản đồ.</p>
           <p class="field__error" id="f-viDo-error"></p>
         </div>
         <div class="field">
-          <label for="f-kinhDo">Kinh độ (hiện bản đồ)</label>
-          <input class="input num" id="f-kinhDo" name="kinhDo" type="number" step="0.01" inputmode="decimal" aria-describedby="f-kinhDo-error" min="102" max="110" placeholder="Ví dụ: 107.58">
+          <label for="f-kinhDo">Kinh độ <span class="muted">(không bắt buộc)</span></label>
+          <input class="input num" id="f-kinhDo" name="kinhDo" type="number" step="0.01" inputmode="decimal" aria-describedby="f-kinhDo-hint f-kinhDo-error" min="102" max="110" placeholder="Ví dụ: 107.58">
+          <p class="field__hint" id="f-kinhDo-hint">Có cả vĩ độ và kinh độ thì trang chi tiết hiện bản đồ.</p>
           <p class="field__error" id="f-kinhDo-error"></p>
         </div>
         <div class="field">
-          <label for="f-khoiHanh">Nơi khởi hành</label>
+          <label for="f-khoiHanh">Nơi khởi hành <span class="muted">(không bắt buộc)</span></label>
           <input class="input" id="f-khoiHanh" name="khoiHanh" placeholder="Ví dụ: Hà Nội">
           <p class="field__error" id="f-khoiHanh-error"></p>
         </div>
         <div class="field">
-          <label for="f-nguoiDang">Người đăng</label>
+          <label for="f-nguoiDang">Người đăng<span class="req" aria-hidden="true">*</span></label>
           <select class="select" id="f-nguoiDang" name="nguoiDang"></select>
           <p class="field__error" id="f-nguoiDang-error"></p>
         </div>
         <div class="field span-2">
-          <label for="f-phuongTien">Phương tiện</label>
+          <label for="f-phuongTien">Phương tiện <span class="muted">(không bắt buộc)</span></label>
           <textarea class="textarea" id="f-phuongTien" name="phuongTien" rows="2" placeholder="Ví dụ: Xe 16 chỗ đón tại sân bay, thuyền trên sông"></textarea>
           <p class="field__error" id="f-phuongTien-error"></p>
         </div>
         <div class="field span-2">
-          <label for="f-khachSan">Khách sạn</label>
+          <label for="f-khachSan">Khách sạn <span class="muted">(không bắt buộc)</span></label>
           <textarea class="textarea" id="f-khachSan" name="khachSan" rows="2" placeholder="Ví dụ: Khách sạn 3 sao gần trung tâm, phòng đôi"></textarea>
           <p class="field__error" id="f-khachSan-error"></p>
         </div>
         <div class="field span-2">
-          <label for="f-moTa">Mô tả ngắn</label>
+          <label for="f-moTa">Mô tả ngắn<span class="req" aria-hidden="true">*</span></label>
           <textarea class="textarea" id="f-moTa" name="moTa" rows="3" aria-describedby="f-moTa-error"></textarea>
           <p class="field__error" id="f-moTa-error"></p>
         </div>
         <div class="field span-2">
-          <label for="f-noiBat">Điểm nổi bật</label>
+          <label for="f-noiBat">Điểm nổi bật <span class="muted">(không bắt buộc)</span></label>
           <textarea class="textarea" id="f-noiBat" name="noiBat" rows="3" aria-describedby="f-noiBat-hint"></textarea>
           <p class="field__hint" id="f-noiBat-hint">Mỗi dòng một ý.</p>
           <p class="field__error" id="f-noiBat-error"></p>
         </div>
         <div class="field span-2">
-          <label for="f-lichTrinh">Lịch trình</label>
+          <label for="f-lichTrinh">Lịch trình<span class="req" aria-hidden="true">*</span></label>
           <textarea class="textarea" id="f-lichTrinh" name="lichTrinh" rows="4" aria-describedby="f-lichTrinh-hint f-lichTrinh-error"></textarea>
           <p class="field__hint" id="f-lichTrinh-hint">Mỗi dòng là một ngày, viết dạng "Tiêu đề: hoạt động trong ngày".</p>
           <p class="field__error" id="f-lichTrinh-error"></p>
         </div>
           <fieldset class="field span-2">
-            <legend class="field__label">Loại hình</legend>
+            <legend class="field__label">Loại hình<span class="req" aria-hidden="true">*</span></legend>
             <div class="chips" data-types></div>
             <p class="field__error" id="f-loaiHinh-error"></p>
           </fieldset>
           <fieldset class="field span-2">
-            <legend class="field__label">Mùa đẹp (các tháng nên đi)</legend>
+            <legend class="field__label">Mùa đẹp (các tháng nên đi)<span class="req" aria-hidden="true">*</span></legend>
             <div class="chips month-grid" data-months></div>
             <p class="field__error" id="f-muaDep-error"></p>
           </fieldset>
           <div class="field span-2">
-            <label for="f-anh">Ảnh tour (tối đa 3 ảnh)</label>
+            <label for="f-anh">Ảnh tour, tối đa 3 ảnh <span class="muted">(không bắt buộc)</span></label>
             <input class="input input--file" id="f-anh" name="anh" type="file" accept="image/*" multiple aria-describedby="f-anh-note">
             <p class="field__hint" id="f-anh-note" data-image-note></p>
             <div class="previews" data-previews></div>
           </div>
         <div class="field span-2">
-          <label for="f-nguonAnh">Nguồn ảnh</label>
+          <label for="f-nguonAnh">Nguồn ảnh <span class="muted">(không bắt buộc)</span></label>
           <input class="input" id="f-nguonAnh" name="nguonAnh" placeholder="Ví dụ: Ảnh tự chụp, hoặc tên tác giả và giấy phép">
           <p class="field__error" id="f-nguonAnh-error"></p>
         </div>
-        </div>
-        <div class="dialog__actions">
-          <button class="btn" type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-check"></use></svg>Lưu tour</button>
-          <button class="btn btn--ghost" type="button" data-cancel>Hủy</button>
-        </div>
-      </form>
-    </dialog>
+          </div>
+          <div class="form-bar">
+            <button class="btn" type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-check"></use></svg>Lưu tour</button>
+            <a class="btn btn--ghost" href="admin.html" data-cancel>Hủy</a>
+          </div>
+        </form>
+      </div>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="container">

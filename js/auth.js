@@ -6,7 +6,7 @@
    - Kiểm tra dữ liệu ngay khi người dùng đang nhập.
    - Form góp ý ở trang Liên hệ.
    ========================================================================= */
-import { KEYS, storage, formatDateTime, todayISO } from './data.js';
+import { KEYS, storage, formatDateTime, todayISO, storageErrorText } from './data.js';
 
 /** Hai tài khoản dùng thử. Chỉ lưu muối và mã băm, không lưu mật khẩu gốc. */
 const DEMO_USERS = [
@@ -61,29 +61,43 @@ export function checkPassword(value) {
 }
 
 /**
- * Gắn kiểm tra cho một ô nhập. Lỗi hiện ngay khi đang gõ; ô còn trống thì chỉ báo khi rời ô hoặc bấm gửi.
- * Trả về hàm kiểm tra để gọi lại khi bấm gửi form.
+ * Gắn kiểm tra cho một ô nhập, kiểu "rời ô mới báo lỗi":
+ * - đang gõ lần đầu: không báo lỗi;
+ * - rời ô (hoặc chọn xong ở ô chọn, ô ngày): kiểm tra, sai thì báo;
+ * - đang báo lỗi mà người dùng sửa: xóa lỗi ngay ở phím đầu tiên, rời ô thì kiểm tra lại.
+ * Trả về hàm kiểm tra để gọi khi bấm gửi; hàm.refresh() kiểm tra lại nếu ô đã được rời qua một lần.
  */
 export function watchField(input, check) {
   const error = document.getElementById(`${input.id}-error`);
   let touched = false;
-  const run = (force = false) => {
+  const show = (message) => {
+    input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    if (error) error.textContent = message || '';
+  };
+  const run = () => {
     const message = check(input.value, input);
-    const show = message && (touched || force || input.value !== '');
-    input.setAttribute('aria-invalid', show ? 'true' : 'false');
-    if (error) error.textContent = show ? message : '';
+    show(message);
     return !message;
   };
-  input.addEventListener('input', () => run());
-  input.addEventListener('change', () => run());
+  input.addEventListener('input', () => {
+    if (input.getAttribute('aria-invalid') === 'true') show('');
+  });
   input.addEventListener('blur', () => {
     touched = true;
     run();
   });
-  return () => {
+  if (input.tagName === 'SELECT' || input.type === 'date') {
+    input.addEventListener('change', () => {
+      touched = true;
+      run();
+    });
+  }
+  const validate = () => {
     touched = true;
-    return run(true);
+    return run();
   };
+  validate.refresh = () => (touched ? run() : true);
+  return validate;
 }
 
 /** Kiểm tra cả form, đưa con trỏ tới ô lỗi đầu tiên. */
@@ -97,9 +111,6 @@ export function validateAll(checks) {
 }
 
 /* ---------- Trạng thái đang xử lý của nút ---------- */
-
-/** Đợi một chút (để vòng xoay "đang xử lý" kịp hiện, không nháy rồi tắt). */
-export const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Bật, tắt trạng thái đang xử lý: khóa nút, hiện vòng xoay và chữ "Đang ...". */
 export function setBusy(button, busy, text = 'Đang xử lý...') {
@@ -117,6 +128,79 @@ export function setBusy(button, busy, text = 'Đang xử lý...') {
     if (button.dataset.label !== undefined) button.innerHTML = button.dataset.label;
     delete button.dataset.label;
   }
+}
+
+/**
+ * Chạy một việc gắn với nút bấm. Việc kéo dài quá 0,1 giây thì nút mới hiện vòng xoay "Đang ...";
+ * việc xong ngay (như lưu vào localStorage) thì không hiện gì cho khỏi nháy.
+ * Trong lúc việc đang chạy, bấm thêm không có tác dụng (trả về undefined).
+ */
+export async function withBusy(button, text, task) {
+  if (button?.dataset.running) return undefined;
+  if (button) button.dataset.running = '1';
+  const timer = setTimeout(() => setBusy(button, true, text), 100);
+  try {
+    return await task();
+  } finally {
+    clearTimeout(timer);
+    setBusy(button, false);
+    if (button) delete button.dataset.running;
+  }
+}
+
+/* ---------- Lưu nháp form ---------- */
+
+/**
+ * Tự lưu nội dung đang nhập dở vào localStorage (trừ mật khẩu và file); mở lại trang thì điền lại,
+ * kèm nút "Xóa bản nháp". Trả về { save, clear }: gọi clear() sau khi gửi form thành công.
+ */
+export function keepDraft(form, name, { skip = [], onChange } = {}) {
+  const key = `htv_draft_${name}`;
+  const fields = () => [...form.elements].filter(
+    (el) => el.name && !skip.includes(el.name) && !['password', 'file', 'submit', 'button', 'reset'].includes(el.type),
+  );
+  const save = () => {
+    const data = {};
+    for (const el of fields()) {
+      if (el.type === 'checkbox') {
+        data[el.name] ||= [];
+        if (el.checked) data[el.name].push(el.value);
+      } else if (el.type === 'radio') {
+        if (el.checked) data[el.name] = el.value;
+      } else {
+        data[el.name] = el.value;
+      }
+    }
+    storage.set(key, { at: Date.now(), data });
+  };
+  const clear = () => {
+    storage.remove(key);
+    form.querySelector('.draft-note')?.remove();
+  };
+  const saved = storage.get(key, null);
+  if (saved?.data) {
+    for (const el of fields()) {
+      const v = saved.data[el.name];
+      if (v === undefined) continue;
+      if (el.type === 'checkbox') el.checked = Array.isArray(v) && v.includes(el.value);
+      else if (el.type === 'radio') el.checked = el.value === v;
+      else el.value = v;
+    }
+    const note = document.createElement('p');
+    note.className = 'draft-note';
+    note.setAttribute('role', 'status');
+    note.innerHTML = '<span>Đã điền lại nội dung bạn nhập dở lần trước.</span><button type="button">Xóa bản nháp</button>';
+    note.querySelector('button').addEventListener('click', () => {
+      clear();
+      form.reset();
+      onChange?.('discard');
+    });
+    form.prepend(note);
+    onChange?.('restore');
+  }
+  form.addEventListener('input', save);
+  form.addEventListener('change', save);
+  return { save, clear };
 }
 
 /** Nút hiện hoặc ẩn mật khẩu nằm cạnh ô mật khẩu. */
@@ -194,12 +278,12 @@ export async function register({ name, email, password }) {
   const users = getUsers();
   const mail = normalizeEmail(email);
   if (users.some((u) => u.email === mail)) {
-    return { ok: false, field: 'email', message: 'Email này đã có tài khoản. Hãy đăng nhập.' };
+    return { ok: false, field: 'email', message: 'Email này đã có tài khoản. Đăng nhập bằng email này, hoặc dùng email khác.' };
   }
   const salt = randomHex();
   const user = { name: name.trim(), email: mail, role: 'user', salt, hash: await sha256(salt + password), createdAt: new Date().toISOString() };
   const saved = storage.set(KEYS.users, [...users, user]);
-  if (!saved.ok) return { ok: false, message: 'Không lưu được tài khoản: trình duyệt đang chặn hoặc bộ nhớ đã đầy.' };
+  if (!saved.ok) return { ok: false, message: storageErrorText('tạo tài khoản', saved) };
   startSession(user, true);
   return { ok: true };
 }
@@ -207,36 +291,36 @@ export async function register({ name, email, password }) {
 export async function login({ email, password, remember }) {
   const user = getUsers().find((u) => u.email === normalizeEmail(email));
   if (!user || user.hash !== (await sha256(user.salt + password))) {
-    return { ok: false, message: 'Email hoặc mật khẩu chưa đúng.' };
+    return { ok: false, message: 'Email hoặc mật khẩu chưa đúng. Kiểm tra lại chữ hoa, chữ thường, hoặc đăng ký nếu chưa có tài khoản.' };
   }
   const saved = startSession(user, remember);
-  if (!saved.ok) return { ok: false, message: 'Không lưu được phiên đăng nhập: trình duyệt đang chặn bộ nhớ.' };
+  if (!saved.ok) return { ok: false, message: storageErrorText('đăng nhập', saved) };
   return { ok: true };
 }
 
 export async function changePassword(oldPassword, newPassword) {
   const me = currentUser();
-  if (!me) return { ok: false, message: 'Bạn cần đăng nhập lại.' };
+  if (!me) return { ok: false, message: 'Phiên đăng nhập đã hết. Đăng nhập lại để tiếp tục.' };
   const users = getUsers();
   const user = users.find((u) => u.email === me.email);
   if (user.hash !== (await sha256(user.salt + oldPassword))) {
-    return { ok: false, field: 'old', message: 'Mật khẩu hiện tại chưa đúng.' };
+    return { ok: false, field: 'old', message: 'Mật khẩu hiện tại chưa đúng. Nhập mật khẩu bạn đang dùng để đăng nhập.' };
   }
   user.salt = randomHex();
   user.hash = await sha256(user.salt + newPassword);
   const saved = storage.set(KEYS.users, users);
-  return saved.ok ? { ok: true } : { ok: false, message: 'Không lưu được mật khẩu mới.' };
+  return saved.ok ? { ok: true } : { ok: false, message: storageErrorText('lưu mật khẩu mới', saved) };
 }
 
 /** Lưu họ tên, số điện thoại, ngày sinh, địa chỉ. Email là tên đăng nhập nên không đổi. */
 export function updateProfile({ name, phone, birthday, address }) {
   const me = currentUser();
-  if (!me) return { ok: false, message: 'Bạn cần đăng nhập lại.' };
+  if (!me) return { ok: false, message: 'Phiên đăng nhập đã hết. Đăng nhập lại để tiếp tục.' };
   const users = getUsers();
   const user = users.find((u) => u.email === me.email);
   Object.assign(user, { name: name.trim(), phone: phone.trim(), birthday, address: address.trim(), updatedAt: new Date().toISOString() });
   const saved = storage.set(KEYS.users, users);
-  if (!saved.ok) return { ok: false, message: 'Không lưu được thông tin: trình duyệt đang chặn hoặc bộ nhớ đã đầy.' };
+  if (!saved.ok) return { ok: false, message: storageErrorText('lưu thông tin', saved) };
   document.dispatchEvent(new CustomEvent('htv:user-updated'));
   return { ok: true };
 }
@@ -283,13 +367,10 @@ export function initLoginPage() {
     showAlert(alert, '');
     if (!validateAll(checks)) return;
     const button = form.querySelector('[type="submit"]');
-    setBusy(button, true, 'Đang đăng nhập...');
-    const [result] = await Promise.all([
-      login({ email: email.value, password: password.value, remember: form.elements.remember.checked }),
-      wait(450),
-    ]);
+    const result = await withBusy(button, 'Đang đăng nhập...', () =>
+      login({ email: email.value, password: password.value, remember: form.elements.remember.checked }));
+    if (!result) return;
     if (!result.ok) {
-      setBusy(button, false);
       showAlert(alert, result.message);
       password.focus();
       return;
@@ -317,19 +398,17 @@ export function initRegisterPage() {
     [password, watchField(password, checkPassword)],
     [confirm, runConfirm],
   ];
-  password.addEventListener('input', () => {
-    if (confirm.value) runConfirm();
-  });
+  password.addEventListener('input', () => runConfirm.refresh());
   const alert = form.querySelector('[data-alert]');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     showAlert(alert, '');
     if (!validateAll(checks)) return;
     const button = form.querySelector('[type="submit"]');
-    setBusy(button, true, 'Đang tạo tài khoản...');
-    const [result] = await Promise.all([register({ name: name.value, email: email.value, password: password.value }), wait(500)]);
+    const result = await withBusy(button, 'Đang tạo tài khoản...', () =>
+      register({ name: name.value, email: email.value, password: password.value }));
+    if (!result) return;
     if (!result.ok) {
-      setBusy(button, false);
       if (result.field === 'email') {
         email.setAttribute('aria-invalid', 'true');
         document.getElementById(`${email.id}-error`).textContent = result.message;
@@ -371,18 +450,15 @@ export function initAccountPage() {
     [fresh, watchField(fresh, (v) => checkPassword(v) || (v === old.value ? 'Mật khẩu mới phải khác mật khẩu hiện tại.' : ''))],
     [confirm, runConfirm],
   ];
-  fresh.addEventListener('input', () => {
-    if (confirm.value) runConfirm();
-  });
+  fresh.addEventListener('input', () => runConfirm.refresh());
   const alert = form.querySelector('[data-alert]');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     showAlert(alert, '');
     if (!validateAll(checks)) return;
     const button = form.querySelector('[type="submit"]');
-    setBusy(button, true, 'Đang đổi mật khẩu...');
-    const [result] = await Promise.all([changePassword(old.value, fresh.value), wait(450)]);
-    setBusy(button, false);
+    const result = await withBusy(button, 'Đang đổi mật khẩu...', () => changePassword(old.value, fresh.value));
+    if (!result) return;
     if (!result.ok) {
       if (result.field === 'old') {
         old.setAttribute('aria-invalid', 'true');
@@ -448,10 +524,9 @@ function initProfileForm() {
     showAlert(alert, '');
     if (!validateAll(checks)) return;
     const button = form.querySelector('[data-save]');
-    setBusy(button, true, 'Đang lưu...');
-    await wait(450);
-    const result = updateProfile({ name: f.name.value, phone: f.phone.value, birthday: f.birthday.value, address: f.address.value });
-    setBusy(button, false);
+    const result = await withBusy(button, 'Đang lưu...', async () =>
+      updateProfile({ name: f.name.value, phone: f.phone.value, birthday: f.birthday.value, address: f.address.value }));
+    if (!result) return;
     if (!result.ok) {
       showAlert(alert, result.message);
       alert.focus();
@@ -488,9 +563,12 @@ export function initContactPage() {
     [message, watchField(message, checkMessage)],
   ];
   const counter = form.querySelector('[data-counter]');
-  message.addEventListener('input', () => {
+  const updateCounter = () => {
     counter.textContent = `${message.value.length}/500`;
-  });
+  };
+  message.addEventListener('input', updateCounter);
+  const draft = keepDraft(form, 'gop-y', { onChange: updateCounter });
+  updateCounter();
   const alert = form.querySelector('[data-alert]');
   const starsError = document.getElementById('rating-error');
   form.addEventListener('submit', async (e) => {
@@ -504,10 +582,6 @@ export function initContactPage() {
       form.querySelector('.stars input')?.focus();
       return;
     }
-    const button = form.querySelector('[type="submit"]');
-    setBusy(button, true, 'Đang gửi...');
-    await wait(500);
-    setBusy(button, false);
     const list = storage.get(KEYS.feedback, []);
     const entry = {
       id: `gy-${Date.now()}`,
@@ -520,9 +594,10 @@ export function initContactPage() {
     };
     const saved = storage.set(KEYS.feedback, [entry, ...(Array.isArray(list) ? list : [])]);
     if (!saved.ok) {
-      showAlert(alert, 'Không lưu được góp ý: trình duyệt đang chặn hoặc bộ nhớ đã đầy.');
+      showAlert(alert, storageErrorText('gửi góp ý', saved));
       return;
     }
+    draft.clear();
     form.reset();
     counter.textContent = '0/500';
     if (user) {

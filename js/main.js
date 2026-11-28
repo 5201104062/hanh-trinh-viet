@@ -39,7 +39,7 @@ export function toast(message, { type = 'ok', href, linkText } = {}) {
 
 /* ---------- Hộp xác nhận (thay cho confirm() mặc định) ---------- */
 
-export function confirmDialog({ title, message, confirmText = 'Đồng ý', danger = false }) {
+export function confirmDialog({ title, message, confirmText = 'Đồng ý', cancelText = 'Hủy', danger = false }) {
   return new Promise((resolve) => {
     const dialog = document.createElement('dialog');
     dialog.className = 'dialog';
@@ -50,7 +50,7 @@ export function confirmDialog({ title, message, confirmText = 'Đồng ý', dang
         <p class="muted">${escapeHtml(message)}</p>
         <div class="dialog__actions">
           <button class="btn ${danger ? 'btn--danger' : ''}" value="ok">${escapeHtml(confirmText)}</button>
-          <button class="btn btn--ghost" value="cancel" autofocus>Hủy</button>
+          <button class="btn btn--ghost" value="cancel" autofocus>${escapeHtml(cancelText)}</button>
         </div>
       </form>`;
     document.body.append(dialog);
@@ -86,7 +86,7 @@ export function tourCard(t, { fav = false, level = 3, eager = false } = {}) {
           <span class="tour-card__price num">${formatVND(t.gia)}</span>
         </p>
       </div>
-      <button class="fav-btn" type="button" data-fav="${escapeHtml(t.id)}" aria-pressed="${fav}" aria-label="Yêu thích: ${escapeHtml(t.diemDen)}">${icon('heart')}</button>
+      <button class="fav-btn" type="button" data-fav="${escapeHtml(t.id)}" aria-pressed="${fav}" aria-label="Lưu vào yêu thích: ${escapeHtml(t.diemDen)}" data-tip="Lưu vào yêu thích" data-tip-pos="end">${icon('heart')}</button>
     </article>`;
 }
 
@@ -96,20 +96,43 @@ export function skeletonCards(n = 3) {
   return `<p class="sr-only">Đang tải danh sách tour...</p>${card.repeat(n)}`;
 }
 
-/** Thông báo khi không đọc được dữ liệu tour, kèm nút tải lại. */
-export function showLoadError(el) {
+/** Thông báo khi không đọc được dữ liệu tour: nói rõ vì sao, nút tải lại và nút chép chi tiết lỗi để báo nhóm. */
+export function showLoadError(el, err) {
   if (!el) return;
   const local = location.protocol === 'file:';
+  const detail = `${err?.message || err || 'Không rõ lỗi'} | ${location.href} | ${new Date().toISOString()}`;
   el.innerHTML = `
     <div class="empty" role="alert">
       ${icon('circle-alert')}
       <h2>Chưa tải được danh sách tour</h2>
       <p class="muted">${local
-        ? 'Trình duyệt không cho đọc file JSON khi mở trang bằng cách nhấp đúp. Hãy mở web bằng Live Server trong VS Code hoặc qua địa chỉ GitHub Pages.'
-        : 'Kết nối mạng đang chập chờn hoặc máy chủ chưa phản hồi. Kiểm tra mạng rồi tải lại trang.'}</p>
-      <button class="btn" type="button" data-reload>${icon('refresh-ccw')}Tải lại trang</button>
+        ? 'Trình duyệt không cho đọc file JSON khi mở trang bằng cách nhấp đúp. Mở web bằng Live Server trong VS Code hoặc qua địa chỉ GitHub Pages.'
+        : 'Mạng đang chập chờn hoặc máy chủ chưa phản hồi nên chưa có dữ liệu tour. Kiểm tra mạng rồi tải lại trang.'}</p>
+      <div class="dialog__actions">
+        <button class="btn" type="button" data-reload>${icon('refresh-ccw')}Tải lại trang</button>
+        <button class="btn btn--ghost" type="button" data-copy-error>Sao chép chi tiết lỗi</button>
+      </div>
     </div>`;
   el.querySelector('[data-reload]').addEventListener('click', () => location.reload());
+  el.querySelector('[data-copy-error]').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(detail);
+      toast('Đã chép chi tiết lỗi. Dán vào tin nhắn gửi nhóm.');
+    } catch {
+      toast('Chưa chép được. Chụp màn hình trang này gửi nhóm.', { type: 'error' });
+    }
+  });
+}
+
+/** Phân trang: luôn hiện, kể cả khi chỉ có 1 trang; nút Trang trước, Trang sau mờ đi nhưng vẫn đọc được. */
+export function pagerHtml(current, total) {
+  const btn = (page, label, attrs = '') => `<li><button type="button" data-page="${page}" ${attrs}>${label}</button></li>`;
+  return [
+    btn(current - 1, `${icon('chevron-left')}Trang trước`, current <= 1 ? 'disabled' : ''),
+    ...Array.from({ length: total }, (_, i) => i + 1)
+      .map((p) => btn(p, p, `aria-label="Trang ${p}"${p === current ? ' aria-current="page"' : ''}`)),
+    btn(current + 1, `Trang sau${icon('chevron-right')}`, current >= total ? 'disabled' : ''),
+  ].join('');
 }
 
 /** Chạy lại hiệu ứng CSS gắn với một lớp (dùng khi nội dung vừa được thay mới). */
@@ -152,6 +175,7 @@ function initMobileMenu() {
     nav.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+    toggle.dataset.tip = open ? 'Đóng menu' : 'Mở menu';
     toggle.querySelector('use')?.setAttribute('href', `icons/sprite.svg#i-${open ? 'x' : 'menu'}`);
   };
   toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
@@ -161,7 +185,7 @@ function initMobileMenu() {
       toggle.focus();
     }
   });
-  matchMedia('(min-width: 901px)').addEventListener('change', () => setOpen(false));
+  matchMedia('(min-width: 1081px)').addEventListener('change', () => setOpen(false));
 }
 
 function initAccount() {

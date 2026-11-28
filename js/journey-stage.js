@@ -35,8 +35,8 @@ class JourneyStage extends HTMLElement {
     this.renderShell();
     try {
       this.all = await getTours();
-    } catch {
-      showLoadError(this.$track);
+    } catch (err) {
+      showLoadError(this.$track, err);
       return;
     }
     const params = new URLSearchParams(location.search);
@@ -73,9 +73,9 @@ class JourneyStage extends HTMLElement {
             <p class="stage__counter num" data-counter></p>
           </div>
           <div class="stage__controls">
-            <button class="icon-btn" type="button" data-prev aria-label="Tour trước">${icon('chevron-left')}</button>
-            <button class="icon-btn" type="button" data-toggle aria-label="Tạm dừng tự chạy">${icon('pause')}</button>
-            <button class="icon-btn" type="button" data-next aria-label="Tour tiếp theo">${icon('chevron-right')}</button>
+            <button class="icon-btn" type="button" data-prev aria-label="Xem tour trước" aria-keyshortcuts="ArrowLeft" data-tip="Xem tour trước (←)" data-tip-pos="top">${icon('chevron-left')}</button>
+            <button class="icon-btn" type="button" data-toggle aria-label="Tạm dừng tự chạy" data-tip="Tạm dừng tự chạy" data-tip-pos="top end">${icon('pause')}</button>
+            <button class="icon-btn" type="button" data-next aria-label="Xem tour tiếp theo" aria-keyshortcuts="ArrowRight" data-tip="Xem tour tiếp theo (→)" data-tip-pos="top end">${icon('chevron-right')}</button>
           </div>
         </div>
         <p class="sr-only" data-live aria-live="polite"></p>
@@ -267,6 +267,7 @@ class JourneyStage extends HTMLElement {
   setUserPause(on) {
     this.hold('user', on);
     this.$toggle.setAttribute('aria-label', on ? 'Tiếp tục tự chạy' : 'Tạm dừng tự chạy');
+    this.$toggle.dataset.tip = on ? 'Tiếp tục tự chạy' : 'Tạm dừng tự chạy';
     this.$toggle.querySelector('use').setAttribute('href', `icons/sprite.svg#i-${on ? 'play' : 'pause'}`);
   }
 
