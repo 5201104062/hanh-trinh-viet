@@ -21,9 +21,10 @@
     ],
     "loaiHinh": ["nui", "am-thuc"],
     "muaDep": [1, 2, 3, 11, 12],
-    "anh": ["images/tours/da-lat-3n2d-1.webp"],
+    "anh": ["images/tours/da-lat-3n2d-1.webp", "images/tours/da-lat-3n2d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "P. Hughes", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Da_Lat_-_Xuan_Huong_Lake.jpg", "moTa": "Hồ Xuân Hương, Đà Lạt"}
+      {"tacGia": "P. Hughes", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Da_Lat_-_Xuan_Huong_Lake.jpg", "moTa": "Hồ Xuân Hương, Đà Lạt"},
+      {"tacGia": "Hmoong", "giayPhep": "CC BY 2.0", "link": "https://commons.wikimedia.org/wiki/File:Doi_che_Cau_Dat.jpg", "moTa": "Đồi chè Cầu Đất, Đà Lạt"}
     ],
     "nguoiDang": "Nhật Phi"
   },
@@ -49,8 +50,9 @@
     ],
     "loaiHinh": ["bien", "van-hoa"],
     "muaDep": [2, 3, 4, 5, 6, 7, 8],
-    "anh": ["images/tours/nha-trang-3n2d-1.webp"],
+    "anh": ["images/tours/nha-trang-3n2d-1.webp", "images/tours/nha-trang-3n2d-2.webp"],
     "nguonAnh": [
+      {"tacGia": "Makarenko Sasha", "giayPhep": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:Th%C3%A1p_B%C3%A0_PONAGAR_-_panoramio.jpg", "moTa": "Tháp Bà Ponagar, Nha Trang"},
       {"tacGia": "Christophe95", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Nha_Trang_Beach_10.jpg", "moTa": "Bãi biển Nha Trang lúc chiều tà"}
     ],
     "nguoiDang": "Nhật Phi"

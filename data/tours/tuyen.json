@@ -137,8 +137,8 @@
     "muaDep": [1, 2, 3, 4, 11, 12],
     "anh": ["images/tours/vung-tau-2n1d-1.webp", "images/tours/vung-tau-2n1d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Willyvu", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_%C4%91%E1%BA%B9p_V%C5%A9ng_T%C3%A0u_-_On_the_Back_Beach_1.jpg", "moTa": "Bãi Sau, Vũng Tàu"},
-      {"tacGia": "Willyvu", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:%E1%BA%A2nh_%C4%91%E1%BA%B9p_V%C5%A9ng_T%C3%A0u_-_Bi%E1%BB%83n_b%C3%A3i_sau_-_G%E1%BA%A7n_H%C3%B2n_B%C3%A0.jpg", "moTa": "Bãi Sau gần Hòn Bà, Vũng Tàu"}
+      {"tacGia": "BrightRaven", "giayPhep": "CC BY 3.0", "link": "https://commons.wikimedia.org/wiki/File:Vung_Tau_Cap_Saint-Jacques.JPG", "moTa": "Bờ biển Vũng Tàu nhìn từ trên cao"},
+      {"tacGia": "Chris Phan", "giayPhep": "CC BY-SA 2.0", "link": "https://commons.wikimedia.org/wiki/File:Statue_of_Jesus_in_Vung_Tau.jpg", "moTa": "Tượng Chúa Kitô Vua trên núi Nhỏ, Vũng Tàu"}
     ],
     "nguoiDang": "Bùi Tuyển"
   }

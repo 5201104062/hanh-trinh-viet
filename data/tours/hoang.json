@@ -81,8 +81,8 @@
     "muaDep": [1, 2, 3, 11, 12],
     "anh": ["images/tours/moc-chau-2n1d-1.webp", "images/tours/moc-chau-2n1d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Linh Pham", "giayPhep": "CC0", "link": "https://commons.wikimedia.org/wiki/File:M%E1%BB%99c_Ch%C3%A2u_District,_Vietnam_(Unsplash).jpg", "moTa": "Đồi núi Mộc Châu"},
-      {"tacGia": "Linh Pham", "giayPhep": "CC0", "link": "https://commons.wikimedia.org/wiki/File:Foggy_mountain_(Unsplash).jpg", "moTa": "Sương mù trên núi Mộc Châu"}
+      {"tacGia": "Trần Kiên Trung", "giayPhep": "CC BY 2.0", "link": "https://commons.wikimedia.org/wiki/File:Moc_Chau_trong_suong_som_(20880297811).jpg", "moTa": "Đồi chè Mộc Châu trong sương sớm"},
+      {"tacGia": "Buileducanh", "giayPhep": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:MocChau.jpg", "moTa": "Hoa đào nở ở Mộc Châu"}
     ],
     "nguoiDang": "Hoàng Vĩnh"
   },
