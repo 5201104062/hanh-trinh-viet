@@ -308,8 +308,12 @@ export function currentUser() {
     : null;
 }
 
+/** Đang đăng xuất: bỏ qua tin báo của Firebase để không lưu lại phiên vừa xóa. */
+let signingOut = false;
+
 /** Đăng xuất: xóa phiên trên máy này, với Firebase thì báo cả máy chủ. */
 export async function logout() {
+  signingOut = true;
   clearSession();
   if (!cloudOn) return;
   try {
@@ -420,6 +424,8 @@ export function watchCloudSession() {
   if (!cloudOn) return;
   firebase()
     .then((fb) => fb.onAuthStateChanged(fb.auth, (user) => {
+      // Bấm Đăng xuất lúc Firebase chưa tải xong: tin báo "vẫn đăng nhập" tới sau, không được lưu lại phiên
+      if (signingOut) return;
       const session = readSession();
       if (user) {
         if (!session?.cloud || session.email !== user.email) {

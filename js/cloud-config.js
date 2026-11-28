@@ -19,8 +19,12 @@ export const FIREBASE = {
   appId: '1:47827879966:web:853b29eae3a9208556460f',
 };
 
-/** Ví dụ: { serviceId: 'service_xxx', templateId: 'template_xxx', publicKey: 'xxxxxxxx' } */
-export const EMAILJS = null;
+/** EmailJS: dịch vụ Gmail, mẫu "Xác nhận đặt tour", Public Key (không phải Private Key). */
+export const EMAILJS = {
+  serviceId: 'service_tla35kg',
+  templateId: 'template_p85ya1q',
+  publicKey: '0TAAfmABtAFGLCS06',
+};
 
 /** Tài khoản có email trong danh sách này được vào trang Quản trị. */
 export const ADMIN_EMAILS = ['admin@hanhtrinhviet.example'];

@@ -336,7 +336,9 @@ function showConfirmation(b) {
         <div><dt>Combo</dt><dd>${b.combo ? 'Có khách sạn và xe' : 'Không'}</dd></div>
         <div><dt>Tổng tiền</dt><dd class="num">${formatVND(b.tongTien)}</dd></div>
       </dl>
-      ${emailOn ? `<p class="email-status" data-email-status role="status"><span class="spinner" aria-hidden="true"></span>Đang gửi email xác nhận tới ${escapeHtml(b.email)}...</p>` : ''}
+      ${!emailOn ? '' : canMail(b.email)
+    ? `<p class="email-status" data-email-status role="status"><span class="spinner" aria-hidden="true"></span>Đang gửi email xác nhận tới ${escapeHtml(b.email)}...</p>`
+    : `<p class="email-status" data-email-skipped role="status">${icon('info')}<span>${escapeHtml(b.email)} là địa chỉ mẫu nên không có email xác nhận. Muốn nhận email, hãy đặt tour bằng email thật của bạn.</span></p>`}
       <p class="demo-note">${icon('info')}<span>Đơn đã lưu vào mục Tour đã đặt, bạn xem lại hoặc hủy đơn ở đó.</span></p>
       <div class="dialog__actions">
         <a class="btn" href="bookings.html">Xem tour đã đặt</a>
@@ -347,8 +349,15 @@ function showConfirmation(b) {
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => dialog.remove());
   dialog.showModal();
-  if (emailOn) emailBooking(b, dialog.querySelector('[data-email-status]'));
+  if (emailOn && canMail(b.email)) emailBooking(b, dialog.querySelector('[data-email-status]'));
 }
+
+/**
+ * Tên miền dành riêng cho ví dụ (như hanhtrinhviet.example của tài khoản dùng thử) không có hộp thư thật:
+ * gửi tới chỉ bị trả về và tốn lượt gửi của EmailJS, nên bỏ qua.
+ */
+const SAMPLE_MAIL = /@(?:[^@]+\.)?(?:example|test|invalid|localhost)$|@example\.(?:com|net|org)$/i;
+const canMail = (email) => !SAMPLE_MAIL.test(String(email).trim());
 
 /** Gửi email xác nhận đơn cho khách (EmailJS). Gửi không được thì báo, đơn vẫn giữ nguyên. */
 async function emailBooking(b, statusEl) {

@@ -573,6 +573,8 @@ journey-stage { display: contents; }
 .account-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--s-7); padding-bottom: var(--s-8); }
 .account-side { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-5); border: 1px solid var(--c-line); border-radius: 14px; }
 .account-side h2 { font-size: var(--fs-lg); line-height: 1.2; }
+.account-side > * { min-width: 0; }
+.account-side h2, .account-side [data-user-email] { overflow-wrap: anywhere; } /* email, tên dài thì xuống dòng, không tràn khỏi thẻ */
 .account-main { display: grid; gap: var(--s-7); }
 .account-main section { display: grid; gap: var(--s-4); }
 .account-main h2 { font-size: var(--fs-lg); }

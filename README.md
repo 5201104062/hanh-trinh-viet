@@ -54,7 +54,7 @@ Web đọc dữ liệu tour bằng `fetch()`, nên **không mở được bằng
 | Khách | demo@hanhtrinhviet.example | Demo@123 |
 | Quản trị | admin@hanhtrinhviet.example | Admin@123 |
 
-Hai tài khoản này là tài khoản dùng chung, ai cũng biết mật khẩu, nên không đổi được mật khẩu; họ tên sửa ở trang Tài khoản chỉ lưu trên máy đang dùng. Muốn thử đổi mật khẩu hay quên mật khẩu, hãy đăng ký tài khoản riêng bằng email thật.
+Hai tài khoản này là tài khoản dùng chung, ai cũng biết mật khẩu, nên không đổi được mật khẩu; họ tên sửa ở trang Tài khoản chỉ lưu trên máy đang dùng. Muốn thử đổi mật khẩu hay quên mật khẩu, hãy đăng ký tài khoản riêng bằng email thật. Email của hai tài khoản này là địa chỉ mẫu (`.example`) nên đặt tour sẽ không có email xác nhận; muốn nhận email thì sửa ô Email trong form đặt tour thành email thật.
 
 ## Tài khoản và email
 
@@ -63,7 +63,7 @@ Hai tài khoản này là tài khoản dùng chung, ai cũng biết mật khẩu
   - Quên mật khẩu (`login.html?quen=1`): Firebase gửi email có link đặt mật khẩu mới, đặt xong quay về trang Đăng nhập.
   - Họ tên lưu theo tài khoản Firebase. Số điện thoại, ngày sinh, địa chỉ lưu trên trình duyệt (`htv_profiles`).
   - Tài khoản có email nằm trong `ADMIN_EMAILS` được vào trang Quản trị.
-- **EmailJS** gửi email xác nhận đặt tour cho khách, không cần máy chủ riêng (gói miễn phí 200 email/tháng). Gửi không được thì đơn vẫn lưu và hộp "Đặt tour thành công" báo lý do.
+- **EmailJS** gửi email xác nhận đặt tour cho khách, không cần máy chủ riêng (gói miễn phí 200 email/tháng). Gửi không được thì đơn vẫn lưu và hộp "Đặt tour thành công" báo lý do. Địa chỉ mẫu (tên miền `.example`, `.test`, `example.com`...) thì không gửi, vì không có hộp thư thật và chỉ tốn lượt gửi.
 - Mã kết nối nằm trong `js/cloud-config.js`. Đây là mã công khai của ứng dụng web, được phép nằm trong code. **Không bao giờ** dán Private Key của EmailJS vào đây.
 - Để `FIREBASE = null` thì web quay về chế độ cũ: tài khoản lưu trong localStorage, mật khẩu băm SHA-256 kèm chuỗi muối ngẫu nhiên. Để `EMAILJS = null` thì không gửi email.
 - Thêm địa chỉ web mới (ví dụ khi đổi tên repo) vào Firebase Console → Authentication → Settings → **Authorized domains**, nếu không thì chức năng Quên mật khẩu sẽ báo lỗi.
