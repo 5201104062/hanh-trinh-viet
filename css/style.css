@@ -219,15 +219,15 @@ ul, ol { margin: 0; padding: 0; }
 
 /* ---------- Thẻ tour ---------- */
 .tour-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-5); }
-/* Thẻ cao hơn rộng (4:5); ảnh luôn chiếm đúng 2/3 chiều cao, phần chữ 1/3 */
+/* Ảnh vuông ở trên (khoảng 2/3 chiều cao thẻ), phần chữ bên dưới; các thẻ cùng hàng cao bằng nhau, giá luôn nằm đáy thẻ */
 .tour-card {
-  position: relative; display: grid; grid-template-rows: minmax(0, 2fr) minmax(0, 1fr); aspect-ratio: 4 / 5;
+  position: relative; display: flex; flex-direction: column; container-type: inline-size;
   overflow: hidden; border: 1px solid var(--c-line); border-radius: 14px; background: var(--c-paper);
   transition: border-color var(--t-fast);
 }
 .tour-card:hover { border-color: var(--c-line-strong); }
 .tour-card:has(.tour-card__link:focus-visible) { outline: 2px solid var(--c-accent); outline-offset: 3px; }
-.tour-card__media { position: relative; overflow: hidden; background: var(--c-mist); }
+.tour-card__media { position: relative; flex: none; aspect-ratio: 1 / 1; overflow: hidden; background: var(--c-mist); }
 .tour-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-mid) var(--ease-out); }
 .tour-card:hover .tour-card__media img { transform: scale(1.02); }
 .tour-card__badge {
@@ -238,7 +238,7 @@ ul, ol { margin: 0; padding: 0; }
   border: 1px solid rgba(0, 0, 0, .08); box-shadow: 0 1px 4px rgba(0, 0, 0, .06);
 }
 .tour-card__badge .icon { flex: none; width: 15px; height: 15px; color: var(--c-accent); stroke-width: 2.2; }
-.tour-card__body { display: grid; align-content: space-between; gap: var(--s-2); min-height: 0; padding: var(--s-3) var(--s-4) var(--s-4); }
+.tour-card__body { flex: 1; display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-4); }
 .tour-card__link { text-decoration: none; }
 .tour-card__link:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
 .tour-card .tour-card__link:focus-visible { outline: none; }
@@ -247,10 +247,26 @@ ul, ol { margin: 0; padding: 0; }
   font-size: var(--fs-md); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
 }
-.tour-card__row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); min-width: 0; }
-.tour-card__meta { display: inline-flex; align-items: center; gap: var(--s-1); min-width: 0; font-size: var(--fs-sm); color: var(--c-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tour-card__meta .icon { flex: none; width: 15px; height: 15px; align-self: center; }
-.tour-card__price { flex: none; font-weight: 600; font-size: var(--fs-md); letter-spacing: -0.01em; white-space: nowrap; color: var(--c-accent-strong); }
+/* Hộp phương tiện và chỗ ở: hai cột, mỗi cột một biểu tượng và hai dòng */
+.tour-card__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin: 0; padding: var(--s-2) var(--s-3); border-radius: 10px; background: var(--c-mist); }
+.tour-card__facts > div { display: flex; gap: var(--s-2); min-width: 0; }
+.tour-card__facts dt { flex: none; }
+.tour-card__facts .icon { display: block; width: 16px; height: 16px; margin-top: 3px; color: var(--c-accent); }
+.tour-card__facts dd { display: grid; min-width: 0; margin: 0; font-size: var(--fs-sm); line-height: 1.5; }
+.tour-card__facts dd span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tour-card__facts dd span:first-child { font-weight: 500; }
+.tour-card__facts dd span + span { color: var(--c-text-2); }
+/* thẻ hẹp (ví dụ 3 cột trên màn hình 1080–1240px): hộp thông tin xếp một cột cho khỏi cắt chữ */
+@container (max-width: 339px) { .tour-card__facts { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); } }
+/* Chân thẻ: mùa đẹp bên trái, giá bên phải, luôn nằm đáy thẻ */
+.tour-card__foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-2) var(--s-3); margin-top: auto; padding-top: var(--s-3); border-top: 1px solid var(--c-line); }
+.tour-card__season { display: grid; font-size: var(--fs-sm); font-weight: 500; line-height: 1.5; white-space: nowrap; }
+.tour-card__season span { font-size: var(--fs-xs); font-weight: 400; color: var(--c-text-2); }
+.tour-card__season.is-on span { color: var(--c-accent-strong); font-weight: 600; }
+.tour-card__cost { display: grid; justify-items: end; flex: none; margin-left: auto; text-align: right; line-height: 1.4; }
+.tour-card__cost > span:first-child { font-size: var(--fs-sm); color: var(--c-text-2); white-space: nowrap; }
+.tour-card__cost > span + span { font-size: var(--fs-xs); color: var(--c-text-2); }
+.tour-card__price { margin-left: var(--s-1); font-weight: 600; font-size: var(--fs-md); letter-spacing: -0.01em; white-space: nowrap; color: var(--c-accent-strong); }
 
 /* Thẻ xám giữ chỗ khi đang tải */
 .sk { background: linear-gradient(100deg, var(--c-mist) 30%, color-mix(in srgb, var(--c-accent) 3%, var(--c-paper)) 50%, var(--c-mist) 70%) 0 0 / 300% 100%; animation: shimmer 1.4s linear infinite; }
@@ -259,7 +275,8 @@ ul, ol { margin: 0; padding: 0; }
 .sk-line { display: block; height: 14px; border-radius: 6px; }
 .sk-line--short { width: 55%; }
 .sk-line--title { height: 30px; width: 70%; }
-.tour-card--skeleton .tour-card__body { align-content: start; gap: var(--s-3); padding-top: var(--s-4); }
+.tour-card--skeleton .tour-card__body { gap: var(--s-3); }
+.sk-box { display: block; height: 56px; border-radius: 10px; }
 .sk-detail { display: grid; gap: var(--s-6); padding-top: var(--s-4); }
 .sk-detail__hero { aspect-ratio: 21 / 9; border-radius: var(--r-img); }
 .sk-detail__cols { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--s-8); }
@@ -360,7 +377,7 @@ ul, ol { margin: 0; padding: 0; }
 .teaser__stack img:nth-child(2) { left: 32%; z-index: 2; transform: scale(.84); filter: blur(1.2px); opacity: .86; }
 .teaser__stack img:nth-child(3) { left: 54%; z-index: 1; transform: scale(.7); filter: blur(2.4px); opacity: .7; }
 
-.season { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 1fr); gap: var(--s-5); overflow-x: auto; padding-bottom: var(--s-3); scroll-snap-type: x mandatory; }
+.season { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min(360px, 85vw), 1fr); gap: var(--s-5); overflow-x: auto; padding-bottom: var(--s-3); scroll-snap-type: x mandatory; }
 .season > * { scroll-snap-align: start; }
 
 .promise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); border-top: 1px solid var(--c-line); padding-top: var(--s-6); }

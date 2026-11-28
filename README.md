@@ -24,7 +24,7 @@ Web đặt tour du lịch Việt Nam. Đồ án môn **Thiết kế Web (COMP180
 - Trang chủ, danh sách tour (25 tour, mỗi bạn 5 tour), chi tiết tour, giới thiệu, liên hệ.
 - Đăng ký, đăng nhập (có ghi nhớ), đăng xuất, sửa thông tin cá nhân (họ tên, số điện thoại, ngày sinh, địa chỉ), đổi mật khẩu, góp ý.
 - Trang chủ có ảnh nền tràn màn hình và thanh tìm kiếm nổi: tìm theo điểm đến, miền, số ngày, ngân sách.
-- Thẻ tour dạng lưới 3 cột: ảnh chiếm 2/3 chiều cao thẻ, góc ảnh ghi điểm đến.
+- Thẻ tour dạng lưới 3 cột: ảnh vuông chiếm khoảng 2/3 chiều cao thẻ, góc ảnh ghi điểm đến; dưới ảnh có tên tour, hộp phương tiện và chỗ ở, mùa đẹp (tô màu khi đang vào mùa) và giá từ.
 - Chi tiết tour có nơi khởi hành, phương tiện, chỗ ở và bản đồ OpenStreetMap quanh điểm đến.
 - Trạng thái đang tải (thẻ xám giữ chỗ), báo lỗi kèm nút "Tải lại trang" và "Sao chép chi tiết lỗi", vòng xoay trên nút khi thao tác lâu hơn 0,1 giây, thông báo thành công hoặc lỗi kèm cách khắc phục; form đặt tour và góp ý tự lưu bản nháp.
 - Trải nghiệm đã rà theo bộ VectorLab UI/UX Skills: form báo lỗi khi rời ô, chữ trên nút bắt đầu bằng động từ, ô nhập luôn có nhãn hiện rõ, nút chỉ có biểu tượng có chú thích, vùng bấm tối thiểu 44 × 44px, chuyển động 0,1 đến 0,3 giây và tắt khi máy bật giảm chuyển động.

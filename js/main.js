@@ -4,7 +4,7 @@
    - Thông báo nhỏ (toast), hộp xác nhận, thẻ tour, hiệu ứng hiện dần khi cuộn.
    Trang nào cũng nạp file này trước, rồi mới nạp module riêng của trang.
    ========================================================================= */
-import { formatVND, durationText, tourImage, imageAlt } from './data.js';
+import { formatVND, durationText, tourImage, imageAlt, monthsText, plain } from './data.js';
 import { currentUser, logout } from './auth.js';
 
 /** Thẻ <svg> lấy biểu tượng từ icons/sprite.svg. */
@@ -64,15 +64,38 @@ export function confirmDialog({ title, message, confirmText = 'Đồng ý', canc
 
 /* ---------- Thẻ tour (dùng ở trang chủ, danh sách, gợi ý, tài khoản) ---------- */
 
+/** Tên gọn của phương tiện chính, lấy từ mô tả phương tiện của tour. */
+export function transportLabel(t) {
+  const s = plain(t.phuongTien || '');
+  const rules = [['giuong nam', 'Xe giường nằm'], ['limousine', 'Xe limousine'], ['29 cho', 'Xe 29 chỗ'], ['16 cho', 'Xe 16 chỗ'], ['tau cao toc', 'Tàu cao tốc'], ['may bay', 'Máy bay']];
+  return rules.find(([k]) => s.includes(k))?.[1] || 'Xe đưa đón';
+}
+
+/** Loại chỗ ở, ví dụ "Khách sạn 3★", "Du thuyền", "KS + homestay" (số đêm đã ghi ở dòng thời gian). */
+export function stayLabel(t) {
+  if (!t.soDem) return 'Đi về trong ngày';
+  const s = plain(t.khachSan || '');
+  const star = s.match(/(\d) sao/)?.[1];
+  if (s.includes('du thuyen')) return 'Du thuyền';
+  if (s.includes('nha san')) return 'Nhà sàn';
+  if (s.includes('resort')) return `Resort${star ? ` ${star}★` : ''}`;
+  if (star && s.includes('homestay') && !s.startsWith('homestay')) return 'KS + homestay';
+  if (star) return `Khách sạn ${star}★`;
+  if (s.includes('homestay')) return 'Homestay';
+  return 'Khách sạn';
+}
+
 /**
- * Ảnh chiếm 2/3 chiều cao thẻ, góc trên ghi điểm đến. Cả thẻ bấm được nhờ lớp phủ của liên kết tên tour,
- * nút yêu thích nằm trên lớp phủ đó.
+ * Thẻ tour: ảnh vuông (khoảng 2/3 chiều cao thẻ), góc ảnh ghi điểm đến;
+ * phần chữ có tên tour, hộp phương tiện và chỗ ở, mùa đẹp và giá.
+ * Cả thẻ bấm được nhờ lớp phủ của liên kết tên tour, nút yêu thích nằm trên lớp phủ đó.
  */
 export function tourCard(t, { fav = false, level = 3, eager = false } = {}) {
   const h = `h${level}`;
   const small = tourImage(t, 0, 'sm');
   const large = tourImage(t, 0);
   const srcset = small !== large ? ` srcset="${escapeHtml(small)} 600w, ${escapeHtml(large)} 960w" sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 400px"` : '';
+  const inSeason = t.muaDep?.includes(new Date().getMonth() + 1);
   return `
     <article class="tour-card">
       <div class="tour-card__media">
@@ -81,10 +104,14 @@ export function tourCard(t, { fav = false, level = 3, eager = false } = {}) {
       </div>
       <div class="tour-card__body">
         <${h} class="tour-card__title"><a class="tour-card__link" href="tour.html?id=${encodeURIComponent(t.id)}">${escapeHtml(t.ten)}</a></${h}>
-        <p class="tour-card__row">
-          <span class="tour-card__meta">${icon('clock')}${durationText(t)}</span>
-          <span class="tour-card__price num">${formatVND(t.gia)}</span>
-        </p>
+        <dl class="tour-card__facts">
+          <div><dt>${icon('bus')}<span class="sr-only">Phương tiện</span></dt><dd><span>${escapeHtml(transportLabel(t))}</span><span>Từ ${escapeHtml(t.khoiHanh || t.diemDen)}</span></dd></div>
+          <div><dt>${icon('bed')}<span class="sr-only">Chỗ ở</span></dt><dd><span>${escapeHtml(stayLabel(t))}</span><span>${durationText(t)}</span></dd></div>
+        </dl>
+        <div class="tour-card__foot">
+          <p class="tour-card__season${inSeason ? ' is-on' : ''}"><span>${inSeason ? 'Đang vào mùa đẹp' : 'Mùa đẹp'}</span>${escapeHtml(monthsText(t.muaDep))}</p>
+          <p class="tour-card__cost"><span>Giá từ <strong class="tour-card__price num">${formatVND(t.gia)}</strong></span><span>Khởi hành mọi ngày</span></p>
+        </div>
       </div>
       <button class="fav-btn" type="button" data-fav="${escapeHtml(t.id)}" aria-pressed="${fav}" aria-label="Lưu vào yêu thích: ${escapeHtml(t.diemDen)}" data-tip="Lưu vào yêu thích" data-tip-pos="end">${icon('heart')}</button>
     </article>`;
@@ -92,7 +119,7 @@ export function tourCard(t, { fav = false, level = 3, eager = false } = {}) {
 
 /** Thẻ xám giữ chỗ trong lúc chờ dữ liệu (giống hình dạng thẻ tour thật). */
 export function skeletonCards(n = 3) {
-  const card = '<div class="tour-card tour-card--skeleton" aria-hidden="true"><div class="tour-card__media sk"></div><div class="tour-card__body"><span class="sk sk-line"></span><span class="sk sk-line sk-line--short"></span></div></div>';
+  const card = '<div class="tour-card tour-card--skeleton" aria-hidden="true"><div class="tour-card__media sk"></div><div class="tour-card__body"><span class="sk sk-line"></span><span class="sk sk-line sk-line--short"></span><span class="sk sk-box"></span><span class="sk sk-line sk-line--short"></span></div></div>';
   return `<p class="sr-only">Đang tải danh sách tour...</p>${card.repeat(n)}`;
 }
 
