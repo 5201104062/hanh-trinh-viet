@@ -11,7 +11,7 @@ import {
   KEYS, storage, getTours, MEMBERS, REGIONS, TYPES, formatVND, formatDay, formatDateTime, durationText, plain,
   tourImage, regionName,
 } from './data.js';
-import { requireLogin, logout } from './auth.js';
+import { requireLogin, logout, setBusy, wait } from './auth.js';
 import { icon, escapeHtml, toast, confirmDialog, showLoadError } from './main.js';
 
 const MAX_IMAGES = 3;
@@ -176,6 +176,10 @@ function fillForm(t) {
   set('giaKhachSan', t?.giaKhachSan);
   set('giaXe', t?.giaXe);
   set('viDo', t?.viDo);
+  set('kinhDo', t?.kinhDo);
+  set('khoiHanh', t?.khoiHanh);
+  set('phuongTien', t?.phuongTien);
+  set('khachSan', t?.khachSan);
   set('moTa', t?.moTa);
   set('noiBat', (t?.noiBat || []).join('\n'));
   set('lichTrinh', (t?.lichTrinh || []).map((d) => `${d.tieuDe}: ${d.hoatDong}`).join('\n'));
@@ -209,6 +213,8 @@ function readForm() {
   }
   if (Number(v('gia')) < 100000) errors.gia = errors.gia || 'Giá tour tối thiểu 100.000 đ.';
   if (v('viDo') && !(Number(v('viDo')) >= 8 && Number(v('viDo')) <= 24)) errors.viDo = 'Vĩ độ ở Việt Nam nằm trong khoảng 8 đến 24.';
+  if (v('kinhDo') && !(Number(v('kinhDo')) >= 102 && Number(v('kinhDo')) <= 110)) errors.kinhDo = 'Kinh độ ở Việt Nam nằm trong khoảng 102 đến 110.';
+  if (v('kinhDo') && !v('viDo')) errors.viDo = 'Nhập cả vĩ độ để hiện bản đồ.';
   if (v('moTa').length < 20) errors.moTa = 'Mô tả cần ít nhất 20 ký tự.';
   const days = v('lichTrinh').split('\n').map((l) => l.trim()).filter(Boolean);
   if (!days.length) errors.lichTrinh = 'Nhập ít nhất 1 ngày, mỗi dòng một ngày.';
@@ -236,11 +242,16 @@ function readForm() {
     diemDen: v('diemDen'),
     tinh: v('tinh'),
     viDo: v('viDo') ? Number(v('viDo')) : undefined,
+    kinhDo: v('kinhDo') ? Number(v('kinhDo')) : undefined,
+    zoom: editing?.zoom,
     soNgay,
     soDem,
     gia: Number(v('gia')),
     giaKhachSan: Number(v('giaKhachSan')),
     giaXe: Number(v('giaXe')),
+    khoiHanh: v('khoiHanh') || undefined,
+    phuongTien: v('phuongTien') || undefined,
+    khachSan: v('khachSan') || undefined,
     moTa: v('moTa'),
     noiBat: v('noiBat').split('\n').map((l) => l.trim()).filter(Boolean),
     lichTrinh: days.map((line, i) => {
@@ -278,9 +289,13 @@ async function saveForm(e) {
     nguonAnh = nguonAnh.map((c) => ({ ...c, tacGia: credit, giayPhep: '' }));
   }
   const tour = { id, ...fields, anh, nguonAnh, ngayCapNhat: new Date().toISOString() };
-  if (tour.viDo === undefined) delete tour.viDo;
+  Object.keys(tour).forEach((k) => { if (tour[k] === undefined) delete tour[k]; });
   delete tour.nguon;
 
+  const button = document.querySelector('#tour-form [type="submit"]');
+  setBusy(button, true, 'Đang lưu tour...');
+  await wait(400);
+  setBusy(button, false);
   const list = customTours().filter((t) => t.id !== id);
   const result = storage.set(KEYS.customTours, [...list, tour]);
   if (!result.ok) {

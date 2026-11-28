@@ -1,12 +1,12 @@
 /* =========================================================================
    auth.js: tài khoản và góp ý
-   - Đăng ký, đăng nhập (có ghi nhớ), đăng xuất, đổi mật khẩu.
+   - Đăng ký, đăng nhập (có ghi nhớ), đăng xuất, sửa thông tin cá nhân, đổi mật khẩu.
    - Mật khẩu được băm SHA-256 kèm "muối" ngẫu nhiên (crypto.subtle) rồi mới lưu.
-     Đây là bản giả lập: web thật phải lưu tài khoản trên máy chủ.
+     Tài khoản đang lưu trong localStorage; khi có máy chủ thì chuyển phần lưu này lên máy chủ.
    - Kiểm tra dữ liệu ngay khi người dùng đang nhập.
    - Form góp ý ở trang Liên hệ.
    ========================================================================= */
-import { KEYS, storage, formatDateTime } from './data.js';
+import { KEYS, storage, formatDateTime, todayISO } from './data.js';
 
 /** Hai tài khoản dùng thử. Chỉ lưu muối và mã băm, không lưu mật khẩu gốc. */
 const DEMO_USERS = [
@@ -43,6 +43,13 @@ export function checkEmail(value) {
   const v = value.trim();
   if (!v) return 'Nhập email.';
   if (!EMAIL_RE.test(v)) return 'Email chưa đúng dạng, ví dụ ten@gmail.com.';
+  return '';
+}
+
+export function checkPhone(value) {
+  const v = value.replace(/[\s.-]/g, '');
+  if (!v) return 'Nhập số điện thoại.';
+  if (!/^(0|\+84)(3|5|7|8|9)\d{8}$/.test(v)) return 'Số điện thoại chưa đúng, ví dụ 0912 345 678.';
   return '';
 }
 
@@ -87,6 +94,29 @@ export function validateAll(checks) {
   }
   firstBad?.focus();
   return !firstBad;
+}
+
+/* ---------- Trạng thái đang xử lý của nút ---------- */
+
+/** Đợi một chút (để vòng xoay "đang xử lý" kịp hiện, không nháy rồi tắt). */
+export const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Bật, tắt trạng thái đang xử lý: khóa nút, hiện vòng xoay và chữ "Đang ...". */
+export function setBusy(button, busy, text = 'Đang xử lý...') {
+  if (!button) return;
+  if (busy) {
+    if (button.getAttribute('aria-busy') === 'true') return;
+    button.dataset.label = button.innerHTML;
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    button.innerHTML = '<span class="spinner" aria-hidden="true"></span>';
+    button.append(text);
+  } else {
+    button.disabled = false;
+    button.removeAttribute('aria-busy');
+    if (button.dataset.label !== undefined) button.innerHTML = button.dataset.label;
+    delete button.dataset.label;
+  }
 }
 
 /** Nút hiện hoặc ẩn mật khẩu nằm cạnh ô mật khẩu. */
@@ -144,7 +174,9 @@ export function currentUser() {
   const session = readSession();
   if (!session?.email) return null;
   const user = getUsers().find((u) => u.email === session.email);
-  return user ? { name: user.name, email: user.email, role: user.role, createdAt: user.createdAt } : null;
+  return user
+    ? { name: user.name, email: user.email, role: user.role, createdAt: user.createdAt, phone: user.phone || '', birthday: user.birthday || '', address: user.address || '' }
+    : null;
 }
 
 export function logout() {
@@ -196,6 +228,19 @@ export async function changePassword(oldPassword, newPassword) {
   return saved.ok ? { ok: true } : { ok: false, message: 'Không lưu được mật khẩu mới.' };
 }
 
+/** Lưu họ tên, số điện thoại, ngày sinh, địa chỉ. Email là tên đăng nhập nên không đổi. */
+export function updateProfile({ name, phone, birthday, address }) {
+  const me = currentUser();
+  if (!me) return { ok: false, message: 'Bạn cần đăng nhập lại.' };
+  const users = getUsers();
+  const user = users.find((u) => u.email === me.email);
+  Object.assign(user, { name: name.trim(), phone: phone.trim(), birthday, address: address.trim(), updatedAt: new Date().toISOString() });
+  const saved = storage.set(KEYS.users, users);
+  if (!saved.ok) return { ok: false, message: 'Không lưu được thông tin: trình duyệt đang chặn hoặc bộ nhớ đã đầy.' };
+  document.dispatchEvent(new CustomEvent('htv:user-updated'));
+  return { ok: true };
+}
+
 /** Trang cần đăng nhập: chưa đăng nhập thì chuyển sang trang đăng nhập, xong quay lại. */
 export function requireLogin() {
   const user = currentUser();
@@ -238,10 +283,13 @@ export function initLoginPage() {
     showAlert(alert, '');
     if (!validateAll(checks)) return;
     const button = form.querySelector('[type="submit"]');
-    button.disabled = true;
-    const result = await login({ email: email.value, password: password.value, remember: form.elements.remember.checked });
-    button.disabled = false;
+    setBusy(button, true, 'Đang đăng nhập...');
+    const [result] = await Promise.all([
+      login({ email: email.value, password: password.value, remember: form.elements.remember.checked }),
+      wait(450),
+    ]);
     if (!result.ok) {
+      setBusy(button, false);
       showAlert(alert, result.message);
       password.focus();
       return;
@@ -277,8 +325,11 @@ export function initRegisterPage() {
     e.preventDefault();
     showAlert(alert, '');
     if (!validateAll(checks)) return;
-    const result = await register({ name: name.value, email: email.value, password: password.value });
+    const button = form.querySelector('[type="submit"]');
+    setBusy(button, true, 'Đang tạo tài khoản...');
+    const [result] = await Promise.all([register({ name: name.value, email: email.value, password: password.value }), wait(500)]);
     if (!result.ok) {
+      setBusy(button, false);
       if (result.field === 'email') {
         email.setAttribute('aria-invalid', 'true');
         document.getElementById(`${email.id}-error`).textContent = result.message;
@@ -297,15 +348,7 @@ export function initRegisterPage() {
 export function initAccountPage() {
   const user = requireLogin();
   if (!user) return;
-  const initials = user.name
-    .split(/\s+/)
-    .slice(-2)
-    .map((w) => w[0])
-    .join('')
-    .toUpperCase();
-  document.querySelector('[data-initials]').textContent = initials;
-  document.querySelector('[data-user-name]').textContent = user.name;
-  document.querySelector('[data-user-email]').textContent = user.email;
+  renderAccountSide(user);
   document.querySelector('[data-user-role]').textContent = user.role === 'admin' ? 'Quản trị viên' : 'Khách hàng';
   document.querySelector('[data-user-since]').textContent = formatDateTime(user.createdAt);
   if (user.role === 'admin') document.querySelector('[data-admin-link]')?.removeAttribute('hidden');
@@ -316,6 +359,8 @@ export function initAccountPage() {
     logout();
     location.href = 'index.html';
   });
+
+  initProfileForm();
 
   const form = document.querySelector('#password-form');
   bindPasswordToggles(form);
@@ -334,7 +379,10 @@ export function initAccountPage() {
     e.preventDefault();
     showAlert(alert, '');
     if (!validateAll(checks)) return;
-    const result = await changePassword(old.value, fresh.value);
+    const button = form.querySelector('[type="submit"]');
+    setBusy(button, true, 'Đang đổi mật khẩu...');
+    const [result] = await Promise.all([changePassword(old.value, fresh.value), wait(450)]);
+    setBusy(button, false);
     if (!result.ok) {
       if (result.field === 'old') {
         old.setAttribute('aria-invalid', 'true');
@@ -348,6 +396,72 @@ export function initAccountPage() {
     form.reset();
     form.querySelectorAll('[aria-invalid]').forEach((el) => el.setAttribute('aria-invalid', 'false'));
     showAlert(alert, 'Đã đổi mật khẩu. Lần đăng nhập sau hãy dùng mật khẩu mới.', 'ok');
+  });
+}
+
+/** Thẻ bên trái trang Tài khoản: chữ cái đầu, tên, email, vai trò. */
+function renderAccountSide(user) {
+  const initials = user.name
+    .split(/\s+/)
+    .slice(-2)
+    .map((w) => w[0])
+    .join('')
+    .toUpperCase();
+  document.querySelector('[data-initials]').textContent = initials;
+  document.querySelector('[data-user-name]').textContent = user.name;
+  document.querySelector('[data-user-email]').textContent = user.email;
+}
+
+/** Form "Thông tin cá nhân": sửa họ tên, số điện thoại, ngày sinh, địa chỉ. */
+function initProfileForm() {
+  const form = document.querySelector('#profile-form');
+  if (!form) return;
+  const f = form.elements;
+  const fill = (u) => {
+    f.name.value = u.name;
+    f.phone.value = u.phone;
+    f.birthday.value = u.birthday;
+    f.email.value = u.email;
+    f.address.value = u.address;
+  };
+  fill(currentUser());
+  f.birthday.max = todayISO();
+  const checks = [
+    [f.name, watchField(f.name, checkName)],
+    [f.phone, watchField(f.phone, (v) => (v.trim() ? checkPhone(v) : ''))],
+    [f.birthday, watchField(f.birthday, (v) => (v && v >= todayISO() ? 'Ngày sinh phải trước hôm nay.' : ''))],
+  ];
+  const alert = form.querySelector('[data-alert]');
+  const clearErrors = () => {
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.setAttribute('aria-invalid', 'false'));
+    form.querySelectorAll('.field__error').forEach((el) => { el.textContent = ''; });
+  };
+  // "Hoàn tác": trả lại thông tin đang lưu, bỏ phần vừa sửa
+  form.addEventListener('reset', (e) => {
+    e.preventDefault();
+    fill(currentUser());
+    clearErrors();
+    showAlert(alert, '');
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showAlert(alert, '');
+    if (!validateAll(checks)) return;
+    const button = form.querySelector('[data-save]');
+    setBusy(button, true, 'Đang lưu...');
+    await wait(450);
+    const result = updateProfile({ name: f.name.value, phone: f.phone.value, birthday: f.birthday.value, address: f.address.value });
+    setBusy(button, false);
+    if (!result.ok) {
+      showAlert(alert, result.message);
+      alert.focus();
+      return;
+    }
+    const user = currentUser();
+    fill(user);
+    renderAccountSide(user);
+    showAlert(alert, 'Đã lưu thông tin cá nhân.', 'ok');
+    alert.focus();
   });
 }
 
@@ -379,7 +493,7 @@ export function initContactPage() {
   });
   const alert = form.querySelector('[data-alert]');
   const starsError = document.getElementById('rating-error');
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     showAlert(alert, '');
     const rating = Number(form.elements.rating.value || 0);
@@ -390,6 +504,10 @@ export function initContactPage() {
       form.querySelector('.stars input')?.focus();
       return;
     }
+    const button = form.querySelector('[type="submit"]');
+    setBusy(button, true, 'Đang gửi...');
+    await wait(500);
+    setBusy(button, false);
     const list = storage.get(KEYS.feedback, []);
     const entry = {
       id: `gy-${Date.now()}`,

@@ -1,15 +1,16 @@
 /* =========================================================================
-   booking.js: đặt tour giả lập (phần mở rộng của Bùi Tuyển)
+   booking.js: đặt tour (phần mở rộng của Bùi Tuyển)
    - Form đặt tour trên trang chi tiết: tính tiền ngay khi đổi số khách, combo giảm 10%.
-   - Kiểm tra dữ liệu khi đang nhập, tạo mã xác nhận ngẫu nhiên, lưu đơn vào localStorage.
+   - Kiểm tra dữ liệu khi đang nhập; trước khi lưu có bước xem lại toàn bộ thông tin.
+   - Tạo mã xác nhận ngẫu nhiên, lưu đơn vào localStorage.
    - Trang "Tour đã đặt": xem và hủy đơn.
-   Đây là dự án demo, không thu tiền thật.
+   Web chưa nhận thanh toán trực tuyến.
    ========================================================================= */
 import {
   KEYS, storage, getTours, formatVND, formatDay, formatDateTime, todayISO, durationText,
   unitPrices, comboPrice, comboSaving, CHILD_RATE, tourImage,
 } from './data.js';
-import { currentUser, requireLogin, watchField, validateAll, checkName, checkEmail } from './auth.js';
+import { currentUser, requireLogin, watchField, validateAll, checkName, checkEmail, checkPhone, setBusy, wait } from './auth.js';
 import { icon, escapeHtml, toast, confirmDialog, showLoadError } from './main.js';
 
 const MAX_GUESTS = 20;
@@ -19,13 +20,6 @@ const MAX_GUESTS = 20;
 function checkDate(value) {
   if (!value) return 'Chọn ngày khởi hành.';
   if (value < todayISO()) return 'Ngày khởi hành không được ở quá khứ.';
-  return '';
-}
-
-function checkPhone(value) {
-  const v = value.replace(/[\s.-]/g, '');
-  if (!v) return 'Nhập số điện thoại.';
-  if (!/^(0|\+84)(3|5|7|8|9)\d{8}$/.test(v)) return 'Số điện thoại chưa đúng, ví dụ 0912 345 678.';
   return '';
 }
 
@@ -105,7 +99,7 @@ function formHtml(t) {
     <div class="book__total"><span>Tạm tính</span><strong class="num" data-total aria-live="polite">0 đ</strong></div>
     <p class="field__hint" data-breakdown></p>
     <button class="btn btn--block" type="submit" data-submit>${icon('ticket')}Đặt tour</button>
-    <p class="demo-note">${icon('info')}<span>Đây là dự án demo, không thu tiền thật. Giá và lịch trình là dữ liệu giả lập.</span></p>`;
+    <p class="demo-note">${icon('info')}<span>Trước khi gửi đơn, bạn được xem lại toàn bộ thông tin.</span></p>`;
 }
 
 function clampGuests(input, min) {
@@ -141,6 +135,7 @@ export function mountBooking(t, form) {
   if (user) {
     f.name.value ||= user.name;
     f.email.value ||= user.email;
+    f.phone.value ||= user.phone || '';
   } else {
     form.querySelector('[data-submit]').innerHTML = `${icon('log-in')}Đăng nhập để đặt tour`;
   }
@@ -175,7 +170,7 @@ export function mountBooking(t, form) {
     [f.email, watchField(f.email, checkEmail)],
   ];
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     clampGuests(f.adults, 1);
     clampGuests(f.children, 0);
@@ -199,33 +194,9 @@ export function mountBooking(t, form) {
     }
     if (!validateAll(checks)) return;
 
-    const list = allBookings();
-    const { adult, child, total } = calcTotal(t, values.adults, values.children, values.combo);
-    const booking = {
-      code: newCode(list),
-      tourId: t.id,
-      tourTen: t.ten,
-      diemDen: t.diemDen,
-      thoiGian: durationText(t),
-      ngayDi: values.date,
-      nguoiLon: values.adults,
-      treEm: values.children,
-      combo: values.combo,
-      giaNguoiLon: adult,
-      giaTreEm: child,
-      tongTien: total,
-      hoTen: values.name,
-      dienThoai: values.phone,
-      email: values.email,
-      ghiChu: values.note,
-      taiKhoan: currentUser().email,
-      ngayDat: new Date().toISOString(),
-    };
-    const saved = storage.set(KEYS.bookings, [booking, ...list]);
-    if (!saved.ok) {
-      toast(saved.quota ? 'Bộ nhớ trình duyệt đã đầy, chưa lưu được đơn.' : 'Trình duyệt đang chặn bộ nhớ, chưa lưu được đơn.', { type: 'error' });
-      return;
-    }
+    // Bước xác nhận: xem lại thông tin, bấm "Xác nhận đặt tour" thì mới lưu đơn.
+    const booking = await reviewBooking(t, values);
+    if (!booking) return;
     showConfirmation(booking);
     f.note.value = '';
   });
@@ -236,25 +207,141 @@ export function mountBooking(t, form) {
   }
 }
 
+const WEEKDAYS = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+
+/** "2026-12-12" thành "Thứ bảy, 12/12/2026". */
+function dayText(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${WEEKDAYS[new Date(y, m - 1, d).getDay()]}, ${formatDay(iso)}`;
+}
+
+function guestText(adults, children) {
+  return `${adults} người lớn${children ? `, ${children} trẻ em` : ''}`;
+}
+
+/** Tạo đơn từ dữ liệu form rồi lưu vào localStorage. */
+function saveBooking(t, values) {
+  const list = allBookings();
+  const { adult, child, total } = calcTotal(t, values.adults, values.children, values.combo);
+  const booking = {
+    code: newCode(list),
+    tourId: t.id,
+    tourTen: t.ten,
+    diemDen: t.diemDen,
+    thoiGian: durationText(t),
+    khoiHanh: t.khoiHanh || t.diemDen,
+    ngayDi: values.date,
+    nguoiLon: values.adults,
+    treEm: values.children,
+    combo: values.combo,
+    giaNguoiLon: adult,
+    giaTreEm: child,
+    tongTien: total,
+    hoTen: values.name,
+    dienThoai: values.phone,
+    email: values.email,
+    ghiChu: values.note,
+    taiKhoan: currentUser()?.email,
+    ngayDat: new Date().toISOString(),
+  };
+  const saved = storage.set(KEYS.bookings, [booking, ...list]);
+  if (!saved.ok) {
+    return { ok: false, message: saved.quota ? 'Bộ nhớ trình duyệt đã đầy, chưa lưu được đơn.' : 'Trình duyệt đang chặn bộ nhớ, chưa lưu được đơn.' };
+  }
+  return { ok: true, booking };
+}
+
+/**
+ * Hộp "Kiểm tra lại thông tin" trước khi đặt. Trả về đơn đã lưu, hoặc null nếu khách bấm "Sửa lại".
+ */
+function reviewBooking(t, values) {
+  return new Promise((resolve) => {
+    const { adult, child, total } = calcTotal(t, values.adults, values.children, values.combo);
+    const parts = [`${values.adults} người lớn × ${formatVND(adult)}`];
+    if (values.children) parts.push(`${values.children} trẻ em × ${formatVND(child)}`);
+    const dialog = document.createElement('dialog');
+    dialog.className = 'dialog';
+    dialog.setAttribute('aria-labelledby', 'review-title');
+    dialog.innerHTML = `
+      <form method="dialog" class="dialog__body">
+        <div>
+          <p class="label">Kiểm tra lại trước khi đặt</p>
+          <h2 id="review-title">${escapeHtml(t.ten)}</h2>
+        </div>
+        <dl class="review">
+          <div><dt>Ngày khởi hành</dt><dd>${dayText(values.date)}</dd></div>
+          <div><dt>Khởi hành từ</dt><dd>${escapeHtml(t.khoiHanh || t.diemDen)}</dd></div>
+          <div><dt>Thời gian</dt><dd>${durationText(t)}</dd></div>
+          <div><dt>Số khách</dt><dd>${guestText(values.adults, values.children)}</dd></div>
+          <div class="review__wide"><dt>Gói đặt</dt><dd>${values.combo ? 'Tour, khách sạn và xe đưa đón (combo giảm 10%)' : 'Chỉ tour, chưa gồm khách sạn và xe đưa đón'}</dd></div>
+          <div class="review__wide"><dt>Người liên hệ</dt><dd>${escapeHtml(values.name)}, ${escapeHtml(values.phone)}<br>${escapeHtml(values.email)}</dd></div>
+          ${values.note ? `<div class="review__wide"><dt>Ghi chú</dt><dd>${escapeHtml(values.note)}</dd></div>` : ''}
+        </dl>
+        <div class="review__total">
+          <p class="muted">${parts.join(' + ')}</p>
+          <p><span>Tổng tiền</span><strong class="num">${formatVND(total)}</strong></p>
+        </div>
+        <div class="alert" data-review-alert role="alert" hidden></div>
+        <p class="demo-note">${icon('info')}<span>Web chưa nhận thanh toán trực tuyến. Xác nhận xong, bạn nhận mã đặt chỗ và xem lại đơn trong mục Tour đã đặt.</span></p>
+        <div class="dialog__actions">
+          <button class="btn" type="button" data-confirm>${icon('circle-check')}Xác nhận đặt tour</button>
+          <button class="btn btn--ghost" type="submit" value="edit" data-edit>${icon('pencil')}Sửa lại</button>
+        </div>
+      </form>`;
+    document.body.append(dialog);
+    const confirmBtn = dialog.querySelector('[data-confirm]');
+    const editBtn = dialog.querySelector('[data-edit]');
+    const alert = dialog.querySelector('[data-review-alert]');
+    let done = null;
+    confirmBtn.addEventListener('click', async () => {
+      alert.hidden = true;
+      setBusy(confirmBtn, true, 'Đang gửi đơn...');
+      editBtn.disabled = true;
+      await wait(700); // để khách thấy đơn đang được gửi, không bấm hai lần
+      const result = saveBooking(t, values);
+      if (!result.ok) {
+        setBusy(confirmBtn, false);
+        editBtn.disabled = false;
+        alert.textContent = result.message;
+        alert.hidden = false;
+        toast(result.message, { type: 'error' });
+        return;
+      }
+      done = result.booking;
+      dialog.close();
+    });
+    // Đang gửi đơn thì không cho đóng hộp bằng phím Esc
+    dialog.addEventListener('cancel', (e) => {
+      if (confirmBtn.getAttribute('aria-busy') === 'true') e.preventDefault();
+    });
+    dialog.addEventListener('close', () => {
+      dialog.remove();
+      resolve(done);
+    });
+    dialog.showModal();
+    confirmBtn.focus();
+  });
+}
+
 function showConfirmation(b) {
   const dialog = document.createElement('dialog');
   dialog.className = 'dialog';
   dialog.setAttribute('aria-labelledby', 'done-title');
   dialog.innerHTML = `
     <div class="dialog__body">
-      <p class="label">Đặt tour thành công</p>
+      <p class="label">${icon('circle-check')}Đặt tour thành công</p>
       <h2 id="done-title">${escapeHtml(b.tourTen)}</h2>
       <div>
         <p class="muted">Mã xác nhận của bạn</p>
         <p class="dialog__code">${b.code}</p>
       </div>
       <dl class="summary">
-        <div><dt>Khởi hành</dt><dd>${formatDay(b.ngayDi)}</dd></div>
-        <div><dt>Số khách</dt><dd>${b.nguoiLon} người lớn${b.treEm ? `, ${b.treEm} trẻ em` : ''}</dd></div>
+        <div><dt>Khởi hành</dt><dd>${formatDay(b.ngayDi)}, từ ${escapeHtml(b.khoiHanh)}</dd></div>
+        <div><dt>Số khách</dt><dd>${guestText(b.nguoiLon, b.treEm)}</dd></div>
         <div><dt>Combo</dt><dd>${b.combo ? 'Có khách sạn và xe' : 'Không'}</dd></div>
         <div><dt>Tổng tiền</dt><dd class="num">${formatVND(b.tongTien)}</dd></div>
       </dl>
-      <p class="demo-note">${icon('info')}<span>Đây là dự án demo, không thu tiền thật.</span></p>
+      <p class="demo-note">${icon('info')}<span>Đơn đã lưu vào mục Tour đã đặt, bạn xem lại hoặc hủy đơn ở đó.</span></p>
       <div class="dialog__actions">
         <a class="btn" href="bookings.html">Xem tour đã đặt</a>
         <button class="btn btn--ghost" type="button" data-close>Đóng</button>
@@ -330,7 +417,7 @@ export async function initBookingsPage() {
     const code = btn.dataset.cancel;
     const ok = await confirmDialog({
       title: `Hủy đơn ${code}?`,
-      message: 'Đơn sẽ bị xóa khỏi danh sách. Vì đây là bản demo nên không có khoản tiền nào cần hoàn lại.',
+      message: 'Đơn sẽ bị xóa khỏi danh sách. Đơn chưa thanh toán nên không mất phí hủy.',
       confirmText: 'Hủy đơn',
       danger: true,
     });

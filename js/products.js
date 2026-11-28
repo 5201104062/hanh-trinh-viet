@@ -11,7 +11,7 @@ import {
   getTours, findTour, REGIONS, TYPES, MEMBERS, plain, durationText, monthsText,
   regionName, regionInline, tourImage, imageAlt,
 } from './data.js';
-import { icon, escapeHtml, tourCard, showLoadError, revealOnScroll } from './main.js';
+import { icon, escapeHtml, tourCard, showLoadError, revealOnScroll, replay } from './main.js';
 import { favoriteSet, enableFavorites } from './suggest.js';
 import { mountBooking } from './booking.js';
 
@@ -56,7 +56,7 @@ export async function initHome() {
     const n = tours.filter((t) => t.vung === tab.dataset.region).length;
     tab.querySelector('.route__count').textContent = `${n} tour`;
   });
-  const select = (tab, focus = false) => {
+  const select = (tab, focus = false, animate = false) => {
     tabs.forEach((t) => {
       const on = t === tab;
       t.setAttribute('aria-selected', String(on));
@@ -66,17 +66,18 @@ export async function initHome() {
     const vung = tab.dataset.region;
     const list = tours.filter((t) => t.vung === vung);
     grid.innerHTML = list.slice(0, 6).map((t) => tourCard(t, { fav: favs.has(t.id) })).join('');
+    if (animate) replay(grid); // đổi miền: thẻ tour hiện dần
     panel.setAttribute('aria-labelledby', tab.id);
     more.href = `products.html?vung=${vung}`;
     more.textContent = `Xem cả ${list.length} tour ${regionInline(vung)}`;
   };
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('click', () => select(tab, false, true));
     tab.addEventListener('keydown', (e) => {
       const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (!step) return;
       e.preventDefault();
-      select(tabs[(i + step + tabs.length) % tabs.length], true);
+      select(tabs[(i + step + tabs.length) % tabs.length], true, true);
     });
   });
   select(tabs[0]);
@@ -194,7 +195,7 @@ export async function initProducts() {
 
   const activeCount = () => state.vung.length + state.loai.length + (state.gia ? 1 : 0) + (state.ngay ? 1 : 0);
 
-  const render = ({ scroll = false } = {}) => {
+  const render = ({ scroll = false, animate = false } = {}) => {
     const result = filterTours(tours, state);
     const totalPages = Math.max(1, Math.ceil(result.length / PAGE_SIZE));
     state.trang = Math.min(state.trang, totalPages);
@@ -219,6 +220,7 @@ export async function initProducts() {
     count.textContent = `Tìm thấy ${result.length} tour${totalPages > 1 ? `, trang ${state.trang}/${totalPages}` : ''}.`;
     const favs = favoriteSet();
     grid.innerHTML = shown.map((t, i) => tourCard(t, { fav: favs.has(t.id), level: 2, eager: i < 3 })).join('');
+    if (animate) replay(grid);
     pages.innerHTML =
       totalPages > 1
         ? Array.from({ length: totalPages }, (_, i) => i + 1)
@@ -235,13 +237,13 @@ export async function initProducts() {
     timer = setTimeout(() => {
       state.q = search.value.trim();
       state.trang = 1;
-      render();
+      render({ animate: true });
     }, 150);
   });
   sort.addEventListener('change', () => {
     state.sap = sort.value;
     state.trang = 1;
-    render();
+    render({ animate: true });
   });
   form.addEventListener('change', () => {
     const data = new FormData(form);
@@ -250,7 +252,7 @@ export async function initProducts() {
     state.gia = data.get('gia') || '';
     state.ngay = data.get('ngay') || '';
     state.trang = 1;
-    render();
+    render({ animate: true });
   });
   // Xóa hết lựa chọn bằng tay (không gọi form.reset(), vì nó sẽ phát lại sự kiện reset ở dưới)
   const clearAll = () => {
@@ -259,7 +261,7 @@ export async function initProducts() {
     });
     search.value = '';
     Object.assign(state, { q: '', vung: [], loai: [], gia: '', ngay: '', trang: 1 });
-    render();
+    render({ animate: true });
   };
   form.addEventListener('reset', (e) => {
     e.preventDefault();
@@ -275,7 +277,7 @@ export async function initProducts() {
     const btn = e.target.closest('[data-page]');
     if (!btn) return;
     state.trang = Number(btn.dataset.page);
-    render({ scroll: true });
+    render({ scroll: true, animate: true });
   });
   toggle.addEventListener('click', () => {
     const open = !form.classList.contains('is-open');
@@ -288,6 +290,58 @@ export async function initProducts() {
 /* =========================================================================
    Chi tiết tour
    ========================================================================= */
+
+/** Phương tiện và chỗ ở của tour (giá tour chưa gồm hai khoản này, đặt combo thì có cả hai). */
+function servicesHtml(t) {
+  if (!t.phuongTien && !t.khachSan) return '';
+  const item = (ic, title, text) => text ? `
+    <li>
+      <span class="services__icon">${icon(ic)}</span>
+      <div><h3>${title}</h3><p>${escapeHtml(text)}</p></div>
+    </li>` : '';
+  return `
+    <h2>Phương tiện và chỗ ở</h2>
+    <ul class="services">
+      ${item('bus', 'Phương tiện', t.phuongTien)}
+      ${item('bed', `Chỗ ở ${t.soDem ? `${t.soDem} đêm` : ''}`.trim(), t.khachSan)}
+    </ul>
+    <p class="field__hint">Giá tour chưa gồm chỗ ở và xe đưa đón. Chọn đặt kèm khách sạn và xe ở form đặt tour để có cả hai, giảm 10%.</p>`;
+}
+
+/**
+ * Bản đồ OpenStreetMap quanh điểm đến (nhúng bằng iframe, không cần khóa API).
+ * Khung bản đồ chọn vùng hiển thị theo mức phóng zoom của tour; tour chưa có tọa độ thì chỉ có link tìm trên bản đồ.
+ */
+function mapHtml(t) {
+  const place = `${t.diemDen}, ${t.tinh}`;
+  const lat = Number(t.viDo);
+  const lon = Number(t.kinhDo);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+    return `
+      <h2>Bản đồ</h2>
+      <p><a class="text-link" href="https://www.openstreetmap.org/search?query=${encodeURIComponent(place)}" target="_blank" rel="noopener">${icon('map-pin')}Xem ${escapeHtml(t.diemDen)} trên bản đồ</a></p>`;
+  }
+  const z = Number(t.zoom) || 12;
+  const deg = 360 / 2 ** z; // độ rộng một ô bản đồ 256px ở mức phóng z
+  const dLon = deg * 1.2;
+  const dLat = deg * 0.5 * Math.cos((lat * Math.PI) / 180);
+  const bbox = [lon - dLon, lat - dLat, lon + dLon, lat + dLat].map((v) => v.toFixed(4)).join(',');
+  const embed = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lon}`;
+  const big = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=${z}/${lat}/${lon}`;
+  return `
+    <h2>Bản đồ</h2>
+    <figure class="map">
+      <div class="map__frame">
+        <p class="map__loading">${icon('map-pin')}Đang tải bản đồ ${escapeHtml(t.diemDen)}...</p>
+        <iframe src="${escapeHtml(embed)}" title="Bản đồ khu vực ${escapeHtml(t.diemDen)}" loading="lazy"></iframe>
+      </div>
+      <figcaption>
+        <span>${icon('map-pin')}${escapeHtml(place)}</span>
+        <a class="text-link" href="${escapeHtml(big)}" target="_blank" rel="noopener">Mở bản đồ lớn${icon('external-link')}</a>
+        <small class="muted">Dữ liệu bản đồ © những người đóng góp OpenStreetMap</small>
+      </figcaption>
+    </figure>`;
+}
 
 function creditText(t, i) {
   const c = t.nguonAnh?.[i];
@@ -395,6 +449,7 @@ export async function initTourDetail() {
         <p class="detail__where">${icon('map-pin')}${escapeHtml(t.diemDen)}, ${escapeHtml(t.tinh)}</p>
         <dl class="facts">
           <div><dt class="label">Thời gian</dt><dd>${durationText(t)}</dd></div>
+          <div><dt class="label">Khởi hành</dt><dd>${escapeHtml(t.khoiHanh || t.diemDen)}</dd></div>
           <div><dt class="label">Mùa đẹp</dt><dd>${monthsText(t.muaDep)}</dd></div>
           <div><dt class="label">Loại hình</dt><dd>${(t.loaiHinh || []).map((l) => TYPES[l]?.ten).filter(Boolean).join(', ')}</dd></div>
         </dl>
@@ -412,7 +467,9 @@ export async function initTourDetail() {
                 <p>${escapeHtml(d.hoatDong)}</p>
               </li>`).join('')}
           </ol>
-          <p class="field__hint">Giá và lịch trình là dữ liệu giả lập cho đồ án. Người phụ trách tour: ${escapeHtml(t.nguoiDang || 'nhóm')}.</p>
+          ${servicesHtml(t)}
+          ${mapHtml(t)}
+          <p class="field__hint">Giá tham khảo cho mùa thường, có thể thay đổi vào dịp lễ, Tết. Người phụ trách tour: ${escapeHtml(t.nguoiDang || 'nhóm')}.</p>
           ${credits.length ? `<p class="credit">${credits.join('<br>')}</p>` : ''}
         </div>
       </article>

@@ -163,14 +163,34 @@
           <p class="field__error" id="f-giaXe-error"></p>
         </div>
         <div class="field">
-          <label for="f-viDo">Vĩ độ (để xếp Bắc vào Nam)</label>
-          <input class="input num" id="f-viDo" name="viDo" type="number" min="0" step="0.01" inputmode="numeric" aria-describedby="f-viDo-error" min="8" max="24" placeholder="Ví dụ: 16.46">
+          <label for="f-viDo">Vĩ độ (xếp Bắc vào Nam, hiện bản đồ)</label>
+          <input class="input num" id="f-viDo" name="viDo" type="number" step="0.01" inputmode="decimal" aria-describedby="f-viDo-error" min="8" max="24" placeholder="Ví dụ: 16.46">
           <p class="field__error" id="f-viDo-error"></p>
+        </div>
+        <div class="field">
+          <label for="f-kinhDo">Kinh độ (hiện bản đồ)</label>
+          <input class="input num" id="f-kinhDo" name="kinhDo" type="number" step="0.01" inputmode="decimal" aria-describedby="f-kinhDo-error" min="102" max="110" placeholder="Ví dụ: 107.58">
+          <p class="field__error" id="f-kinhDo-error"></p>
+        </div>
+        <div class="field">
+          <label for="f-khoiHanh">Nơi khởi hành</label>
+          <input class="input" id="f-khoiHanh" name="khoiHanh" placeholder="Ví dụ: Hà Nội">
+          <p class="field__error" id="f-khoiHanh-error"></p>
         </div>
         <div class="field">
           <label for="f-nguoiDang">Người đăng</label>
           <select class="select" id="f-nguoiDang" name="nguoiDang"></select>
           <p class="field__error" id="f-nguoiDang-error"></p>
+        </div>
+        <div class="field span-2">
+          <label for="f-phuongTien">Phương tiện</label>
+          <textarea class="textarea" id="f-phuongTien" name="phuongTien" rows="2" placeholder="Ví dụ: Xe 16 chỗ đón tại sân bay, thuyền trên sông"></textarea>
+          <p class="field__error" id="f-phuongTien-error"></p>
+        </div>
+        <div class="field span-2">
+          <label for="f-khachSan">Khách sạn</label>
+          <textarea class="textarea" id="f-khachSan" name="khachSan" rows="2" placeholder="Ví dụ: Khách sạn 3 sao gần trung tâm, phòng đôi"></textarea>
+          <p class="field__error" id="f-khachSan-error"></p>
         </div>
         <div class="field span-2">
           <label for="f-moTa">Mô tả ngắn</label>
@@ -223,7 +243,7 @@
       <div class="site-footer__grid">
         <div>
           <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 6.5c5 0 8.5 1.9 8.5 5.1 0 3.5-4.4 4.6-7 6.6-2.3 1.8-2.5 3.8-1.2 5.3 1.2 1.4 3.5 2.1 6.7 2.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="6.5" r="3" fill="currentColor"/><circle cx="19" cy="25.6" r="3" fill="currentColor"/></svg><span>Hành Trình Việt</span></a>
-          <p class="site-footer__about">Web đặt tour du lịch giả lập. Đồ án môn Thiết kế Web của nhóm 5 sinh viên lớp 52.01.CNTT.C, Trường Đại học Sư phạm Thành phố Hồ Chí Minh.</p>
+          <p class="site-footer__about">Tour ngắn ngày ở cả ba miền, có lịch trình từng ngày, giá rõ ràng và đặt chỗ trong vài phút.</p>
         </div>
         <div>
           <h2>Khám phá</h2>
@@ -244,7 +264,7 @@
           </ul>
         </div>
       </div>
-      <p class="site-footer__note">Đây là dự án demo, không thu tiền thật. Giá và lịch trình là dữ liệu giả lập để học tập. Ảnh lấy từ Wikimedia Commons, xem nguồn từng ảnh ở trang Giới thiệu.</p>
+      <p class="site-footer__note">Hành Trình Việt là đồ án môn Thiết kế Web của sinh viên Trường Đại học Sư phạm TP. Hồ Chí Minh, chưa nhận thanh toán trực tuyến. Ảnh từ Wikimedia Commons, xem nguồn ở trang Giới thiệu.</p>
     </div>
   </footer>
   <div class="toasts" role="status" aria-live="polite"></div>

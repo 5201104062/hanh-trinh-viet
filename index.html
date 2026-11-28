@@ -44,21 +44,46 @@
       <div class="container hero__inner reveal">
         <h1 class="hero__title" id="hero-title">25 hành trình từ Hà&nbsp;Giang đến Côn&nbsp;Đảo</h1>
         <p class="hero__lead">Tour 2 đến 4 ngày ở cả ba miền, có lịch trình từng ngày và giá tham khảo rõ ràng. Chọn nơi muốn đến, xem lịch trình, đặt chỗ trong vài phút.</p>
-        <form class="quick-search" action="products.html" method="get" role="search" aria-label="Tìm tour nhanh">
-          <label class="sr-only" for="hero-q">Bạn muốn đi đâu?</label>
-          <input class="input" id="hero-q" name="q" type="search" placeholder="Bạn muốn đi đâu? Ví dụ: Hội An" autocomplete="off">
-          <label class="sr-only" for="hero-vung">Miền</label>
-          <select class="select" id="hero-vung" name="vung">
+      </div>
+      <p class="hero__credit">Ảnh đèo Mã Pí Lèng: Hoach Le Dinh, <a href="https://commons.wikimedia.org/wiki/File:M%C3%A3_P%C3%AD_L%C3%A8ng,_Vietnam.jpg" target="_blank" rel="noopener">CC0, Wikimedia Commons</a></p>
+    </section>
+
+    <div class="container search-float">
+      <form class="quick-search" action="products.html" method="get" role="search" aria-label="Tìm tour">
+        <div class="qs-field qs-field--grow">
+          <label for="hero-q"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-map-pin"></use></svg>Điểm đến</label>
+          <input id="hero-q" name="q" type="search" placeholder="Ví dụ: Hội An, Sa Pa, Phú Quốc" autocomplete="off">
+        </div>
+        <div class="qs-field">
+          <label for="hero-vung"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-compass"></use></svg>Miền</label>
+          <select id="hero-vung" name="vung">
             <option value="">Cả nước</option>
             <option value="bac">Miền Bắc</option>
             <option value="trung">Miền Trung</option>
             <option value="nam">Miền Nam</option>
           </select>
-          <button class="btn" type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-search"></use></svg>Tìm tour</button>
-        </form>
-      </div>
-      <p class="hero__credit">Ảnh đèo Mã Pí Lèng: Hoach Le Dinh, <a href="https://commons.wikimedia.org/wiki/File:M%C3%A3_P%C3%AD_L%C3%A8ng,_Vietnam.jpg" target="_blank" rel="noopener">CC0, Wikimedia Commons</a></p>
-    </section>
+        </div>
+        <div class="qs-field">
+          <label for="hero-ngay"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-calendar"></use></svg>Số ngày</label>
+          <select id="hero-ngay" name="ngay">
+            <option value="">Bất kỳ</option>
+            <option value="2">2 ngày</option>
+            <option value="3">3 ngày</option>
+            <option value="4">Từ 4 ngày</option>
+          </select>
+        </div>
+        <div class="qs-field">
+          <label for="hero-gia"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-wallet"></use></svg>Ngân sách</label>
+          <select id="hero-gia" name="gia">
+            <option value="">Mọi mức giá</option>
+            <option value="duoi-2">Dưới 2 triệu</option>
+            <option value="2-35">2 đến 3,5 triệu</option>
+            <option value="tren-35">Từ 3,5 triệu</option>
+          </select>
+        </div>
+        <button class="btn qs-btn" type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-search"></use></svg>Tìm tour</button>
+      </form>
+    </div>
 
     <section class="section container" aria-labelledby="route-title">
       <div class="section-head" data-reveal>
@@ -87,7 +112,7 @@
         </div>
       </div>
       <div id="route-panel" role="tabpanel" aria-labelledby="tab-bac">
-        <div class="tour-grid" data-route-grid></div>
+        <div class="tour-grid" data-route-grid><p class="sr-only">Đang tải danh sách tour...</p><div class="tour-card tour-card--skeleton" aria-hidden="true"><div class="tour-card__media sk"></div><div class="tour-card__body"><span class="sk sk-line"></span><span class="sk sk-line sk-line--short"></span></div></div><div class="tour-card tour-card--skeleton" aria-hidden="true"><div class="tour-card__media sk"></div><div class="tour-card__body"><span class="sk sk-line"></span><span class="sk sk-line sk-line--short"></span></div></div><div class="tour-card tour-card--skeleton" aria-hidden="true"><div class="tour-card__media sk"></div><div class="tour-card__body"><span class="sk sk-line"></span><span class="sk sk-line sk-line--short"></span></div></div></div>
         <a class="btn btn--ghost route__more" href="products.html" data-route-more>Xem tất cả tour</a>
       </div>
     </section>
@@ -99,7 +124,7 @@
           <p>Trang Chọn hành trình xếp các tour thành một hàng ảnh từ Bắc vào Nam. Kéo, vuốt hoặc bấm phím mũi tên để đổi tour; bên cạnh là lịch trình rút gọn và giá combo.</p>
           <a class="btn" href="journey.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-route"></use></svg>Mở trang Chọn hành trình</a>
         </div>
-        <div class="teaser__stack" data-teaser aria-hidden="true"></div>
+        <a class="teaser__stack" href="journey.html" data-teaser aria-hidden="true" tabindex="-1"></a>
       </div>
     </section>
 
@@ -111,7 +136,7 @@
         </div>
         <a class="text-link" href="suggest.html">Gợi ý theo tháng khác</a>
       </div>
-      <div class="season" data-season-list></div>
+      <div class="season" data-season-list><p class="sr-only">Đang tải danh sách tour...</p><div class="tour-card tour-card--skeleton" aria-hidden="true"><div class="tour-card__media sk"></div><div class="tour-card__body"><span class="sk sk-line"></span><span class="sk sk-line sk-line--short"></span></div></div><div class="tour-card tour-card--skeleton" aria-hidden="true"><div class="tour-card__media sk"></div><div class="tour-card__body"><span class="sk sk-line"></span><span class="sk sk-line sk-line--short"></span></div></div><div class="tour-card tour-card--skeleton" aria-hidden="true"><div class="tour-card__media sk"></div><div class="tour-card__body"><span class="sk sk-line"></span><span class="sk sk-line sk-line--short"></span></div></div><div class="tour-card tour-card--skeleton" aria-hidden="true"><div class="tour-card__media sk"></div><div class="tour-card__body"><span class="sk sk-line"></span><span class="sk sk-line sk-line--short"></span></div></div></div>
     </section>
 
     <section class="section container" aria-labelledby="why-title">
@@ -142,7 +167,7 @@
       <div class="site-footer__grid">
         <div>
           <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11.5 6.5c5 0 8.5 1.9 8.5 5.1 0 3.5-4.4 4.6-7 6.6-2.3 1.8-2.5 3.8-1.2 5.3 1.2 1.4 3.5 2.1 6.7 2.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="6.5" r="3" fill="currentColor"/><circle cx="19" cy="25.6" r="3" fill="currentColor"/></svg><span>Hành Trình Việt</span></a>
-          <p class="site-footer__about">Web đặt tour du lịch giả lập. Đồ án môn Thiết kế Web của nhóm 5 sinh viên lớp 52.01.CNTT.C, Trường Đại học Sư phạm Thành phố Hồ Chí Minh.</p>
+          <p class="site-footer__about">Tour ngắn ngày ở cả ba miền, có lịch trình từng ngày, giá rõ ràng và đặt chỗ trong vài phút.</p>
         </div>
         <div>
           <h2>Khám phá</h2>
@@ -163,7 +188,7 @@
           </ul>
         </div>
       </div>
-      <p class="site-footer__note">Đây là dự án demo, không thu tiền thật. Giá và lịch trình là dữ liệu giả lập để học tập. Ảnh lấy từ Wikimedia Commons, xem nguồn từng ảnh ở trang Giới thiệu.</p>
+      <p class="site-footer__note">Hành Trình Việt là đồ án môn Thiết kế Web của sinh viên Trường Đại học Sư phạm TP. Hồ Chí Minh, chưa nhận thanh toán trực tuyến. Ảnh từ Wikimedia Commons, xem nguồn ở trang Giới thiệu.</p>
     </div>
   </footer>
   <div class="toasts" role="status" aria-live="polite"></div>

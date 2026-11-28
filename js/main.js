@@ -4,7 +4,7 @@
    - Thông báo nhỏ (toast), hộp xác nhận, thẻ tour, hiệu ứng hiện dần khi cuộn.
    Trang nào cũng nạp file này trước, rồi mới nạp module riêng của trang.
    ========================================================================= */
-import { formatVND, durationText, regionName, tourImage, imageAlt } from './data.js';
+import { formatVND, durationText, tourImage, imageAlt } from './data.js';
 import { currentUser, logout } from './auth.js';
 
 /** Thẻ <svg> lấy biểu tượng từ icons/sprite.svg. */
@@ -64,31 +64,60 @@ export function confirmDialog({ title, message, confirmText = 'Đồng ý', dang
 
 /* ---------- Thẻ tour (dùng ở trang chủ, danh sách, gợi ý, tài khoản) ---------- */
 
+/**
+ * Ảnh chiếm 2/3 chiều cao thẻ, góc trên ghi điểm đến. Cả thẻ bấm được nhờ lớp phủ của liên kết tên tour,
+ * nút yêu thích nằm trên lớp phủ đó.
+ */
 export function tourCard(t, { fav = false, level = 3, eager = false } = {}) {
   const h = `h${level}`;
+  const small = tourImage(t, 0, 'sm');
+  const large = tourImage(t, 0);
+  const srcset = small !== large ? ` srcset="${escapeHtml(small)} 600w, ${escapeHtml(large)} 960w" sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 400px"` : '';
   return `
     <article class="tour-card">
-      <a class="tour-card__link" href="tour.html?id=${encodeURIComponent(t.id)}">
-        <div class="media media--4x3">
-          <img src="${escapeHtml(tourImage(t, 0, 'sm'))}" alt="${escapeHtml(imageAlt(t, 0))}" width="720" height="540" ${eager ? '' : 'loading="lazy"'} decoding="async">
-        </div>
-        <${h} class="tour-card__title">${escapeHtml(t.ten)}</${h}>
-      </a>
-      <p class="tour-card__meta">${escapeHtml(regionName(t.vung))}, ${durationText(t)}</p>
-      <p class="tour-card__price num">${formatVND(t.gia)}</p>
+      <div class="tour-card__media">
+        <img src="${escapeHtml(small)}"${srcset} alt="${escapeHtml(imageAlt(t, 0))}" width="720" height="540" ${eager ? '' : 'loading="lazy"'} decoding="async">
+        <span class="tour-card__badge">${icon('map-pin')}${escapeHtml(t.diemDen)}</span>
+      </div>
+      <div class="tour-card__body">
+        <${h} class="tour-card__title"><a class="tour-card__link" href="tour.html?id=${encodeURIComponent(t.id)}">${escapeHtml(t.ten)}</a></${h}>
+        <p class="tour-card__row">
+          <span class="tour-card__meta">${icon('clock')}${durationText(t)}</span>
+          <span class="tour-card__price num">${formatVND(t.gia)}</span>
+        </p>
+      </div>
       <button class="fav-btn" type="button" data-fav="${escapeHtml(t.id)}" aria-pressed="${fav}" aria-label="Yêu thích: ${escapeHtml(t.diemDen)}">${icon('heart')}</button>
     </article>`;
 }
 
-/** Thông báo khi không đọc được dữ liệu (thường do mở file bằng cách nhấp đúp). */
+/** Thẻ xám giữ chỗ trong lúc chờ dữ liệu (giống hình dạng thẻ tour thật). */
+export function skeletonCards(n = 3) {
+  const card = '<div class="tour-card tour-card--skeleton" aria-hidden="true"><div class="tour-card__media sk"></div><div class="tour-card__body"><span class="sk sk-line"></span><span class="sk sk-line sk-line--short"></span></div></div>';
+  return `<p class="sr-only">Đang tải danh sách tour...</p>${card.repeat(n)}`;
+}
+
+/** Thông báo khi không đọc được dữ liệu tour, kèm nút tải lại. */
 export function showLoadError(el) {
   if (!el) return;
+  const local = location.protocol === 'file:';
   el.innerHTML = `
-    <div class="empty">
+    <div class="empty" role="alert">
       ${icon('circle-alert')}
-      <h2>Chưa đọc được dữ liệu tour</h2>
-      <p class="muted">Trình duyệt không cho đọc file JSON khi mở trang bằng cách nhấp đúp. Hãy mở web bằng Live Server trong VS Code hoặc qua địa chỉ GitHub Pages.</p>
+      <h2>Chưa tải được danh sách tour</h2>
+      <p class="muted">${local
+        ? 'Trình duyệt không cho đọc file JSON khi mở trang bằng cách nhấp đúp. Hãy mở web bằng Live Server trong VS Code hoặc qua địa chỉ GitHub Pages.'
+        : 'Kết nối mạng đang chập chờn hoặc máy chủ chưa phản hồi. Kiểm tra mạng rồi tải lại trang.'}</p>
+      <button class="btn" type="button" data-reload>${icon('refresh-ccw')}Tải lại trang</button>
     </div>`;
+  el.querySelector('[data-reload]').addEventListener('click', () => location.reload());
+}
+
+/** Chạy lại hiệu ứng CSS gắn với một lớp (dùng khi nội dung vừa được thay mới). */
+export function replay(el, cls = 'is-swap') {
+  if (!el) return;
+  el.classList.remove(cls);
+  void el.offsetWidth; // buộc trình duyệt vẽ lại để hiệu ứng chạy từ đầu
+  el.classList.add(cls);
 }
 
 /* ---------- Hiện dần khi cuộn tới (chỉ dùng ở trang chủ) ---------- */
@@ -138,43 +167,54 @@ function initMobileMenu() {
 function initAccount() {
   const box = document.querySelector('[data-account]');
   if (!box) return;
-  const user = currentUser();
-  if (!user) return; // HTML sẵn có nút "Đăng nhập"
-  // Tên ngắn hiện trên nút: tên đầy đủ nếu ngắn, không thì lấy 2 chữ cuối (tên gọi của người Việt)
-  const words = user.name.trim().split(/\s+/);
-  const shortName = user.name.length <= 16 ? user.name.trim() : words.slice(-2).join(' ');
-  box.innerHTML = `
-    <button class="btn btn--ghost btn--sm account__btn" type="button" aria-expanded="false" aria-controls="account-menu">
-      ${icon('user')}<span>${escapeHtml(shortName)}</span>${icon('chevron-down')}
-    </button>
-    <div class="account__menu" id="account-menu" hidden>
-      <p class="account__who"><strong>${escapeHtml(user.name)}</strong><span class="muted">${escapeHtml(user.email)}</span></p>
-      <a href="account.html">${icon('user')}Tài khoản</a>
-      <a href="bookings.html">${icon('ticket')}Tour đã đặt</a>
-      <a href="account.html#yeu-thich">${icon('heart')}Tour yêu thích</a>
-      ${user.role === 'admin' ? `<a href="admin.html">${icon('sliders-horizontal')}Quản trị</a>` : ''}
-      <button type="button" data-logout>${icon('log-out')}Đăng xuất</button>
-    </div>`;
-  const button = box.querySelector('.account__btn');
-  const menu = box.querySelector('.account__menu');
-  const setOpen = (open) => {
-    menu.hidden = !open;
-    button.setAttribute('aria-expanded', String(open));
+  const guestHtml = box.innerHTML; // HTML sẵn có nút "Đăng nhập"
+  const render = () => {
+    const user = currentUser();
+    if (!user) {
+      box.innerHTML = guestHtml;
+      return;
+    }
+    // Tên ngắn hiện trên nút: tên đầy đủ nếu ngắn, không thì lấy 2 chữ cuối (tên gọi của người Việt)
+    const words = user.name.trim().split(/\s+/);
+    const shortName = user.name.length <= 16 ? user.name.trim() : words.slice(-2).join(' ');
+    box.innerHTML = `
+      <button class="btn btn--ghost btn--sm account__btn" type="button" aria-expanded="false" aria-controls="account-menu">
+        ${icon('user')}<span>${escapeHtml(shortName)}</span>${icon('chevron-down')}
+      </button>
+      <div class="account__menu" id="account-menu" hidden>
+        <p class="account__who"><strong>${escapeHtml(user.name)}</strong><span class="muted">${escapeHtml(user.email)}</span></p>
+        <a href="account.html">${icon('user')}Tài khoản</a>
+        <a href="bookings.html">${icon('ticket')}Tour đã đặt</a>
+        <a href="account.html#yeu-thich">${icon('heart')}Tour yêu thích</a>
+        ${user.role === 'admin' ? `<a href="admin.html">${icon('sliders-horizontal')}Quản trị</a>` : ''}
+        <button type="button" data-logout>${icon('log-out')}Đăng xuất</button>
+      </div>`;
   };
-  button.addEventListener('click', () => setOpen(menu.hidden));
+  const setOpen = (open) => {
+    const menu = box.querySelector('.account__menu');
+    if (!menu) return;
+    menu.hidden = !open;
+    box.querySelector('.account__btn').setAttribute('aria-expanded', String(open));
+  };
+  box.addEventListener('click', (e) => {
+    if (e.target.closest('.account__btn')) setOpen(box.querySelector('.account__menu').hidden);
+    if (e.target.closest('[data-logout]')) {
+      logout();
+      location.href = 'index.html';
+    }
+  });
   document.addEventListener('click', (e) => {
     if (!box.contains(e.target)) setOpen(false);
   });
   box.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !menu.hidden) {
+    const menu = box.querySelector('.account__menu');
+    if (e.key === 'Escape' && menu && !menu.hidden) {
       setOpen(false);
-      button.focus();
+      box.querySelector('.account__btn').focus();
     }
   });
-  box.querySelector('[data-logout]').addEventListener('click', () => {
-    logout();
-    location.href = 'index.html';
-  });
+  render();
+  document.addEventListener('htv:user-updated', render); // vừa sửa tên ở trang Tài khoản
 }
 
 initMobileMenu();

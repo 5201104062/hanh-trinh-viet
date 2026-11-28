@@ -1,11 +1,11 @@
 # Hành Trình Việt
 
-Web đặt tour du lịch Việt Nam (giả lập). Đồ án môn **Thiết kế Web (COMP1802)**, đề 9 "Website đặt tour du lịch", lớp 52.01.CNTT.C, Trường Đại học Sư phạm Thành phố Hồ Chí Minh. Giảng viên hướng dẫn: thầy Lương Trần Hy Hiến.
+Web đặt tour du lịch Việt Nam. Đồ án môn **Thiết kế Web (COMP1802)**, đề 9 "Website đặt tour du lịch", lớp 52.01.CNTT.C, Trường Đại học Sư phạm Thành phố Hồ Chí Minh. Giảng viên hướng dẫn: thầy Lương Trần Hy Hiến.
 
 - Xem web: https://5201104062.github.io/hanh-trinh-viet/
 - Mã nguồn: https://github.com/5201104062/hanh-trinh-viet
 
-> Đây là dự án demo, không thu tiền thật. Giá và lịch trình là dữ liệu giả lập để học tập.
+> Đề 9 là web đặt tour giả lập: web chưa nhận thanh toán trực tuyến, tài khoản và đơn đặt tour lưu trên trình duyệt (localStorage). Giao diện và nội dung làm như một web đặt tour thật: giá tham khảo, lịch trình từng ngày, phương tiện, chỗ ở và bản đồ cho từng tour.
 
 ## Thành viên
 
@@ -22,7 +22,11 @@ Web đặt tour du lịch Việt Nam (giả lập). Đồ án môn **Thiết k�
 **Theo yêu cầu của môn học**
 
 - Trang chủ, danh sách tour (25 tour, mỗi bạn 5 tour), chi tiết tour, giới thiệu, liên hệ.
-- Đăng ký, đăng nhập (có ghi nhớ), đăng xuất, đổi mật khẩu, góp ý.
+- Đăng ký, đăng nhập (có ghi nhớ), đăng xuất, sửa thông tin cá nhân (họ tên, số điện thoại, ngày sinh, địa chỉ), đổi mật khẩu, góp ý.
+- Trang chủ có ảnh nền tràn màn hình và thanh tìm kiếm nổi: tìm theo điểm đến, miền, số ngày, ngân sách.
+- Thẻ tour dạng lưới 3 cột: ảnh chiếm 2/3 chiều cao thẻ, góc ảnh ghi điểm đến.
+- Chi tiết tour có nơi khởi hành, phương tiện, chỗ ở và bản đồ OpenStreetMap quanh điểm đến.
+- Trạng thái đang tải (thẻ xám giữ chỗ), báo lỗi kèm nút tải lại, nút hiện vòng xoay khi đang xử lý, thông báo thành công hoặc lỗi sau mỗi thao tác.
 - Responsive từ 360px đến 1440px; hiệu ứng động; tương tác người dùng.
 - Thông tin tour lưu được bằng localStorage (thêm, sửa, xóa ở trang quản trị).
 
@@ -31,7 +35,7 @@ Web đặt tour du lịch Việt Nam (giả lập). Đồ án môn **Thiết k�
 1. **Chọn hành trình** (`journey.html`): các tour xếp thành hàng ảnh lùi dần về phía sau, chiều sâu làm hoàn toàn bằng CSS. Kéo chuột, vuốt, nút mũi tên hoặc phím ← → để đổi tour; tự chạy mỗi 5 giây, có nút tạm dừng; panel bên phải hiện lịch trình rút gọn và giá combo tính từ dữ liệu.
 2. **Tìm kiếm, lọc, sắp xếp** (`products.html`): tìm khi đang gõ, không cần gõ dấu ("ha long" vẫn ra "Hạ Long"); lọc theo miền, loại hình, khoảng giá, số ngày; sắp xếp; phân trang. Bộ lọc được ghi lên địa chỉ trang.
 3. **Trang quản trị** (`admin.html`): thống kê, thêm, sửa, xóa tour, tải ảnh lên và nén sang WebP bằng canvas, xem đơn đặt và góp ý.
-4. **Đặt tour** (`tour.html`, `bookings.html`): kiểm tra dữ liệu khi đang nhập, tính tiền theo số khách (trẻ em 70%), combo khách sạn và xe giảm 10%, mã xác nhận ngẫu nhiên, hủy đơn.
+4. **Đặt tour** (`tour.html`, `bookings.html`): kiểm tra dữ liệu khi đang nhập, tính tiền theo số khách (trẻ em 70%), combo khách sạn và xe giảm 10%, bước xem lại toàn bộ thông tin trước khi xác nhận đặt, mã xác nhận ngẫu nhiên, hủy đơn.
 5. **Gợi ý tour** (`suggest.html`): chấm điểm từng tour theo số ngày, ngân sách, sở thích, tháng đi; hiện 3 tour hợp nhất kèm lý do. Lưu tour yêu thích theo từng tài khoản.
 
 ## Cách chạy trên máy
@@ -48,7 +52,7 @@ Web đọc dữ liệu tour bằng `fetch()`, nên **không mở được bằng
 | Khách | demo@hanhtrinhviet.example | Demo@123 |
 | Quản trị | admin@hanhtrinhviet.example | Admin@123 |
 
-Tài khoản mới đăng ký được lưu trong localStorage của trình duyệt. Mật khẩu được băm SHA-256 kèm chuỗi muối ngẫu nhiên trước khi lưu. Đây chỉ là bản giả lập: web thật phải lưu tài khoản trên máy chủ.
+Tài khoản mới đăng ký được lưu trong localStorage của trình duyệt. Mật khẩu được băm SHA-256 kèm chuỗi muối ngẫu nhiên trước khi lưu. Khi web có máy chủ thì tài khoản phải chuyển lên máy chủ lưu.
 
 ## Cấu trúc thư mục
 
@@ -56,7 +60,7 @@ Tài khoản mới đăng ký được lưu trong localStorage của trình duy�
 hanh-trinh-viet/
 ├── index.html          Trang chủ
 ├── products.html       Danh sách tour: tìm kiếm, lọc, sắp xếp
-├── tour.html           Chi tiết tour và form đặt tour (tour.html?id=...)
+├── tour.html           Chi tiết tour, bản đồ, form đặt tour (tour.html?id=...)
 ├── journey.html        Chọn hành trình
 ├── bookings.html       Tour đã đặt
 ├── suggest.html        Gợi ý tour
@@ -64,18 +68,18 @@ hanh-trinh-viet/
 ├── contact.html        Liên hệ và góp ý
 ├── login.html          Đăng nhập
 ├── register.html       Đăng ký
-├── account.html        Tài khoản, đổi mật khẩu, tour yêu thích
+├── account.html        Tài khoản: thông tin cá nhân, đổi mật khẩu, tour yêu thích
 ├── admin.html          Quản trị
 ├── css/
 │   ├── style.css       Biến thiết kế, bố cục, giao diện chung
 │   └── responsive.css  Máy tính bảng và điện thoại
 ├── js/
-│   ├── main.js         Phần dùng chung: header, menu, thông báo, thẻ tour
+│   ├── main.js         Phần dùng chung: header, menu, thông báo, thẻ tour, báo lỗi tải
 │   ├── data.js         Đọc 5 file tour, gộp với localStorage, định dạng giá và ngày
-│   ├── auth.js         Đăng ký, đăng nhập, đổi mật khẩu, góp ý
-│   ├── products.js     Trang chủ, danh sách tour, chi tiết tour
+│   ├── auth.js         Đăng ký, đăng nhập, thông tin cá nhân, đổi mật khẩu, góp ý, trạng thái nút đang xử lý
+│   ├── products.js     Trang chủ, danh sách tour, chi tiết tour (phương tiện, chỗ ở, bản đồ)
 │   ├── journey-stage.js  Web Component <journey-stage>
-│   ├── booking.js      Đặt tour, combo, mã xác nhận, tour đã đặt
+│   ├── booking.js      Đặt tour, combo, bước xem lại, mã xác nhận, tour đã đặt
 │   ├── suggest.js      Gợi ý tour, tour yêu thích
 │   └── admin.js        Thêm, sửa, xóa tour, nén ảnh, thống kê
 ├── data/tours/         Mỗi thành viên một file 5 tour
@@ -95,10 +99,13 @@ Mỗi tour là một đối tượng trong file JSON của thành viên phụ tr
 | `vung` | `bac`, `trung` hoặc `nam` |
 | `khuVuc` | Khu vực, ví dụ "Miền núi phía Bắc" |
 | `diemDen`, `tinh` | Điểm đến; tỉnh, thành theo địa giới mới sau sáp nhập năm 2025 |
-| `viDo` | Vĩ độ, dùng để xếp tour từ Bắc vào Nam |
+| `viDo`, `kinhDo` | Vĩ độ, kinh độ: xếp tour từ Bắc vào Nam và đặt ghim trên bản đồ |
+| `zoom` | Mức phóng bản đồ (10 là cả đảo hay vùng núi, 14 là khu phố) |
 | `soNgay`, `soDem` | Số ngày, số đêm |
 | `gia` | Giá tham khảo cho 1 người lớn (VND) |
 | `giaKhachSan`, `giaXe` | Dùng để tính giá combo |
+| `khoiHanh` | Nơi khởi hành, ví dụ "Hà Nội" |
+| `phuongTien`, `khachSan` | Phương tiện di chuyển và chỗ ở của tour |
 | `moTa`, `noiBat` | Mô tả ngắn, các điểm nổi bật |
 | `lichTrinh` | Các ngày, mỗi ngày có `ngay`, `tieuDe`, `hoatDong` |
 | `loaiHinh` | `bien`, `nui`, `van-hoa`, `am-thuc`, `kham-pha` |
@@ -120,7 +127,7 @@ Mỗi tour là một đối tượng trong file JSON của thành viên phụ tr
 
 | Khóa | Nội dung |
 |---|---|
-| `htv_users` | Tài khoản (họ tên, email, muối, mã băm mật khẩu, vai trò) |
+| `htv_users` | Tài khoản (họ tên, email, số điện thoại, ngày sinh, địa chỉ, muối, mã băm mật khẩu, vai trò) |
 | `htv_session` | Phiên đăng nhập (localStorage khi ghi nhớ, sessionStorage khi không) |
 | `htv_bookings` | Đơn đặt tour |
 | `htv_favorites` | Tour yêu thích của từng tài khoản |
@@ -145,6 +152,6 @@ Mọi đường dẫn trong web đều là đường dẫn tương đối, nên 
 - **Ảnh:** Wikimedia Commons, giấy phép Creative Commons hoặc phạm vi công cộng. Ảnh đã được thu nhỏ, cắt khung và nén sang WebP. Tên tác giả, giấy phép và đường dẫn từng ảnh có trong `data/tours/*.json` và hiện ở trang Giới thiệu.
 - **Biểu tượng:** [Lucide](https://lucide.dev), giấy phép ISC.
 - **Phông chữ:** [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), giấy phép SIL Open Font License 1.1.
-- **Bản đồ:** Google Maps nhúng ở trang Liên hệ.
+- **Bản đồ:** Google Maps nhúng ở trang Liên hệ; OpenStreetMap nhúng ở trang chi tiết tour (dữ liệu © những người đóng góp OpenStreetMap, giấy phép ODbL).
 
 Web không dùng logo, tên hay hình ảnh của thương hiệu có thật.

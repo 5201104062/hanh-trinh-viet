@@ -35,6 +35,8 @@
   .nav__link { display: block; padding: var(--s-3) 0; font-size: var(--fs-md); border-bottom: 1px solid var(--c-line); }
   .nav__link[aria-current="page"] { border-bottom-color: var(--c-line); color: var(--c-accent); }
   .account__menu { position: static; box-shadow: none; margin-top: var(--s-2); }
+  .account > .btn, .account__btn { width: 100%; min-height: 44px; justify-content: center; }
+  .account__menu a, .account__menu button { min-height: 44px; }
 
   .section { padding-block: var(--s-7); }
   .section-head { flex-direction: column; align-items: start; }
@@ -47,7 +49,16 @@
 
   /* chi tiết tour */
   .detail { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .sk-detail__cols { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .sk-detail__book { height: 240px; }
   .book { position: static; }
+
+  /* thanh tìm kiếm nổi: hàng trên là điểm đến, hàng dưới là ba ô chọn */
+  .quick-search { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .qs-field--grow { grid-column: 1 / -1; }
+  .qs-field--grow::after { content: ""; position: absolute; left: var(--s-4); right: var(--s-4); bottom: 0; height: 1px; background: var(--c-line); }
+  .qs-field--grow + .qs-field::before { display: none; }
+  .qs-btn { grid-column: 1 / -1; min-height: 52px; margin: var(--s-2) 0 0; }
 
   /* các trang khác */
   .teaser { grid-template-columns: minmax(0, 1fr); padding: var(--s-6); gap: var(--s-6); }
@@ -89,22 +100,37 @@
   .section { padding-block: var(--s-6); }
   .tour-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
 
-  .hero { min-height: 88svh; }
-  .hero__inner { padding-block: var(--s-7) var(--s-6); }
-  .quick-search { grid-template-columns: minmax(0, 1fr); }
+  .hero { min-height: min(60svh, 520px); }
+  .hero__inner { padding-block: var(--s-8) calc(var(--s-6) + 36px); gap: var(--s-4); }
+  .hero__credit { left: var(--gutter); text-align: right; }
+  .search-float { margin-top: -40px; }
+  .quick-search { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--s-1); border-radius: 14px; }
+  .qs-field label { top: 10px; left: var(--s-3); right: var(--s-3); }
+  .qs-field input, .qs-field select { min-height: 58px; padding: 28px var(--s-3) 8px; }
+  .qs-field select { padding-right: calc(var(--s-3) + 22px); background-position: right var(--s-3) top 31px; }
+  .qs-field:nth-child(4) { grid-column: 1 / -1; }
+  .qs-field:nth-child(4)::before { inset: 0 var(--s-3) auto; width: auto; height: 1px; }
+  .qs-btn { margin: var(--s-1) 0 0; }
   .route__name { font-size: var(--fs-lg); }
   .route__prefix { display: none; }
   .route__count { font-size: var(--fs-xs); }
   .teaser { padding: var(--s-5); }
+  .teaser .btn { width: 100%; white-space: normal; text-align: center; }
+  .section-head .text-link { display: inline-block; padding-block: 10px; }
+  .site-footer ul { gap: 0; }
+  .site-footer li a { display: block; padding-block: 11px; }
   .teaser__stack { height: 220px; }
 
   .toolbar .select { flex: 1 1 100%; min-width: 0; }
+  .empty { padding: var(--s-5); }
 
   .gallery { grid-template-columns: minmax(0, 1fr); }
   .gallery__side { grid-template-columns: 1fr 1fr; }
   .gallery__thumb .media { aspect-ratio: 4 / 3; height: auto; }
   .gallery--single .gallery__main .media { aspect-ratio: 16 / 10; }
   .facts { grid-template-columns: 1fr 1fr; }
+  .services { grid-template-columns: minmax(0, 1fr); }
+  .map__frame { aspect-ratio: 4 / 3; }
 
   .result { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
   .booking { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
@@ -125,8 +151,7 @@
   .stage__title { font-size: clamp(1.75rem, 8.4vw, 2.5rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .stage__head > div:first-child { min-width: 0; max-width: 100%; }
   .stage__sub { display: none; }
-  .segmented button { min-height: 30px; padding: 0 var(--s-3); }
+  .segmented button { min-height: 40px; padding: 0 var(--s-3); }
   .stage__foot { gap: var(--s-3); }
-  .stage__controls .icon-btn { width: 40px; height: 40px; }
   .toasts { left: var(--s-4); }
 }

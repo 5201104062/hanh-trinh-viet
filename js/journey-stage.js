@@ -100,7 +100,7 @@ class JourneyStage extends HTMLElement {
 
   /* ---------- Lọc theo miền, dựng các thẻ ---------- */
 
-  applyFilter(startId = null) {
+  applyFilter(startId = null, animate = false) {
     this.list = this.filter === 'all' ? this.all : this.all.filter((t) => t.vung === this.filter);
     this.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === this.filter)));
     this.$track.innerHTML = this.list
@@ -125,7 +125,8 @@ class JourneyStage extends HTMLElement {
     this.layout();
     void this.$track.offsetWidth;
     this.$stage.classList.remove('no-anim');
-    this.update(false);
+    this.update(animate);
+    if (animate) this.replay(this.$track, 'is-swap'); // đổi miền: hàng ảnh hiện dần
   }
 
   /* ---------- Đặt vị trí từng thẻ theo khoảng cách tới thẻ đầu hàng ---------- */
@@ -219,7 +220,7 @@ class JourneyStage extends HTMLElement {
         <a class="btn btn--block" href="tour.html?id=${id}#dat-tour">${icon('ticket')}Đặt tour này</a>
         <a class="btn btn--ghost btn--block" href="tour.html?id=${id}">Xem chi tiết tour</a>
       </div>
-      <p class="demo-note">${icon('info')}<span>Giá tham khảo. Đây là dự án demo, không thu tiền thật.</span></p>`;
+      <p class="demo-note">${icon('info')}<span>Giá tham khảo cho mỗi người lớn, có thể thay đổi vào dịp lễ, Tết.</span></p>`;
   }
 
   /* ---------- Chuyển tour ---------- */
@@ -280,7 +281,7 @@ class JourneyStage extends HTMLElement {
       btn.addEventListener('click', () => {
         if (this.filter === btn.dataset.filter) return;
         this.filter = btn.dataset.filter;
-        this.applyFilter();
+        this.applyFilter(null, true);
         this.$live.textContent = `${btn.textContent}: ${this.list.length} tour.`;
       }),
     );
