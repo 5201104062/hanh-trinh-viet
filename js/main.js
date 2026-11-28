@@ -5,7 +5,7 @@
    Trang nào cũng nạp file này trước, rồi mới nạp module riêng của trang.
    ========================================================================= */
 import { formatVND, durationText, tourImage, imageAlt, monthsText, plain } from './data.js';
-import { currentUser, logout, watchCloudSession } from './auth.js';
+import { currentUser, logout, watchCloudSession, setBusy } from './auth.js';
 
 /** Thẻ <svg> lấy biểu tượng từ icons/sprite.svg. */
 export function icon(name, cls = 'icon') {
@@ -124,23 +124,30 @@ export function skeletonCards(n = 3) {
 }
 
 /** Thông báo khi không đọc được dữ liệu tour: nói rõ vì sao, nút tải lại và nút chép chi tiết lỗi để báo nhóm. */
-export function showLoadError(el, err) {
+export function showLoadError(el, err, { title = 'Chưa tải được danh sách tour', message, retry } = {}) {
   if (!el) return;
   const local = location.protocol === 'file:';
-  const detail = `${err?.message || err || 'Không rõ lỗi'} | ${location.href} | ${new Date().toISOString()}`;
+  const detail = `${err?.message || err || 'Không rõ lỗi'}${err?.code ? ` (${err.code})` : ''} | ${location.href} | ${new Date().toISOString()}`;
   el.innerHTML = `
     <div class="empty" role="alert">
       ${icon('circle-alert')}
-      <h2>Chưa tải được danh sách tour</h2>
-      <p class="muted">${local
+      <h2>${escapeHtml(title)}</h2>
+      <p class="muted">${escapeHtml(message || (local
         ? 'Trình duyệt không cho đọc file JSON khi mở trang bằng cách nhấp đúp. Mở web bằng Live Server trong VS Code hoặc qua địa chỉ GitHub Pages.'
-        : 'Mạng đang chập chờn hoặc máy chủ chưa phản hồi nên chưa có dữ liệu tour. Kiểm tra mạng rồi tải lại trang.'}</p>
+        : 'Mạng đang chập chờn hoặc máy chủ chưa phản hồi nên chưa có dữ liệu tour. Kiểm tra mạng rồi tải lại trang.'))}</p>
       <div class="dialog__actions">
-        <button class="btn" type="button" data-reload>${icon('refresh-ccw')}Tải lại trang</button>
+        <button class="btn" type="button" data-reload>${icon('refresh-ccw')}${retry ? 'Thử lại' : 'Tải lại trang'}</button>
         <button class="btn btn--ghost" type="button" data-copy-error>Sao chép chi tiết lỗi</button>
       </div>
     </div>`;
-  el.querySelector('[data-reload]').addEventListener('click', () => location.reload());
+  el.querySelector('[data-reload]').addEventListener('click', (e) => {
+    if (!retry) {
+      location.reload();
+      return;
+    }
+    setBusy(e.currentTarget, true, 'Đang thử lại...');
+    retry();
+  });
   el.querySelector('[data-copy-error]').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(detail);

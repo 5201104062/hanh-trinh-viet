@@ -23,11 +23,52 @@ export function firebase() {
       import(`${SDK}/firebase-app.js`),
       import(`${SDK}/firebase-auth.js`),
     ]);
-    const auth = fb.getAuth(initializeApp(FIREBASE));
+    const app = initializeApp(FIREBASE);
+    const auth = fb.getAuth(app);
     auth.languageCode = 'vi'; // email đặt lại mật khẩu bằng tiếng Việt
-    return { auth, ...fb };
+    return { app, auth, ...fb };
   })();
   return loading;
+}
+
+let loadingDb = null;
+
+/**
+ * Cloud Firestore (cơ sở dữ liệu trên mạng): tải thư viện khi cần (lần đầu đặt tour, mở Tour đã đặt, trang Quản trị...).
+ * Trả về { db, ...các hàm của firebase-firestore }.
+ */
+export function firestore() {
+  loadingDb ||= (async () => {
+    const [{ app }, fs] = await Promise.all([firebase(), import(`${SDK}/firebase-firestore.js`)]);
+    // Tự chuyển sang kiểu kết nối khác khi mạng (proxy, wifi trường) chặn kết nối liên tục
+    const db = fs.initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+    return { db, ...fs };
+  })();
+  loadingDb.catch(() => { loadingDb = null; }); // tải lỗi thì lần sau thử tải lại
+  return loadingDb;
+}
+
+/** Hết thời gian chờ máy chủ thì báo lỗi, không để nút quay mãi. */
+export function withTimeout(promise, ms = 20000) {
+  let timer;
+  const late = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(Object.assign(new Error('Hết thời gian chờ máy chủ'), { code: 'timeout' })), ms);
+  });
+  return Promise.race([promise, late]).finally(() => clearTimeout(timer));
+}
+
+/** Lỗi của Firestore thành câu tiếng Việt: chuyện gì, cách khắc phục. action ví dụ "gửi đơn", "tải đơn". */
+export function dbError(err, action) {
+  const map = {
+    'permission-denied': `Máy chủ từ chối ${action} vì tài khoản không có quyền. Đăng xuất, đăng nhập lại rồi thử lại.`,
+    unauthenticated: `Phiên đăng nhập đã hết nên chưa ${action} được. Đăng nhập lại rồi thử lại.`,
+    unavailable: `Chưa kết nối được máy chủ dữ liệu nên chưa ${action} được. Kiểm tra mạng rồi thử lại.`,
+    timeout: `Máy chủ dữ liệu phản hồi quá lâu nên chưa ${action} được. Kiểm tra mạng rồi thử lại.`,
+    'deadline-exceeded': `Máy chủ dữ liệu phản hồi quá lâu nên chưa ${action} được. Kiểm tra mạng rồi thử lại.`,
+    'resource-exhausted': `Máy chủ dữ liệu đã dùng hết lượt miễn phí trong ngày nên chưa ${action} được. Thử lại vào ngày mai.`,
+    'not-found': `Máy chủ dữ liệu chưa được bật nên chưa ${action} được. Báo nhóm kiểm tra Cloud Firestore.`,
+  };
+  return { ok: false, code: err?.code, message: map[err?.code] || `Máy chủ dữ liệu đang trục trặc nên chưa ${action} được. Thử lại sau ít phút.` };
 }
 
 /** Đợi Firebase đọc xong phiên đăng nhập đã lưu, trả về người dùng hiện tại hoặc null. */

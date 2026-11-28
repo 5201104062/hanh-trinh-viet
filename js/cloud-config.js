@@ -26,5 +26,12 @@ export const EMAILJS = {
   publicKey: '0TAAfmABtAFGLCS06',
 };
 
+/**
+ * true khi đã tạo Cloud Firestore trong dự án Firebase (Firestore > Create database) và dán luật bảo mật.
+ * Khi đó đơn đặt tour và góp ý lưu trên máy chủ: đăng nhập máy nào cũng thấy đơn của mình, quản trị thấy mọi đơn.
+ * false: đơn và góp ý lưu trong localStorage của từng trình duyệt.
+ */
+export const FIRESTORE = true;
+
 /** Tài khoản có email trong danh sách này được vào trang Quản trị. */
 export const ADMIN_EMAILS = ['admin@hanhtrinhviet.example'];

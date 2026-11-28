@@ -5,7 +5,7 @@ Web đặt tour du lịch Việt Nam. Đồ án môn **Thiết kế Web (COMP180
 - Xem web: https://5201104062.github.io/hanh-trinh-viet/
 - Mã nguồn: https://github.com/5201104062/hanh-trinh-viet
 
-> Đề 9 là web đặt tour giả lập: web chưa nhận thanh toán trực tuyến. Tài khoản do Firebase Authentication quản lý nên đăng nhập được trên mọi máy; đơn đặt tour, tour yêu thích và góp ý vẫn lưu trên trình duyệt (localStorage). Giao diện và nội dung làm như một web đặt tour thật: giá tham khảo, lịch trình từng ngày, phương tiện, chỗ ở và bản đồ cho từng tour.
+> Đề 9 là web đặt tour giả lập: web chưa nhận thanh toán trực tuyến. Tài khoản do Firebase Authentication quản lý; đơn đặt tour và góp ý lưu trên Cloud Firestore, nên đăng nhập máy nào cũng thấy đơn của mình. Tour yêu thích và tour do quản trị thêm, sửa vẫn lưu trên trình duyệt (localStorage). Giao diện và nội dung làm như một web đặt tour thật: giá tham khảo, lịch trình từng ngày, phương tiện, chỗ ở và bản đồ cho từng tour.
 
 ## Thành viên
 
@@ -23,7 +23,7 @@ Web đặt tour du lịch Việt Nam. Đồ án môn **Thiết kế Web (COMP180
 
 - Trang chủ, danh sách tour (25 tour, mỗi bạn 5 tour), chi tiết tour, giới thiệu, liên hệ.
 - Đăng ký, đăng nhập (có ghi nhớ), đăng xuất, sửa thông tin cá nhân (họ tên, số điện thoại, ngày sinh, địa chỉ), đổi mật khẩu, quên mật khẩu (nhận link đặt lại qua email), góp ý. Tài khoản là tài khoản thật trên Firebase Authentication.
-- Đặt tour xong, khách nhận email xác nhận có mã đơn, tour, ngày khởi hành, số khách và tổng tiền (gửi qua EmailJS).
+- Đặt tour xong, khách nhận email xác nhận có mã đơn, tour, ngày khởi hành, số khách và tổng tiền (gửi qua EmailJS). Đơn lưu trên Cloud Firestore: đăng nhập máy nào cũng xem, hủy được; quản trị xem được mọi đơn và mọi góp ý.
 - Trang chủ có ảnh nền tràn màn hình và thanh tìm kiếm nổi: tìm theo điểm đến, miền, số ngày, ngân sách.
 - Thẻ tour dạng lưới 3 cột: ảnh vuông chiếm khoảng 2/3 chiều cao thẻ, góc ảnh ghi điểm đến; dưới ảnh có tên tour, hộp phương tiện và chỗ ở, mùa đẹp (tô màu khi đang vào mùa) và giá từ.
 - Chi tiết tour có nơi khởi hành, phương tiện, chỗ ở và bản đồ OpenStreetMap quanh điểm đến.
@@ -56,17 +56,54 @@ Web đọc dữ liệu tour bằng `fetch()`, nên **không mở được bằng
 
 Hai tài khoản này là tài khoản dùng chung, ai cũng biết mật khẩu, nên không đổi được mật khẩu; họ tên sửa ở trang Tài khoản chỉ lưu trên máy đang dùng. Muốn thử đổi mật khẩu hay quên mật khẩu, hãy đăng ký tài khoản riêng bằng email thật. Email của hai tài khoản này là địa chỉ mẫu (`.example`) nên đặt tour sẽ không có email xác nhận; muốn nhận email thì sửa ô Email trong form đặt tour thành email thật.
 
-## Tài khoản và email
+## Tài khoản, dữ liệu và email
 
 - **Firebase Authentication** (dự án `hanh-trinh-viet`) lưu tài khoản và kiểm tra mật khẩu. Mật khẩu không nằm trong trình duyệt. Đăng ký ở máy này thì đăng nhập được ở máy khác.
   - Đổi mật khẩu: Firebase bắt nhập lại mật khẩu hiện tại trước khi đổi.
   - Quên mật khẩu (`login.html?quen=1`): Firebase gửi email có link đặt mật khẩu mới, đặt xong quay về trang Đăng nhập.
   - Họ tên lưu theo tài khoản Firebase. Số điện thoại, ngày sinh, địa chỉ lưu trên trình duyệt (`htv_profiles`).
   - Tài khoản có email nằm trong `ADMIN_EMAILS` được vào trang Quản trị.
+- **Cloud Firestore** (cơ sở dữ liệu của Firebase) lưu đơn đặt tour (nhóm `bookings`, mỗi đơn có tên là mã đơn, kèm `uid` của chủ đơn) và góp ý (nhóm `feedback`). Luật bảo mật ở mục dưới: khách chỉ đọc, hủy đơn của mình; chỉ quản trị đọc mọi đơn, đọc và xóa góp ý; khách chưa đăng nhập vẫn gửi được góp ý. Mất mạng thì trang báo lỗi kèm nút Thử lại, đơn không bị ghi trùng.
 - **EmailJS** gửi email xác nhận đặt tour cho khách, không cần máy chủ riêng (gói miễn phí 200 email/tháng). Gửi không được thì đơn vẫn lưu và hộp "Đặt tour thành công" báo lý do. Địa chỉ mẫu (tên miền `.example`, `.test`, `example.com`...) thì không gửi, vì không có hộp thư thật và chỉ tốn lượt gửi.
 - Mã kết nối nằm trong `js/cloud-config.js`. Đây là mã công khai của ứng dụng web, được phép nằm trong code. **Không bao giờ** dán Private Key của EmailJS vào đây.
-- Để `FIREBASE = null` thì web quay về chế độ cũ: tài khoản lưu trong localStorage, mật khẩu băm SHA-256 kèm chuỗi muối ngẫu nhiên. Để `EMAILJS = null` thì không gửi email.
+- Để `FIREBASE = null` thì web quay về chế độ cũ: tài khoản lưu trong localStorage, mật khẩu băm SHA-256 kèm chuỗi muối ngẫu nhiên. Để `EMAILJS = null` thì không gửi email. Để `FIRESTORE = false` thì đơn đặt tour và góp ý lưu trong localStorage.
 - Thêm địa chỉ web mới (ví dụ khi đổi tên repo) vào Firebase Console → Authentication → Settings → **Authorized domains**, nếu không thì chức năng Quên mật khẩu sẽ báo lỗi.
+
+### Luật bảo mật Cloud Firestore
+
+Dán ở Firebase Console → Firestore → tab **Rules** → **Publish**. Đổi email quản trị thì sửa cả `ADMIN_EMAILS` trong `js/cloud-config.js` lẫn dòng `isAdmin` dưới đây.
+
+```text
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.email in ['admin@hanhtrinhviet.example']; }
+
+    // Đơn đặt tour: khách chỉ xem và hủy đơn của mình, quản trị xem tất cả
+    match /bookings/{code} {
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.code == code
+                    && request.resource.data.tongTien is number;
+      allow update: if signedIn() && resource.data.uid == request.auth.uid
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['emailDaGui']);
+      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    // Góp ý: ai cũng gửi được, chỉ quản trị đọc và xóa
+    match /feedback/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'type', 'rating', 'message', 'createdAt'])
+                    && request.resource.data.name is string && request.resource.data.name.size() <= 100
+                    && request.resource.data.email is string && request.resource.data.email.size() <= 120
+                    && request.resource.data.rating is int
+                    && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+                    && request.resource.data.message is string && request.resource.data.message.size() <= 500;
+      allow read, delete: if isAdmin();
+    }
+  }
+}
+```
 
 ## Cấu trúc thư mục
 
@@ -92,7 +129,8 @@ hanh-trinh-viet/
 │   ├── data.js         Đọc 5 file tour, gộp với localStorage, định dạng giá và ngày
 │   ├── auth.js         Đăng ký, đăng nhập, quên mật khẩu, thông tin cá nhân, đổi mật khẩu, góp ý, trạng thái nút đang xử lý
 │   ├── cloud.js        Kết nối Firebase Authentication và EmailJS, đổi lỗi của Firebase thành câu tiếng Việt
-│   ├── cloud-config.js Mã kết nối Firebase, EmailJS và danh sách email quản trị
+│   ├── cloud-config.js Mã kết nối Firebase, EmailJS, bật Firestore và danh sách email quản trị
+│   ├── store.js        Lưu và đọc đơn đặt tour, góp ý (Cloud Firestore hoặc localStorage)
 │   ├── products.js     Trang chủ, danh sách tour, chi tiết tour (phương tiện, chỗ ở, bản đồ)
 │   ├── journey-stage.js  Web Component <journey-stage>
 │   ├── booking.js      Đặt tour, combo, bước xem lại, mã xác nhận, email xác nhận, tour đã đặt
@@ -146,9 +184,9 @@ Mỗi tour là một đối tượng trong file JSON của thành viên phụ tr
 | `htv_users` | Chỉ dùng khi chưa có mã Firebase: tài khoản (họ tên, email, số điện thoại, ngày sinh, địa chỉ, muối, mã băm mật khẩu, vai trò) |
 | `htv_session` | Phiên đăng nhập (localStorage khi ghi nhớ, sessionStorage khi không). Với Firebase chỉ là bản tóm tắt (mã người dùng, email, họ tên), không có mật khẩu |
 | `htv_profiles` | Số điện thoại, ngày sinh, địa chỉ của tài khoản Firebase trên máy này |
-| `htv_bookings` | Đơn đặt tour (`emailDaGui` cho biết đã gửi được email xác nhận hay chưa) |
+| `htv_bookings` | Chỉ dùng khi chưa bật Firestore: đơn đặt tour |
 | `htv_favorites` | Tour yêu thích của từng tài khoản |
-| `htv_feedback` | Góp ý |
+| `htv_feedback` | Chỉ dùng khi chưa bật Firestore: góp ý |
 | `htv_tours_custom` | Tour thêm mới hoặc đã sửa ở trang quản trị |
 | `htv_tours_hidden` | Mã các tour gốc đã xóa |
 | `htv_suggest_last` | Lựa chọn gần nhất ở trang Gợi ý tour |

@@ -11,6 +11,7 @@
 import { KEYS, storage, formatDateTime, todayISO, storageErrorText } from './data.js';
 import { cloudOn, firebase, cloudUser, cloudError } from './cloud.js';
 import { ADMIN_EMAILS } from './cloud-config.js';
+import { addFeedback } from './store.js';
 
 /** Hai tài khoản dùng thử. Chỉ lưu muối và mã băm, không lưu mật khẩu gốc. */
 const DEMO_USERS = [
@@ -783,9 +784,7 @@ export function initContactPage() {
       form.querySelector('.stars input')?.focus();
       return;
     }
-    const list = storage.get(KEYS.feedback, []);
     const entry = {
-      id: `gy-${Date.now()}`,
       name: name.value.trim(),
       email: email.value.trim().toLowerCase(),
       type: type.value,
@@ -793,9 +792,12 @@ export function initContactPage() {
       message: message.value.trim(),
       createdAt: new Date().toISOString(),
     };
-    const saved = storage.set(KEYS.feedback, [entry, ...(Array.isArray(list) ? list : [])]);
+    const button = form.querySelector('[type="submit"]');
+    const saved = await withBusy(button, 'Đang gửi góp ý...', () => addFeedback(entry));
+    if (!saved) return;
     if (!saved.ok) {
-      showAlert(alert, storageErrorText('gửi góp ý', saved));
+      showAlert(alert, saved.message);
+      alert.focus();
       return;
     }
     draft.clear();

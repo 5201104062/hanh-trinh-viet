@@ -15,6 +15,7 @@ import {
 } from './data.js';
 import { requireLogin, logout, withBusy, keepDraft } from './auth.js';
 import { icon, escapeHtml, toast, confirmDialog, showLoadError } from './main.js';
+import { dbOn, allBookings, allFeedback, removeFeedback } from './store.js';
 
 const MAX_IMAGES = 3;
 const IMAGE_MAX_WIDTH = 1200;
@@ -22,6 +23,11 @@ const IMAGE_QUALITY = 0.78;
 const SOURCE_LABEL = { goc: 'Gốc', 'da-sua': 'Đã sửa', moi: 'Mới thêm' };
 
 let tours = [];
+/** Đơn đặt tour và góp ý: null là đang tải; tải lỗi thì lỗi nằm ở bookingsError, feedbackError. */
+let bookingsData = null;
+let feedbackData = null;
+let bookingsError = null;
+let feedbackError = null;
 let editing = null; // tour đang sửa, null nếu đang thêm mới
 let pendingImages = null; // ảnh vừa chọn và đã nén, chưa lưu
 
@@ -78,17 +84,24 @@ const kb = (bytes) => `${new Intl.NumberFormat('vi-VN', { maximumFractionDigits:
 
 /* ---------- Thống kê ---------- */
 
+/** Ô thống kê khi chưa có số liệu: đang tải hoặc tải lỗi. */
+const pendingStat = (label, error) =>
+  `<div class="stat"><p class="label">${label}</p><strong>–</strong><p class="field__hint">${error ? 'Chưa tải được, xem bảng bên dưới' : 'Đang tải...'}</p></div>`;
+
 function renderStats() {
-  const bookings = storage.get(KEYS.bookings, []);
-  const feedback = storage.get(KEYS.feedback, []);
   const byRegion = Object.keys(REGIONS).map((v) => `${REGIONS[v]} ${tours.filter((t) => t.vung === v).length}`).join(', ');
-  const revenue = bookings.reduce((s, b) => s + (b.tongTien || 0), 0);
-  const avg = feedback.length ? feedback.reduce((s, f) => s + (f.rating || 0), 0) / feedback.length : 0;
   const custom = tours.filter((t) => t.nguon !== 'goc').length;
+  const revenue = (bookingsData || []).reduce((s, b) => s + (b.tongTien || 0), 0);
+  const feedback = feedbackData || [];
+  const avg = feedback.length ? feedback.reduce((s, f) => s + (f.rating || 0), 0) / feedback.length : 0;
   document.querySelector('[data-stats]').innerHTML = `
     <div class="stat"><p class="label">Tour</p><strong>${tours.length}</strong><p class="field__hint">${byRegion}</p></div>
-    <div class="stat"><p class="label">Đơn đặt tour</p><strong>${bookings.length}</strong><p class="field__hint">Tổng tạm tính ${formatVND(revenue)}</p></div>
-    <div class="stat"><p class="label">Góp ý</p><strong>${feedback.length}</strong><p class="field__hint">${feedback.length ? `Trung bình ${avg.toFixed(1).replace('.', ',')} sao` : 'Chưa có góp ý'}</p></div>
+    ${bookingsData
+    ? `<div class="stat"><p class="label">Đơn đặt tour</p><strong>${bookingsData.length}</strong><p class="field__hint">Tổng tạm tính ${formatVND(revenue)}</p></div>`
+    : pendingStat('Đơn đặt tour', bookingsError)}
+    ${feedbackData
+    ? `<div class="stat"><p class="label">Góp ý</p><strong>${feedback.length}</strong><p class="field__hint">${feedback.length ? `Trung bình ${avg.toFixed(1).replace('.', ',')} sao` : 'Chưa có góp ý'}</p></div>`
+    : pendingStat('Góp ý', feedbackError)}
     <div class="stat"><p class="label">Đã thêm hoặc sửa</p><strong>${custom}</strong><p class="field__hint">${hiddenIds().length} tour gốc đã ẩn</p></div>`;
 
   document.querySelector('[data-members]').innerHTML = MEMBERS.map((m) => {
@@ -125,9 +138,38 @@ function renderTours() {
 
 /* ---------- Đơn đặt và góp ý ---------- */
 
+/** Dòng thay cho bảng khi đang tải hoặc tải lỗi (có nút Thử lại). */
+function statusRow(cols, what, error) {
+  return error
+    ? `<tr><td colspan="${cols}"><div class="table-status" role="alert">${icon('circle-alert')}<span>${escapeHtml(error.message)}</span>
+        <button class="btn btn--ghost btn--sm" type="button" data-retry-orders>${icon('refresh-ccw')}Thử lại</button></div></td></tr>`
+    : `<tr><td colspan="${cols}"><div class="table-status" role="status"><span class="spinner" aria-hidden="true"></span><span>Đang tải ${what}...</span></div></td></tr>`;
+}
+
+/** Tải đơn đặt tour và góp ý (từ Firestore hoặc localStorage), rồi vẽ lại thống kê và hai bảng. */
+async function loadOrders() {
+  bookingsData = feedbackData = bookingsError = feedbackError = null;
+  renderStats();
+  renderBookings();
+  renderFeedback();
+  const [b, f] = await Promise.allSettled([allBookings(), allFeedback()]);
+  if (b.status === 'fulfilled') bookingsData = b.value;
+  else bookingsError = b.reason;
+  if (f.status === 'fulfilled') feedbackData = f.value;
+  else feedbackError = f.reason;
+  renderStats();
+  renderBookings();
+  renderFeedback();
+}
+
 function renderBookings() {
-  const list = storage.get(KEYS.bookings, []);
-  document.querySelector('[data-bookings]').innerHTML = list.length
+  const tbody = document.querySelector('[data-bookings]');
+  if (!bookingsData) {
+    tbody.innerHTML = statusRow(7, 'đơn đặt tour', bookingsError);
+    return;
+  }
+  const list = bookingsData;
+  tbody.innerHTML = list.length
     ? list.map((b) => `
       <tr>
         <td class="num">${escapeHtml(b.code)}</td>
@@ -142,8 +184,13 @@ function renderBookings() {
 }
 
 function renderFeedback() {
-  const list = storage.get(KEYS.feedback, []);
-  document.querySelector('[data-feedback]').innerHTML = list.length
+  const tbody = document.querySelector('[data-feedback]');
+  if (!feedbackData) {
+    tbody.innerHTML = statusRow(6, 'góp ý', feedbackError);
+    return;
+  }
+  const list = feedbackData;
+  tbody.innerHTML = list.length
     ? list.map((f) => `
       <tr>
         <td>${formatDateTime(f.createdAt)}</td>
@@ -444,10 +491,11 @@ export async function initAdminPage() {
     toast(flash.message, { href: flash.href, linkText: flash.linkText });
   }
 
-  renderStats();
   renderTours();
-  renderBookings();
-  renderFeedback();
+  loadOrders();
+  document.querySelector('[data-bookings]').addEventListener('click', (e) => {
+    if (e.target.closest('[data-retry-orders]')) loadOrders();
+  });
 
   document.querySelector('#admin-search').addEventListener('input', renderTours);
   document.querySelector('[data-tours]').addEventListener('click', (e) => {
@@ -470,17 +518,29 @@ export async function initAdminPage() {
   });
 
   document.querySelector('[data-feedback]').addEventListener('click', async (e) => {
-    const btn = e.target.closest('[data-delete-feedback]');
-    if (!btn) return;
-    const item = storage.get(KEYS.feedback, []).find((x) => x.id === btn.dataset.deleteFeedback);
-    const ok = await confirmDialog({ title: `Xóa góp ý của ${item?.name || 'khách'}?`, message: 'Góp ý sẽ bị xóa khỏi trình duyệt này, không lấy lại được.', confirmText: 'Xóa góp ý', danger: true });
-    if (!ok) return;
-    const list = storage.get(KEYS.feedback, []).filter((x) => x.id !== btn.dataset.deleteFeedback);
-    const r = storage.set(KEYS.feedback, list);
-    if (!r.ok) {
-      toast(quotaMessage(r), { type: 'error' });
+    if (e.target.closest('[data-retry-orders]')) {
+      loadOrders();
       return;
     }
+    const btn = e.target.closest('[data-delete-feedback]');
+    if (!btn) return;
+    const id = btn.dataset.deleteFeedback;
+    const item = (feedbackData || []).find((x) => x.id === id);
+    const ok = await confirmDialog({
+      title: `Xóa góp ý của ${item?.name || 'khách'}?`,
+      message: dbOn ? 'Góp ý sẽ bị xóa hẳn trên máy chủ, không lấy lại được.' : 'Góp ý sẽ bị xóa khỏi trình duyệt này, không lấy lại được.',
+      confirmText: 'Xóa góp ý',
+      danger: true,
+    });
+    if (!ok) return;
+    const r = await withBusy(btn, '', () => removeFeedback(id));
+    if (!r) return;
+    if (!r.ok) {
+      toast(r.message, { type: 'error' });
+      return;
+    }
+    feedbackData = feedbackData.filter((x) => x.id !== id);
+    toast(`Đã xóa góp ý của ${item?.name || 'khách'}.`);
     renderFeedback();
     renderStats();
   });

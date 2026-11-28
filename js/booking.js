@@ -2,17 +2,19 @@
    booking.js: đặt tour (phần mở rộng của Bùi Tuyển)
    - Form đặt tour trên trang chi tiết: tính tiền ngay khi đổi số khách, combo giảm 10%.
    - Kiểm tra dữ liệu khi đang nhập; trước khi lưu có bước xem lại toàn bộ thông tin.
-   - Tạo mã xác nhận ngẫu nhiên, lưu đơn vào localStorage.
+   - Tạo mã xác nhận ngẫu nhiên, lưu đơn (Cloud Firestore khi đã bật, không thì localStorage: xem store.js).
+   - Đặt xong gửi email xác nhận cho khách (EmailJS).
    - Trang "Tour đã đặt": xem và hủy đơn.
    Web chưa nhận thanh toán trực tuyến.
    ========================================================================= */
 import {
-  KEYS, storage, getTours, formatVND, formatDay, formatDateTime, todayISO, durationText,
-  unitPrices, comboPrice, comboSaving, CHILD_RATE, tourImage, plain, storageErrorText,
+  getTours, formatVND, formatDay, formatDateTime, todayISO, durationText,
+  unitPrices, comboPrice, comboSaving, CHILD_RATE, tourImage, plain,
 } from './data.js';
 import { currentUser, requireLogin, watchField, validateAll, checkName, checkEmail, checkPhone, withBusy, keepDraft } from './auth.js';
 import { icon, escapeHtml, toast, confirmDialog, showLoadError, pagerHtml } from './main.js';
 import { emailOn, sendEmail } from './cloud.js';
+import { myBookings, addBooking, removeBooking, markEmailed } from './store.js';
 
 const MAX_GUESTS = 20;
 
@@ -22,24 +24,6 @@ function checkDate(value) {
   if (!value) return 'Chọn ngày khởi hành.';
   if (value < todayISO()) return 'Ngày khởi hành đã qua. Chọn một ngày từ hôm nay trở đi.';
   return '';
-}
-
-/* ---------- Đơn đặt tour trong localStorage ---------- */
-
-export function allBookings() {
-  const list = storage.get(KEYS.bookings, []);
-  return Array.isArray(list) ? list : [];
-}
-
-/** Mã xác nhận dạng HTV-7K2M9Q, bỏ các ký tự dễ nhầm như 0/O, 1/I. */
-function newCode(existing) {
-  const chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-  let code;
-  do {
-    const bytes = crypto.getRandomValues(new Uint8Array(6));
-    code = `HTV-${[...bytes].map((b) => chars[b % chars.length]).join('')}`;
-  } while (existing.some((b) => b.code === code));
-  return code;
 }
 
 /* ---------- Form đặt tour ---------- */
@@ -219,12 +203,10 @@ function guestText(adults, children) {
   return `${adults} người lớn${children ? `, ${children} trẻ em` : ''}`;
 }
 
-/** Tạo đơn từ dữ liệu form rồi lưu vào localStorage. */
+/** Tạo đơn từ dữ liệu form rồi lưu (mã đơn do store.js tạo). */
 function saveBooking(t, values) {
-  const list = allBookings();
   const { adult, child, total } = calcTotal(t, values.adults, values.children, values.combo);
-  const booking = {
-    code: newCode(list),
+  return addBooking({
     tourId: t.id,
     tourTen: t.ten,
     diemDen: t.diemDen,
@@ -243,12 +225,7 @@ function saveBooking(t, values) {
     ghiChu: values.note,
     taiKhoan: currentUser()?.email,
     ngayDat: new Date().toISOString(),
-  };
-  const saved = storage.set(KEYS.bookings, [booking, ...list]);
-  if (!saved.ok) {
-    return { ok: false, message: storageErrorText('lưu đơn', saved) };
-  }
-  return { ok: true, booking };
+  });
 }
 
 /**
@@ -373,12 +350,7 @@ async function emailBooking(b, statusEl) {
     total: formatVND(b.tongTien),
     bookings_url: new URL('bookings.html', location.href).href,
   });
-  const list = allBookings();
-  const saved = list.find((x) => x.code === b.code);
-  if (saved) {
-    saved.emailDaGui = result.ok;
-    storage.set(KEYS.bookings, list);
-  }
+  markEmailed(b.code, result.ok);
   if (!statusEl?.isConnected) return;
   statusEl.innerHTML = result.ok
     ? `${icon('mail')}<span>Đã gửi email xác nhận tới ${escapeHtml(b.email)}. Không thấy thì xem thư mục Spam.</span>`
@@ -398,16 +370,10 @@ export async function initBookingsPage() {
   const PAGE = 10;
   let page = 1;
   let tours = [];
-  try {
-    tours = await getTours();
-  } catch {
-    /* vẫn hiện đơn, chỉ thiếu ảnh */
-  }
+  let all = []; // đơn của tài khoản đang đăng nhập, mới nhất trước
+  const toursReady = getTours().catch(() => []); // tải tour lỗi thì vẫn hiện đơn, chỉ thiếu ảnh
 
   const render = () => {
-    const all = allBookings()
-      .filter((b) => b.taiKhoan === user.email)
-      .sort((a, b) => b.ngayDat.localeCompare(a.ngayDat));
     const q = plain(search.value);
     const mine = q ? all.filter((b) => plain(`${b.code} ${b.tourTen} ${b.diemDen}`).includes(q)) : all;
     const total = Math.max(1, Math.ceil(mine.length / PAGE));
@@ -493,20 +459,28 @@ export async function initBookingsPage() {
       danger: true,
     });
     if (!ok) return;
-    const saved = storage.set(KEYS.bookings, allBookings().filter((b) => b.code !== code));
-    if (!saved.ok) {
-      toast(storageErrorText('hủy đơn', saved), { type: 'error' });
+    const result = await withBusy(btn, 'Đang hủy...', () => removeBooking(code));
+    if (!result) return;
+    if (!result.ok) {
+      toast(result.message, { type: 'error' });
       return;
     }
+    all = all.filter((b) => b.code !== code);
     toast(`Đã hủy đơn ${code}.`);
     render();
     box.querySelector('[data-cancel]')?.focus();
   });
 
-  try {
-    render();
-  } catch (err) {
-    showLoadError(box, err);
-  }
+  const load = async () => {
+    try {
+      [tours, all] = await Promise.all([toursReady, myBookings(user)]);
+      render();
+    } catch (err) {
+      summary.textContent = '';
+      pages.innerHTML = '';
+      showLoadError(box, err, { title: 'Chưa tải được đơn đặt tour', message: err.message, retry: load });
+    }
+  };
+  await load();
 }
 
