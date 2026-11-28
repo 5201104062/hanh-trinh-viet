@@ -12,6 +12,7 @@ import {
 } from './data.js';
 import { currentUser, requireLogin, watchField, validateAll, checkName, checkEmail, checkPhone, withBusy, keepDraft } from './auth.js';
 import { icon, escapeHtml, toast, confirmDialog, showLoadError, pagerHtml } from './main.js';
+import { emailOn, sendEmail } from './cloud.js';
 
 const MAX_GUESTS = 20;
 
@@ -335,6 +336,7 @@ function showConfirmation(b) {
         <div><dt>Combo</dt><dd>${b.combo ? 'Có khách sạn và xe' : 'Không'}</dd></div>
         <div><dt>Tổng tiền</dt><dd class="num">${formatVND(b.tongTien)}</dd></div>
       </dl>
+      ${emailOn ? `<p class="email-status" data-email-status role="status"><span class="spinner" aria-hidden="true"></span>Đang gửi email xác nhận tới ${escapeHtml(b.email)}...</p>` : ''}
       <p class="demo-note">${icon('info')}<span>Đơn đã lưu vào mục Tour đã đặt, bạn xem lại hoặc hủy đơn ở đó.</span></p>
       <div class="dialog__actions">
         <a class="btn" href="bookings.html">Xem tour đã đặt</a>
@@ -345,6 +347,34 @@ function showConfirmation(b) {
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => dialog.remove());
   dialog.showModal();
+  if (emailOn) emailBooking(b, dialog.querySelector('[data-email-status]'));
+}
+
+/** Gửi email xác nhận đơn cho khách (EmailJS). Gửi không được thì báo, đơn vẫn giữ nguyên. */
+async function emailBooking(b, statusEl) {
+  const result = await sendEmail({
+    to_email: b.email,
+    customer_name: b.hoTen,
+    code: b.code,
+    tour_name: b.tourTen,
+    start_date: dayText(b.ngayDi),
+    departure: b.khoiHanh,
+    guests: guestText(b.nguoiLon, b.treEm),
+    package: b.combo ? 'Tour, khách sạn và xe đưa đón (combo giảm 10%)' : 'Chỉ tour, chưa gồm khách sạn và xe đưa đón',
+    total: formatVND(b.tongTien),
+    bookings_url: new URL('bookings.html', location.href).href,
+  });
+  const list = allBookings();
+  const saved = list.find((x) => x.code === b.code);
+  if (saved) {
+    saved.emailDaGui = result.ok;
+    storage.set(KEYS.bookings, list);
+  }
+  if (!statusEl?.isConnected) return;
+  statusEl.innerHTML = result.ok
+    ? `${icon('mail')}<span>Đã gửi email xác nhận tới ${escapeHtml(b.email)}. Không thấy thì xem thư mục Spam.</span>`
+    : `${icon('circle-alert')}<span>Chưa gửi được email xác nhận (${escapeHtml(result.message)}). Đơn vẫn đã lưu, xem ở mục Tour đã đặt.</span>`;
+  statusEl.classList.toggle('is-error', !result.ok);
 }
 
 /* ---------- Trang "Tour đã đặt" ---------- */

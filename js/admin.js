@@ -416,8 +416,7 @@ export async function initAdminPage() {
     guard.hidden = false;
     guard.querySelector('[data-guard-email]').textContent = user.email;
     guard.querySelector('[data-switch]').addEventListener('click', () => {
-      logout();
-      location.href = 'login.html?next=admin.html';
+      logout().then(() => { location.href = 'login.html?next=admin.html'; });
     });
     return;
   }

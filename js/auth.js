@@ -1,12 +1,16 @@
 /* =========================================================================
    auth.js: tài khoản và góp ý
-   - Đăng ký, đăng nhập (có ghi nhớ), đăng xuất, sửa thông tin cá nhân, đổi mật khẩu.
-   - Mật khẩu được băm SHA-256 kèm "muối" ngẫu nhiên (crypto.subtle) rồi mới lưu.
-     Tài khoản đang lưu trong localStorage; khi có máy chủ thì chuyển phần lưu này lên máy chủ.
+   - Đăng ký, đăng nhập (có ghi nhớ), đăng xuất, sửa thông tin cá nhân, đổi mật khẩu, quên mật khẩu.
+   - Hai chế độ:
+     + Có mã Firebase trong cloud-config.js: tài khoản thật do Firebase Authentication lưu,
+       đăng nhập được trên mọi máy, quên mật khẩu thì Firebase gửi email đặt lại.
+     + Chưa có mã: tài khoản lưu trong localStorage, mật khẩu băm SHA-256 kèm "muối" ngẫu nhiên.
    - Kiểm tra dữ liệu ngay khi người dùng đang nhập.
    - Form góp ý ở trang Liên hệ.
    ========================================================================= */
 import { KEYS, storage, formatDateTime, todayISO, storageErrorText } from './data.js';
+import { cloudOn, firebase, cloudUser, cloudError } from './cloud.js';
+import { ADMIN_EMAILS } from './cloud-config.js';
 
 /** Hai tài khoản dùng thử. Chỉ lưu muối và mã băm, không lưu mật khẩu gốc. */
 const DEMO_USERS = [
@@ -27,6 +31,14 @@ const DEMO_USERS = [
     createdAt: '2026-11-26T08:00:00.000Z',
   },
 ];
+
+/**
+ * Với Firebase, hai tài khoản dùng thử là tài khoản dùng chung: mật khẩu ghi công khai ở trang Đăng nhập.
+ * Không cho đổi mật khẩu (người sau sẽ không vào được), họ tên sửa thì chỉ lưu trên máy đang dùng.
+ */
+const SHARED_EMAILS = DEMO_USERS.map((u) => u.email);
+export const isSharedAccount = (email) => cloudOn && SHARED_EMAILS.includes(email);
+const SHARED_PASSWORD_TEXT = 'Tài khoản dùng thử là tài khoản dùng chung nên không đổi được mật khẩu. Đăng ký tài khoản riêng để thử chức năng này.';
 
 /* ---------- Kiểm tra dữ liệu nhập ---------- */
 
@@ -253,30 +265,82 @@ function readSession() {
   return storage.get(KEYS.session, null) || storage.get(KEYS.session, null, { session: true });
 }
 
+function clearSession() {
+  storage.remove(KEYS.session);
+  storage.remove(KEYS.session, { session: true });
+}
+
+/** Số điện thoại, ngày sinh, địa chỉ của tài khoản Firebase (lưu trên máy này). */
+function profileOf(email) {
+  const all = storage.get(KEYS.profiles, {});
+  return (all && all[email]) || {};
+}
+
+/** Bản tóm tắt người dùng Firebase, lưu lại để mọi trang đọc ngay mà không phải chờ Firebase tải. */
+function saveCloudSession(user, remember, name) {
+  clearSession();
+  return storage.set(KEYS.session, {
+    cloud: true,
+    uid: user.uid,
+    email: user.email,
+    name: name || user.displayName || user.email.split('@')[0],
+    createdAt: user.metadata?.creationTime ? new Date(user.metadata.creationTime).toISOString() : new Date().toISOString(),
+    remember,
+    at: new Date().toISOString(),
+  }, { session: !remember });
+}
+
 /** Người đang đăng nhập, hoặc null. Không trả về muối và mã băm. */
 export function currentUser() {
   const session = readSession();
   if (!session?.email) return null;
+  if (cloudOn) {
+    if (!session.cloud) return null; // phiên cũ của chế độ lưu trên trình duyệt
+    const p = profileOf(session.email);
+    return {
+      name: p.name || session.name, email: session.email, role: ADMIN_EMAILS.includes(session.email) ? 'admin' : 'user',
+      createdAt: session.createdAt, phone: p.phone || '', birthday: p.birthday || '', address: p.address || '',
+    };
+  }
   const user = getUsers().find((u) => u.email === session.email);
   return user
     ? { name: user.name, email: user.email, role: user.role, createdAt: user.createdAt, phone: user.phone || '', birthday: user.birthday || '', address: user.address || '' }
     : null;
 }
 
-export function logout() {
-  storage.remove(KEYS.session);
-  storage.remove(KEYS.session, { session: true });
+/** Đăng xuất: xóa phiên trên máy này, với Firebase thì báo cả máy chủ. */
+export async function logout() {
+  clearSession();
+  if (!cloudOn) return;
+  try {
+    const fb = await firebase();
+    await fb.signOut(fb.auth);
+  } catch {
+    /* không tới được máy chủ: phiên trên máy này đã xóa, coi như đã đăng xuất */
+  }
 }
 
 /** Ghi nhớ đăng nhập thì lưu ở localStorage, không thì ở sessionStorage (đóng trình duyệt là mất). */
 function startSession(user, remember) {
-  logout();
+  clearSession();
   return storage.set(KEYS.session, { email: user.email, at: new Date().toISOString() }, { session: !remember });
 }
 
 export async function register({ name, email, password }) {
-  const users = getUsers();
   const mail = normalizeEmail(email);
+  if (cloudOn) {
+    try {
+      const fb = await firebase();
+      await fb.setPersistence(fb.auth, fb.browserLocalPersistence);
+      const cred = await fb.createUserWithEmailAndPassword(fb.auth, mail, password);
+      await fb.updateProfile(cred.user, { displayName: name.trim() });
+      saveCloudSession(cred.user, true, name.trim());
+      return { ok: true };
+    } catch (err) {
+      return cloudError(err);
+    }
+  }
+  const users = getUsers();
   if (users.some((u) => u.email === mail)) {
     return { ok: false, field: 'email', message: 'Email này đã có tài khoản. Đăng nhập bằng email này, hoặc dùng email khác.' };
   }
@@ -289,6 +353,17 @@ export async function register({ name, email, password }) {
 }
 
 export async function login({ email, password, remember }) {
+  if (cloudOn) {
+    try {
+      const fb = await firebase();
+      await fb.setPersistence(fb.auth, remember ? fb.browserLocalPersistence : fb.browserSessionPersistence);
+      const cred = await fb.signInWithEmailAndPassword(fb.auth, normalizeEmail(email), password);
+      saveCloudSession(cred.user, remember);
+      return { ok: true };
+    } catch (err) {
+      return cloudError(err);
+    }
+  }
   const user = getUsers().find((u) => u.email === normalizeEmail(email));
   if (!user || user.hash !== (await sha256(user.salt + password))) {
     return { ok: false, message: 'Email hoặc mật khẩu chưa đúng. Kiểm tra lại chữ hoa, chữ thường, hoặc đăng ký nếu chưa có tài khoản.' };
@@ -301,6 +376,20 @@ export async function login({ email, password, remember }) {
 export async function changePassword(oldPassword, newPassword) {
   const me = currentUser();
   if (!me) return { ok: false, message: 'Phiên đăng nhập đã hết. Đăng nhập lại để tiếp tục.' };
+  if (cloudOn) {
+    if (isSharedAccount(me.email)) return { ok: false, message: SHARED_PASSWORD_TEXT };
+    try {
+      const fb = await firebase();
+      const user = await cloudUser();
+      if (!user) return { ok: false, message: 'Phiên đăng nhập đã hết. Đăng nhập lại để tiếp tục.' };
+      // Firebase bắt nhập lại mật khẩu hiện tại trước khi đổi
+      await fb.reauthenticateWithCredential(user, fb.EmailAuthProvider.credential(user.email, oldPassword));
+      await fb.updatePassword(user, newPassword);
+      return { ok: true };
+    } catch (err) {
+      return cloudError(err, { oldPasswordField: true });
+    }
+  }
   const users = getUsers();
   const user = users.find((u) => u.email === me.email);
   if (user.hash !== (await sha256(user.salt + oldPassword))) {
@@ -312,10 +401,71 @@ export async function changePassword(oldPassword, newPassword) {
   return saved.ok ? { ok: true } : { ok: false, message: storageErrorText('lưu mật khẩu mới', saved) };
 }
 
+/** Quên mật khẩu: Firebase gửi email có link đặt mật khẩu mới (chỉ có khi dùng tài khoản Firebase). */
+export async function sendPasswordReset(email) {
+  if (!cloudOn) return { ok: false, message: 'Chức năng này cần máy chủ tài khoản; hiện tài khoản đang lưu trên trình duyệt.' };
+  try {
+    const fb = await firebase();
+    await fb.sendPasswordResetEmail(fb.auth, normalizeEmail(email), { url: new URL('login.html', location.href).href });
+    return { ok: true };
+  } catch (err) {
+    // Không cho biết email nào có tài khoản: email chưa đăng ký cũng báo như đã gửi
+    if (err?.code === 'auth/user-not-found') return { ok: true };
+    return cloudError(err);
+  }
+}
+
+/** Theo dõi phiên Firebase: đăng xuất ở tab khác, hết phiên... thì cập nhật header và trang đang mở. */
+export function watchCloudSession() {
+  if (!cloudOn) return;
+  firebase()
+    .then((fb) => fb.onAuthStateChanged(fb.auth, (user) => {
+      const session = readSession();
+      if (user) {
+        if (!session?.cloud || session.email !== user.email) {
+          saveCloudSession(user, session?.remember ?? true);
+          document.dispatchEvent(new CustomEvent('htv:user-updated'));
+        }
+      } else if (session?.cloud) {
+        clearSession();
+        document.dispatchEvent(new CustomEvent('htv:user-updated'));
+        document.dispatchEvent(new CustomEvent('htv:signed-out'));
+      }
+    }))
+    .catch(() => {
+      /* không tải được Firebase: giữ nguyên trạng thái đang hiện */
+    });
+}
+
 /** Lưu họ tên, số điện thoại, ngày sinh, địa chỉ. Email là tên đăng nhập nên không đổi. */
-export function updateProfile({ name, phone, birthday, address }) {
+export async function updateProfile({ name, phone, birthday, address }) {
   const me = currentUser();
   if (!me) return { ok: false, message: 'Phiên đăng nhập đã hết. Đăng nhập lại để tiếp tục.' };
+  if (cloudOn) {
+    // Tài khoản dùng chung: tên chỉ đổi trên máy này, không ghi lên Firebase
+    const shared = isSharedAccount(me.email);
+    if (!shared) {
+      try {
+        const fb = await firebase();
+        const user = await cloudUser();
+        if (!user) return { ok: false, message: 'Phiên đăng nhập đã hết. Đăng nhập lại để tiếp tục.' };
+        await fb.updateProfile(user, { displayName: name.trim() });
+      } catch (err) {
+        return cloudError(err);
+      }
+    }
+    const all = storage.get(KEYS.profiles, {}) || {};
+    all[me.email] = {
+      ...(shared ? { name: name.trim() } : {}),
+      phone: phone.trim(), birthday, address: address.trim(), updatedAt: new Date().toISOString(),
+    };
+    const saved = storage.set(KEYS.profiles, all);
+    if (!saved.ok) return { ok: false, message: storageErrorText('lưu thông tin', saved) };
+    const session = readSession();
+    storage.set(KEYS.session, { ...session, name: name.trim() }, { session: !session.remember });
+    document.dispatchEvent(new CustomEvent('htv:user-updated'));
+    return { ok: true };
+  }
   const users = getUsers();
   const user = users.find((u) => u.email === me.email);
   Object.assign(user, { name: name.trim(), phone: phone.trim(), birthday, address: address.trim(), updatedAt: new Date().toISOString() });
@@ -328,7 +478,9 @@ export function updateProfile({ name, phone, birthday, address }) {
 /** Trang cần đăng nhập: chưa đăng nhập thì chuyển sang trang đăng nhập, xong quay lại. */
 export function requireLogin() {
   const user = currentUser();
-  if (!user) location.replace(`login.html?next=${encodeURIComponent(currentPage())}`);
+  const toLogin = () => location.replace(`login.html?next=${encodeURIComponent(currentPage())}`);
+  if (!user) toLogin();
+  else document.addEventListener('htv:signed-out', toLogin, { once: true });
   return user;
 }
 
@@ -354,6 +506,13 @@ export function initLoginPage() {
     document.querySelector('[data-login-reason]')?.removeAttribute('hidden');
   }
   document.querySelector('#to-register').href = `register.html?next=${encodeURIComponent(next)}`;
+  if (cloudOn) {
+    document.querySelector('[data-forgot-link]')?.removeAttribute('hidden');
+    if (new URLSearchParams(location.search).has('quen')) {
+      initForgotPassword();
+      return;
+    }
+  }
   bindPasswordToggles(form);
   const email = form.elements.email;
   const password = form.elements.password;
@@ -376,6 +535,33 @@ export function initLoginPage() {
       return;
     }
     location.href = next;
+  });
+}
+
+/** Màn "Quên mật khẩu" (login.html?quen=1): nhập email, Firebase gửi link đặt mật khẩu mới. */
+function initForgotPassword() {
+  document.querySelector('#login-form').hidden = true;
+  const box = document.querySelector('[data-forgot-box]');
+  box.hidden = false;
+  document.title = 'Quên mật khẩu | Hành Trình Việt';
+  const form = box.querySelector('#forgot-form');
+  const email = form.elements.email;
+  const checks = [[email, watchField(email, checkEmail)]];
+  const alert = form.querySelector('[data-alert]');
+  email.focus();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showAlert(alert, '');
+    if (!validateAll(checks)) return;
+    const result = await withBusy(form.querySelector('[type="submit"]'), 'Đang gửi email...', () => sendPasswordReset(email.value));
+    if (!result) return;
+    if (!result.ok) {
+      showAlert(alert, result.message);
+      alert.focus();
+      return;
+    }
+    showAlert(alert, `Nếu ${email.value.trim()} đã có tài khoản, email đặt lại mật khẩu đang được gửi tới. Mở email, bấm link để đặt mật khẩu mới (không thấy thì xem thư mục Spam), rồi quay lại đăng nhập.`, 'ok');
+    alert.focus();
   });
 }
 
@@ -434,8 +620,8 @@ export function initAccountPage() {
   if (new URLSearchParams(location.search).has('moi')) {
     document.querySelector('[data-welcome]')?.removeAttribute('hidden');
   }
-  document.querySelector('[data-logout-here]')?.addEventListener('click', () => {
-    logout();
+  document.querySelector('[data-logout-here]')?.addEventListener('click', async () => {
+    await logout();
     location.href = 'index.html';
   });
 
@@ -443,6 +629,15 @@ export function initAccountPage() {
 
   const form = document.querySelector('#password-form');
   bindPasswordToggles(form);
+  if (isSharedAccount(user.email)) {
+    const note = document.createElement('p');
+    note.className = 'form-note span-2';
+    note.dataset.sharedNote = '';
+    note.innerHTML = 'Tài khoản dùng thử là tài khoản dùng chung nên không đổi được mật khẩu. <a class="text-link" href="register.html">Đăng ký tài khoản riêng</a> để thử chức năng này.';
+    form.querySelector('[data-alert]').after(note);
+    form.querySelectorAll('input, button').forEach((el) => { el.disabled = true; });
+    return;
+  }
   const { old, fresh, confirm } = form.elements;
   const runConfirm = watchField(confirm, (v) => (!v ? 'Nhập lại mật khẩu mới.' : v !== fresh.value ? 'Hai mật khẩu chưa khớp.' : ''));
   const checks = [

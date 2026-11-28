@@ -5,7 +5,7 @@ Web đặt tour du lịch Việt Nam. Đồ án môn **Thiết kế Web (COMP180
 - Xem web: https://5201104062.github.io/hanh-trinh-viet/
 - Mã nguồn: https://github.com/5201104062/hanh-trinh-viet
 
-> Đề 9 là web đặt tour giả lập: web chưa nhận thanh toán trực tuyến, tài khoản và đơn đặt tour lưu trên trình duyệt (localStorage). Giao diện và nội dung làm như một web đặt tour thật: giá tham khảo, lịch trình từng ngày, phương tiện, chỗ ở và bản đồ cho từng tour.
+> Đề 9 là web đặt tour giả lập: web chưa nhận thanh toán trực tuyến. Tài khoản do Firebase Authentication quản lý nên đăng nhập được trên mọi máy; đơn đặt tour, tour yêu thích và góp ý vẫn lưu trên trình duyệt (localStorage). Giao diện và nội dung làm như một web đặt tour thật: giá tham khảo, lịch trình từng ngày, phương tiện, chỗ ở và bản đồ cho từng tour.
 
 ## Thành viên
 
@@ -22,7 +22,8 @@ Web đặt tour du lịch Việt Nam. Đồ án môn **Thiết kế Web (COMP180
 **Theo yêu cầu của môn học**
 
 - Trang chủ, danh sách tour (25 tour, mỗi bạn 5 tour), chi tiết tour, giới thiệu, liên hệ.
-- Đăng ký, đăng nhập (có ghi nhớ), đăng xuất, sửa thông tin cá nhân (họ tên, số điện thoại, ngày sinh, địa chỉ), đổi mật khẩu, góp ý.
+- Đăng ký, đăng nhập (có ghi nhớ), đăng xuất, sửa thông tin cá nhân (họ tên, số điện thoại, ngày sinh, địa chỉ), đổi mật khẩu, quên mật khẩu (nhận link đặt lại qua email), góp ý. Tài khoản là tài khoản thật trên Firebase Authentication.
+- Đặt tour xong, khách nhận email xác nhận có mã đơn, tour, ngày khởi hành, số khách và tổng tiền (gửi qua EmailJS).
 - Trang chủ có ảnh nền tràn màn hình và thanh tìm kiếm nổi: tìm theo điểm đến, miền, số ngày, ngân sách.
 - Thẻ tour dạng lưới 3 cột: ảnh vuông chiếm khoảng 2/3 chiều cao thẻ, góc ảnh ghi điểm đến; dưới ảnh có tên tour, hộp phương tiện và chỗ ở, mùa đẹp (tô màu khi đang vào mùa) và giá từ.
 - Chi tiết tour có nơi khởi hành, phương tiện, chỗ ở và bản đồ OpenStreetMap quanh điểm đến.
@@ -53,7 +54,19 @@ Web đọc dữ liệu tour bằng `fetch()`, nên **không mở được bằng
 | Khách | demo@hanhtrinhviet.example | Demo@123 |
 | Quản trị | admin@hanhtrinhviet.example | Admin@123 |
 
-Tài khoản mới đăng ký được lưu trong localStorage của trình duyệt. Mật khẩu được băm SHA-256 kèm chuỗi muối ngẫu nhiên trước khi lưu. Khi web có máy chủ thì tài khoản phải chuyển lên máy chủ lưu.
+Hai tài khoản này là tài khoản dùng chung, ai cũng biết mật khẩu, nên không đổi được mật khẩu; họ tên sửa ở trang Tài khoản chỉ lưu trên máy đang dùng. Muốn thử đổi mật khẩu hay quên mật khẩu, hãy đăng ký tài khoản riêng bằng email thật.
+
+## Tài khoản và email
+
+- **Firebase Authentication** (dự án `hanh-trinh-viet`) lưu tài khoản và kiểm tra mật khẩu. Mật khẩu không nằm trong trình duyệt. Đăng ký ở máy này thì đăng nhập được ở máy khác.
+  - Đổi mật khẩu: Firebase bắt nhập lại mật khẩu hiện tại trước khi đổi.
+  - Quên mật khẩu (`login.html?quen=1`): Firebase gửi email có link đặt mật khẩu mới, đặt xong quay về trang Đăng nhập.
+  - Họ tên lưu theo tài khoản Firebase. Số điện thoại, ngày sinh, địa chỉ lưu trên trình duyệt (`htv_profiles`).
+  - Tài khoản có email nằm trong `ADMIN_EMAILS` được vào trang Quản trị.
+- **EmailJS** gửi email xác nhận đặt tour cho khách, không cần máy chủ riêng (gói miễn phí 200 email/tháng). Gửi không được thì đơn vẫn lưu và hộp "Đặt tour thành công" báo lý do.
+- Mã kết nối nằm trong `js/cloud-config.js`. Đây là mã công khai của ứng dụng web, được phép nằm trong code. **Không bao giờ** dán Private Key của EmailJS vào đây.
+- Để `FIREBASE = null` thì web quay về chế độ cũ: tài khoản lưu trong localStorage, mật khẩu băm SHA-256 kèm chuỗi muối ngẫu nhiên. Để `EMAILJS = null` thì không gửi email.
+- Thêm địa chỉ web mới (ví dụ khi đổi tên repo) vào Firebase Console → Authentication → Settings → **Authorized domains**, nếu không thì chức năng Quên mật khẩu sẽ báo lỗi.
 
 ## Cấu trúc thư mục
 
@@ -77,10 +90,12 @@ hanh-trinh-viet/
 ├── js/
 │   ├── main.js         Phần dùng chung: header, menu, thông báo, thẻ tour, báo lỗi tải
 │   ├── data.js         Đọc 5 file tour, gộp với localStorage, định dạng giá và ngày
-│   ├── auth.js         Đăng ký, đăng nhập, thông tin cá nhân, đổi mật khẩu, góp ý, trạng thái nút đang xử lý
+│   ├── auth.js         Đăng ký, đăng nhập, quên mật khẩu, thông tin cá nhân, đổi mật khẩu, góp ý, trạng thái nút đang xử lý
+│   ├── cloud.js        Kết nối Firebase Authentication và EmailJS, đổi lỗi của Firebase thành câu tiếng Việt
+│   ├── cloud-config.js Mã kết nối Firebase, EmailJS và danh sách email quản trị
 │   ├── products.js     Trang chủ, danh sách tour, chi tiết tour (phương tiện, chỗ ở, bản đồ)
 │   ├── journey-stage.js  Web Component <journey-stage>
-│   ├── booking.js      Đặt tour, combo, bước xem lại, mã xác nhận, tour đã đặt
+│   ├── booking.js      Đặt tour, combo, bước xem lại, mã xác nhận, email xác nhận, tour đã đặt
 │   ├── suggest.js      Gợi ý tour, tour yêu thích
 │   └── admin.js        Thêm, sửa, xóa tour, nén ảnh, thống kê
 ├── data/tours/         Mỗi thành viên một file 5 tour
@@ -128,9 +143,10 @@ Mỗi tour là một đối tượng trong file JSON của thành viên phụ tr
 
 | Khóa | Nội dung |
 |---|---|
-| `htv_users` | Tài khoản (họ tên, email, số điện thoại, ngày sinh, địa chỉ, muối, mã băm mật khẩu, vai trò) |
-| `htv_session` | Phiên đăng nhập (localStorage khi ghi nhớ, sessionStorage khi không) |
-| `htv_bookings` | Đơn đặt tour |
+| `htv_users` | Chỉ dùng khi chưa có mã Firebase: tài khoản (họ tên, email, số điện thoại, ngày sinh, địa chỉ, muối, mã băm mật khẩu, vai trò) |
+| `htv_session` | Phiên đăng nhập (localStorage khi ghi nhớ, sessionStorage khi không). Với Firebase chỉ là bản tóm tắt (mã người dùng, email, họ tên), không có mật khẩu |
+| `htv_profiles` | Số điện thoại, ngày sinh, địa chỉ của tài khoản Firebase trên máy này |
+| `htv_bookings` | Đơn đặt tour (`emailDaGui` cho biết đã gửi được email xác nhận hay chưa) |
 | `htv_favorites` | Tour yêu thích của từng tài khoản |
 | `htv_feedback` | Góp ý |
 | `htv_tours_custom` | Tour thêm mới hoặc đã sửa ở trang quản trị |
@@ -155,6 +171,7 @@ Mọi đường dẫn trong web đều là đường dẫn tương đối, nên 
 - **Ảnh:** Wikimedia Commons, giấy phép Creative Commons hoặc phạm vi công cộng. Ảnh đã được thu nhỏ, cắt khung và nén sang WebP. Tên tác giả, giấy phép và đường dẫn từng ảnh có trong `data/tours/*.json` và hiện ở trang Giới thiệu.
 - **Biểu tượng:** [Lucide](https://lucide.dev), giấy phép ISC.
 - **Phông chữ:** [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), giấy phép SIL Open Font License 1.1.
+- **Tài khoản, email:** [Firebase Authentication](https://firebase.google.com/docs/auth) (thư viện tải từ máy chủ của Google), [EmailJS](https://www.emailjs.com).
 - **Bản đồ:** Google Maps nhúng ở trang Liên hệ; OpenStreetMap nhúng ở trang chi tiết tour (dữ liệu © những người đóng góp OpenStreetMap, giấy phép ODbL).
 
 Web không dùng logo, tên hay hình ảnh của thương hiệu có thật.

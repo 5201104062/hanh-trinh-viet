@@ -17,6 +17,7 @@ export const KEYS = {
   feedback: 'htv_feedback',
   suggestLast: 'htv_suggest_last',
   flash: 'htv_flash', // thông báo chờ hiện ở trang kế tiếp (sessionStorage)
+  profiles: 'htv_profiles', // số điện thoại, ngày sinh, địa chỉ khi dùng tài khoản Firebase
 };
 
 /** 5 thành viên, mỗi người phụ trách một file tour và một phần mở rộng. */

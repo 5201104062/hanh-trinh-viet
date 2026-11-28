@@ -5,7 +5,7 @@
    Trang nào cũng nạp file này trước, rồi mới nạp module riêng của trang.
    ========================================================================= */
 import { formatVND, durationText, tourImage, imageAlt, monthsText, plain } from './data.js';
-import { currentUser, logout } from './auth.js';
+import { currentUser, logout, watchCloudSession } from './auth.js';
 
 /** Thẻ <svg> lấy biểu tượng từ icons/sprite.svg. */
 export function icon(name, cls = 'icon') {
@@ -250,8 +250,7 @@ function initAccount() {
   box.addEventListener('click', (e) => {
     if (e.target.closest('.account__btn')) setOpen(box.querySelector('.account__menu').hidden);
     if (e.target.closest('[data-logout]')) {
-      logout();
-      location.href = 'index.html';
+      logout().then(() => { location.href = 'index.html'; });
     }
   });
   document.addEventListener('click', (e) => {
@@ -270,3 +269,4 @@ function initAccount() {
 
 initMobileMenu();
 initAccount();
+watchCloudSession(); // chỉ chạy khi có mã Firebase
