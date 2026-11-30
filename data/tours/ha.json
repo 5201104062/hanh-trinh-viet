@@ -1,7 +1,7 @@
 [
   {
     "id": "ha-noi-2n1d",
-    "ten": "Hà Nội: phố cổ và hương vị Tràng An",
+    "ten": "Hà Nội: phố cổ và ẩm thực",
     "vung": "bac",
     "khuVuc": "Đồng bằng Bắc Bộ",
     "diemDen": "Hà Nội",
@@ -34,7 +34,7 @@
   },
   {
     "id": "ha-long-2n1d",
-    "ten": "Vịnh Hạ Long: một đêm trên du thuyền",
+    "ten": "Hạ Long: đêm trên du thuyền",
     "vung": "bac",
     "khuVuc": "Đồng bằng Bắc Bộ",
     "diemDen": "Vịnh Hạ Long",
@@ -100,7 +100,7 @@
   },
   {
     "id": "cat-ba-3n2d",
-    "ten": "Cát Bà: vịnh Lan Hạ và rừng quốc gia",
+    "ten": "Cát Bà: vịnh Lan Hạ",
     "vung": "bac",
     "khuVuc": "Đồng bằng Bắc Bộ",
     "diemDen": "Cát Bà",

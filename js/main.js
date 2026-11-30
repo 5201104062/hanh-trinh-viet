@@ -110,7 +110,7 @@ export function tourCard(t, { fav = false, level = 3, eager = false } = {}) {
         </dl>
         <div class="tour-card__foot">
           <p class="tour-card__season${inSeason ? ' is-on' : ''}"><span>${inSeason ? 'Đang vào mùa đẹp' : 'Mùa đẹp'}</span>${escapeHtml(monthsText(t.muaDep))}</p>
-          <p class="tour-card__cost"><span>Giá từ <strong class="tour-card__price num">${formatVND(t.gia)}</strong></span><span>Khởi hành mọi ngày</span></p>
+          <p class="tour-card__cost"><span>Giá từ</span><strong class="tour-card__price num">${formatVND(t.gia)}</strong><span>Khởi hành mọi ngày</span></p>
         </div>
       </div>
       <button class="fav-btn" type="button" data-fav="${escapeHtml(t.id)}" aria-pressed="${fav}" aria-label="Lưu vào yêu thích: ${escapeHtml(t.diemDen)}" data-tip="Lưu vào yêu thích" data-tip-pos="end">${icon('heart')}</button>

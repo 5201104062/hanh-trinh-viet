@@ -223,7 +223,7 @@ export async function initProducts() {
       grid.innerHTML = `
         <div class="empty">
           ${icon('search')}
-          <h2>Chưa có tour khớp với lựa chọn của bạn</h2>
+          <h2>Chưa có tour phù hợp</h2>
           <p class="muted">${state.q ? `Không thấy tour nào có chữ "${escapeHtml(state.q)}". ` : ''}Thử bỏ bớt bộ lọc, hoặc gõ tên tỉnh, thành phố khác.</p>
           <button class="btn btn--ghost" type="button" data-clear-all>${icon('refresh-ccw')}Xóa tìm kiếm và bộ lọc</button>
         </div>`;
@@ -482,7 +482,7 @@ export async function initTourDetail() {
         <p class="detail__where">${icon('map-pin')}${escapeHtml(t.diemDen)}, ${escapeHtml(t.tinh)}</p>
         <dl class="facts">
           <div><dt class="label">Thời gian</dt><dd>${durationText(t)}</dd></div>
-          <div><dt class="label">Khởi hành</dt><dd>${escapeHtml(t.khoiHanh || t.diemDen)}</dd></div>
+          <div><dt class="label">Khởi hành</dt><dd class="place">${escapeHtml(t.khoiHanh || t.diemDen)}</dd></div>
           <div><dt class="label">Mùa đẹp</dt><dd>${monthsText(t.muaDep)}</dd></div>
           <div><dt class="label">Loại hình</dt><dd>${(t.loaiHinh || []).map((l) => TYPES[l]?.ten).filter(Boolean).join(', ')}</dd></div>
         </dl>

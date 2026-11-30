@@ -1,7 +1,7 @@
 [
   {
     "id": "sa-pa-3n2d",
-    "ten": "Sa Pa: ruộng bậc thang Mường Hoa",
+    "ten": "Sa Pa: ruộng bậc thang",
     "vung": "bac",
     "khuVuc": "Miền núi phía Bắc",
     "diemDen": "Sa Pa",
@@ -35,7 +35,7 @@
   },
   {
     "id": "ha-giang-4n3d",
-    "ten": "Hà Giang: cao nguyên đá Đồng Văn",
+    "ten": "Hà Giang: cao nguyên đá",
     "vung": "bac",
     "khuVuc": "Miền núi phía Bắc",
     "diemDen": "Hà Giang",
@@ -103,7 +103,7 @@
   },
   {
     "id": "mai-chau-2n1d",
-    "ten": "Mai Châu: một đêm nhà sàn bản Lác",
+    "ten": "Mai Châu: nhà sàn bản Lác",
     "vung": "bac",
     "khuVuc": "Miền núi phía Bắc",
     "diemDen": "Mai Châu",

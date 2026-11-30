@@ -59,8 +59,8 @@ function formHtml(t) {
     </div>
     <p class="field__error" id="b-guests-error"></p>
     <div class="book__combo">
-      <label class="check"><input type="checkbox" name="combo" id="b-combo"><span><strong>Đặt kèm khách sạn + xe, giảm 10%</strong></span></label>
-      <small>Khách sạn ${formatVND(t.giaKhachSan)} và xe đưa đón ${formatVND(t.giaXe)} mỗi người. Giá combo ${formatVND(comboPrice(t))} / người lớn, tiết kiệm ${formatVND(saving)}.</small>
+      <label class="check"><input type="checkbox" name="combo" id="b-combo"><span><strong>Đặt kèm khách sạn + xe</strong> <span class="offer">Giảm 10%</span></span></label>
+      <small>Khách sạn ${formatVND(t.giaKhachSan)} và xe đưa đón ${formatVND(t.giaXe)} mỗi người. Giá combo ${formatVND(comboPrice(t))} / người lớn, tiết kiệm <strong class="save">${formatVND(saving)}</strong>.</small>
     </div>
     <div class="field">
       <label for="b-name">Họ tên</label>
@@ -247,7 +247,7 @@ function reviewBooking(t, values) {
         </div>
         <dl class="review">
           <div><dt>Ngày khởi hành</dt><dd>${dayText(values.date)}</dd></div>
-          <div><dt>Khởi hành từ</dt><dd>${escapeHtml(t.khoiHanh || t.diemDen)}</dd></div>
+          <div><dt>Khởi hành từ</dt><dd class="place">${escapeHtml(t.khoiHanh || t.diemDen)}</dd></div>
           <div><dt>Thời gian</dt><dd>${durationText(t)}</dd></div>
           <div><dt>Số khách</dt><dd>${guestText(values.adults, values.children)}</dd></div>
           <div class="review__wide"><dt>Gói đặt</dt><dd>${values.combo ? 'Tour, khách sạn và xe đưa đón (combo giảm 10%)' : 'Chỉ tour, chưa gồm khách sạn và xe đưa đón'}</dd></div>
@@ -308,7 +308,7 @@ function showConfirmation(b) {
         <p class="dialog__code">${b.code}</p>
       </div>
       <dl class="summary">
-        <div><dt>Khởi hành</dt><dd>${formatDay(b.ngayDi)}, từ ${escapeHtml(b.khoiHanh)}</dd></div>
+        <div><dt>Khởi hành</dt><dd>${formatDay(b.ngayDi)}, từ <span class="place">${escapeHtml(b.khoiHanh)}</span></dd></div>
         <div><dt>Số khách</dt><dd>${guestText(b.nguoiLon, b.treEm)}</dd></div>
         <div><dt>Combo</dt><dd>${b.combo ? 'Có khách sạn và xe' : 'Không'}</dd></div>
         <div><dt>Tổng tiền</dt><dd class="num">${formatVND(b.tongTien)}</dd></div>

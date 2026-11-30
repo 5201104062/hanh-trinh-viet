@@ -199,8 +199,8 @@ class JourneyStage extends HTMLElement {
       <dl class="panel__facts">
         <div><dt class="label">Thời gian</dt><dd>${durationText(t)}</dd></div>
         <div><dt class="label">Mùa đẹp</dt><dd>${monthsText(t.muaDep)}</dd></div>
-        <div><dt class="label">Điểm đến</dt><dd>${escapeHtml(t.diemDen)}, ${escapeHtml(t.tinh)}</dd></div>
-        <div><dt class="label">Giá tour</dt><dd class="num">${formatVND(t.gia)}</dd></div>
+        <div><dt class="label">Điểm đến</dt><dd class="place">${escapeHtml(t.diemDen)}, ${escapeHtml(t.tinh)}</dd></div>
+        <div><dt class="label">Giá tour</dt><dd class="num price">${formatVND(t.gia)}</dd></div>
       </dl>
       <div>
         <p class="label">Lịch trình rút gọn</p>
@@ -209,11 +209,11 @@ class JourneyStage extends HTMLElement {
         </ol>
       </div>
       <div class="combo">
-        <p><strong>Đặt kèm khách sạn + xe, giảm 10%</strong></p>
+        <p><strong>Đặt kèm khách sạn + xe</strong> <span class="offer">Giảm 10%</span></p>
         <div class="combo__line"><span>Tour</span><span class="num">${formatVND(t.gia)}</span></div>
         <div class="combo__line"><span>Khách sạn ${t.soDem} đêm</span><span class="num">${formatVND(t.giaKhachSan)}</span></div>
         <div class="combo__line"><span>Xe đưa đón</span><span class="num">${formatVND(t.giaXe)}</span></div>
-        <div class="combo__line"><span>Giảm 10%</span><span class="num">−${formatVND(comboSaving(t))}</span></div>
+        <div class="combo__line"><span>Giảm 10%</span><span class="num save">−${formatVND(comboSaving(t))}</span></div>
         <div class="combo__line combo__total"><span>Combo / người lớn</span><span class="num">${formatVND(comboPrice(t))}</span></div>
       </div>
       <div class="panel__actions">

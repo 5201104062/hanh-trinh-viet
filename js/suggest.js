@@ -175,6 +175,7 @@ function resultHtml({ t, percent, reasons }, rank, favs) {
       <div>
         <p class="label result__rank">Gợi ý ${rank}, ${escapeHtml(regionName(t.vung))}</p>
         <h3><a class="tour-card__link" href="tour.html?id=${encodeURIComponent(t.id)}">${escapeHtml(t.ten)}</a></h3>
+        <p class="result__price">Giá từ <strong class="price num">${formatVND(t.gia)}</strong> / người lớn</p>
         <p class="score"><span class="score__bar" aria-hidden="true"><span style="width:${percent}%"></span></span><span>Hợp ${percent}%</span></p>
         <ul class="reasons">
           ${reasons.map((r) => `<li class="${r.ok ? '' : 'is-minus'}">${icon(r.ok ? 'circle-check' : 'circle-alert')}<span>${escapeHtml(r.text)}</span></li>`).join('')}

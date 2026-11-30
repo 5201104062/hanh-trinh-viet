@@ -138,7 +138,7 @@ hanh-trinh-viet/
 │   └── admin.js        Thêm, sửa, xóa tour, nén ảnh, thống kê
 ├── data/tours/         Mỗi thành viên một file 5 tour
 ├── images/             Ảnh WebP đã nén (images/tours/<mã tour>-1.webp ...)
-├── fonts/              Phông Be Vietnam Pro (lưu sẵn, không phụ thuộc mạng)
+├── fonts/              Phông Montserrat và Be Vietnam Pro (lưu sẵn, không phụ thuộc mạng)
 └── icons/              Bộ biểu tượng sprite.svg, favicon
 ```
 
@@ -208,7 +208,7 @@ Mọi đường dẫn trong web đều là đường dẫn tương đối, nên 
 
 - **Ảnh:** Wikimedia Commons, giấy phép Creative Commons hoặc phạm vi công cộng. Ảnh đã được thu nhỏ, cắt khung và nén sang WebP. Tên tác giả, giấy phép và đường dẫn từng ảnh có trong `data/tours/*.json` và hiện ở trang Giới thiệu.
 - **Biểu tượng:** [Lucide](https://lucide.dev), giấy phép ISC.
-- **Phông chữ:** [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), giấy phép SIL Open Font License 1.1.
+- **Phông chữ:** [Montserrat](https://github.com/JulietaUla/Montserrat) cho tiêu đề và [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) cho nội dung, cùng giấy phép SIL Open Font License 1.1.
 - **Tài khoản, email:** [Firebase Authentication](https://firebase.google.com/docs/auth) (thư viện tải từ máy chủ của Google), [EmailJS](https://www.emailjs.com).
 - **Bản đồ:** Google Maps nhúng ở trang Liên hệ; OpenStreetMap nhúng ở trang chi tiết tour (dữ liệu © những người đóng góp OpenStreetMap, giấy phép ODbL).
 

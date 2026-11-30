@@ -1,7 +1,7 @@
 [
   {
     "id": "tp-hcm-2n1d",
-    "ten": "TP. Hồ Chí Minh: Sài Gòn xưa và nay",
+    "ten": "Sài Gòn: xưa và nay",
     "vung": "nam",
     "khuVuc": "Nam Bộ",
     "diemDen": "TP. Hồ Chí Minh",
@@ -67,7 +67,7 @@
   },
   {
     "id": "phu-quoc-4n3d",
-    "ten": "Phú Quốc: đảo ngọc phương Nam",
+    "ten": "Phú Quốc: đảo ngọc",
     "vung": "nam",
     "khuVuc": "Nam Bộ",
     "diemDen": "Phú Quốc",
@@ -102,7 +102,7 @@
   },
   {
     "id": "con-dao-3n2d",
-    "ten": "Côn Đảo: biển hoang sơ và di tích",
+    "ten": "Côn Đảo: biển hoang sơ",
     "vung": "nam",
     "khuVuc": "Nam Bộ",
     "diemDen": "Côn Đảo",
