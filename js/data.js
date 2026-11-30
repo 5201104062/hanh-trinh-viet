@@ -131,6 +131,11 @@ export function findTour(tours, id) {
   return tours.find((t) => t.id === id) || null;
 }
 
+/** Điểm đến kèm tỉnh, thành. Hai tên trùng nhau, như TP. Hồ Chí Minh, thì chỉ ghi một lần. */
+export function placeText(t) {
+  return t.tinh && t.tinh !== t.diemDen ? `${t.diemDen}, ${t.tinh}` : t.diemDen;
+}
+
 /* ---------- Giá ---------- */
 
 const numberVN = new Intl.NumberFormat('vi-VN');

@@ -27,8 +27,8 @@
     "muaDep": [1, 2, 3, 4, 12],
     "anh": ["images/tours/tp-hcm-2n1d-1.webp", "images/tours/tp-hcm-2n1d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Diego Delso", "giayPhep": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:R%C3%ADo_Saig%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_29.JPG", "moTa": "Sông Sài Gòn và các tòa nhà cao tầng"},
-      {"tacGia": "Pimnl", "giayPhep": "CC0", "link": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City_Skyline.jpg", "moTa": "Toàn cảnh Thành phố Hồ Chí Minh"}
+      {"tacGia": "Lê Đức Khánh", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/34230016/", "moTa": "Dinh Độc Lập và đài phun nước trước dinh"},
+      {"tacGia": "Felix Schickel", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/33101042/", "moTa": "Tòa tháp Landmark 81 và các cao ốc lúc hoàng hôn"}
     ],
     "nguoiDang": "Bùi Tuyển"
   },

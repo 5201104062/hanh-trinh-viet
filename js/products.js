@@ -9,7 +9,7 @@
    ========================================================================= */
 import {
   getTours, findTour, REGIONS, TYPES, MEMBERS, plain, durationText, monthsText,
-  regionName, regionInline, tourImage, imageAlt,
+  regionName, regionInline, tourImage, imageAlt, placeText,
 } from './data.js';
 import { icon, escapeHtml, tourCard, showLoadError, revealOnScroll, replay, pagerHtml } from './main.js';
 import { favoriteSet, enableFavorites } from './suggest.js';
@@ -346,7 +346,7 @@ function servicesHtml(t) {
  * Khung bản đồ chọn vùng hiển thị theo mức phóng zoom của tour; tour chưa có tọa độ thì chỉ có link tìm trên bản đồ.
  */
 function mapHtml(t) {
-  const place = `${t.diemDen}, ${t.tinh}`;
+  const place = placeText(t);
   const lat = Number(t.viDo);
   const lon = Number(t.kinhDo);
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
@@ -479,7 +479,7 @@ export async function initTourDetail() {
           <h1 class="detail__title">${escapeHtml(t.ten)}</h1>
           <button class="fav-btn fav-btn--inline" type="button" data-fav="${escapeHtml(t.id)}" aria-pressed="${favs.has(t.id)}" aria-label="Yêu thích: ${escapeHtml(t.diemDen)}">${icon('heart')}</button>
         </div>
-        <p class="detail__where">${icon('map-pin')}${escapeHtml(t.diemDen)}, ${escapeHtml(t.tinh)}</p>
+        <p class="detail__where">${icon('map-pin')}${escapeHtml(placeText(t))}</p>
         <dl class="facts">
           <div><dt class="label">Thời gian</dt><dd>${durationText(t)}</dd></div>
           <div><dt class="label">Khởi hành</dt><dd class="place">${escapeHtml(t.khoiHanh || t.diemDen)}</dd></div>

@@ -8,7 +8,7 @@
    - Người dùng bật "giảm chuyển động" thì tắt tự chạy và hiệu ứng.
    Dùng: <journey-stage></journey-stage>. Thẻ tự đọc dữ liệu, tự vẽ giao diện.
    ========================================================================= */
-import { getTours, REGIONS, formatVND, durationText, monthsText, comboPrice, comboSaving, tourImage, regionName } from './data.js';
+import { getTours, REGIONS, formatVND, durationText, monthsText, comboPrice, comboSaving, tourImage, regionName, placeText } from './data.js';
 import { icon, escapeHtml, showLoadError } from './main.js';
 
 const SLIDE_MS = 5000; // thời gian mỗi tour khi tự chạy
@@ -199,7 +199,7 @@ class JourneyStage extends HTMLElement {
       <dl class="panel__facts">
         <div><dt class="label">Thời gian</dt><dd>${durationText(t)}</dd></div>
         <div><dt class="label">Mùa đẹp</dt><dd>${monthsText(t.muaDep)}</dd></div>
-        <div><dt class="label">Điểm đến</dt><dd class="place">${escapeHtml(t.diemDen)}, ${escapeHtml(t.tinh)}</dd></div>
+        <div><dt class="label">Điểm đến</dt><dd class="place">${escapeHtml(placeText(t))}</dd></div>
         <div><dt class="label">Giá tour</dt><dd class="num price">${formatVND(t.gia)}</dd></div>
       </dl>
       <div>
