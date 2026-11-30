@@ -27,8 +27,8 @@
     "muaDep": [3, 4, 9, 10, 11],
     "anh": ["images/tours/ha-noi-2n1d-1.webp", "images/tours/ha-noi-2n1d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Bùi Thụy Đào Nguyên", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:H%E1%BB%93_Ho%C3%A0n_Ki%E1%BA%BFm.jpg", "moTa": "Hồ Hoàn Kiếm giữa lòng Hà Nội"},
-      {"tacGia": "Vyacheslav Argenberg", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Hanoi,_Vietnam,_Sunset_at_Hoan_Kiem_Lake.jpg", "moTa": "Hoàng hôn trên hồ Hoàn Kiếm"}
+      {"tacGia": "@thuan", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/34291306/", "moTa": "Con phố treo cờ đỏ ở Hà Nội"},
+      {"tacGia": "Hoa Le Dinh", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/28455288/", "moTa": "Phố đường tàu ở Hà Nội"}
     ],
     "nguoiDang": "Thanh Hà"
   },
@@ -60,8 +60,8 @@
     "muaDep": [3, 4, 5, 9, 10, 11],
     "anh": ["images/tours/ha-long-2n1d-1.webp", "images/tours/ha-long-2n1d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Thomas Hirsch", "giayPhep": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:Halong_Bay_in_Vietnam.jpg", "moTa": "Núi đá vôi giữa vịnh Hạ Long"},
-      {"tacGia": "Shyamal", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_23.jpg", "moTa": "Các đảo đá trên vịnh Hạ Long"}
+      {"tacGia": "Stijn Dijkstra", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/13008674/", "moTa": "Đảo đá vôi giữa vịnh Hạ Long nhìn từ trên cao"},
+      {"tacGia": "@hson", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/19828769/", "moTa": "Vịnh Hạ Long nhìn từ trên đồi"}
     ],
     "nguoiDang": "Thanh Hà"
   },
@@ -93,8 +93,8 @@
     "muaDep": [1, 2, 3, 5, 6],
     "anh": ["images/tours/ninh-binh-2n1d-1.webp", "images/tours/ninh-binh-2n1d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Jakub Hałun", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Trang_An_Landscape_Complex,_Ninh_Binh_Province,_Vietnam,_20240202_1456_5313.jpg", "moTa": "Thuyền nan trên sông ở Tràng An"},
-      {"tacGia": "Jakub Hałun", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Trang_An_Landscape_Complex,_Ninh_Binh_Province,_Vietnam,_20240202_1447_5310.jpg", "moTa": "Núi đá vôi ở quần thể Tràng An"}
+      {"tacGia": "@hson", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/38093102/", "moTa": "Ngôi đình giữa hồ và núi đá vôi ở Ninh Bình"},
+      {"tacGia": "Thanhhoa Tran", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/1621248/", "moTa": "Bến thuyền ở Tràng An nhìn từ trên cao"}
     ],
     "nguoiDang": "Thanh Hà"
   },
@@ -127,8 +127,8 @@
     "muaDep": [4, 5, 6, 7, 8],
     "anh": ["images/tours/cat-ba-3n2d-1.webp", "images/tours/cat-ba-3n2d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Jakub Hałun", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:View_of_the_sea_from_Cannon_Fort_Park_on_Cat_Ba_Island,_Vietnam,_20240130_1601_4441.jpg", "moTa": "Biển và núi nhìn từ pháo đài Cát Bà"},
-      {"tacGia": "Jakub Hałun", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Fisherman_boat_near_Cat_Ba_Island,_Vietnam,_20240131_1434_4709.jpg", "moTa": "Thuyền đánh cá gần đảo Cát Bà"}
+      {"tacGia": "Binh Ho Image", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/1018475/", "moTa": "Làng chài nổi ở Cát Bà nhìn từ trên cao"},
+      {"tacGia": "Quang Nguyen Vinh", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/6876803/", "moTa": "Đảo đá bên mặt vịnh ở Cát Bà"}
     ],
     "nguoiDang": "Thanh Hà"
   },

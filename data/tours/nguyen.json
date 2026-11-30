@@ -28,8 +28,8 @@
     "muaDep": [1, 2, 3, 4],
     "anh": ["images/tours/hue-3n2d-1.webp", "images/tours/hue-3n2d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Supanut Arunoprayote", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Gate_in_Imperial_City,_Hu%E1%BA%BF_(III).jpg", "moTa": "Một cổng trong Hoàng thành Huế"},
-      {"tacGia": "Vyacheslav Argenberg", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Vietnam,_Hue,_Imperial_City_of_Hue,_Moat.jpg", "moTa": "Hào nước quanh Hoàng thành Huế"}
+      {"tacGia": "@triduhi-youtuber", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/27418881/", "moTa": "Ngọ Môn, cổng chính vào Đại Nội Huế"},
+      {"tacGia": "@triduhi-youtuber", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/27418870/", "moTa": "Kỳ Đài và lá cờ trên kinh thành Huế"}
     ],
     "nguoiDang": "Khánh Nguyên"
   },
@@ -62,8 +62,8 @@
     "muaDep": [3, 4, 5, 6, 7, 8],
     "anh": ["images/tours/da-nang-3n2d-1.webp", "images/tours/da-nang-3n2d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Kuroczynski", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Da_Nang_Dragon_Bridge_2020_IMG_4019.jpg", "moTa": "Cầu Rồng bắc qua sông Hàn, Đà Nẵng"},
-      {"tacGia": "Person-with-No Name", "giayPhep": "CC BY 2.0", "link": "https://commons.wikimedia.org/wiki/File:%C4%90%C3%A0_N%E1%BA%B5ng_Dragon_Bridge.jpg", "moTa": "Sông Hàn và trung tâm Đà Nẵng"}
+      {"tacGia": "Nguyen Hoang", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/34250771/", "moTa": "Bán đảo Sơn Trà và thành phố Đà Nẵng lúc hoàng hôn"},
+      {"tacGia": "Giang Nguyen", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/34373624/", "moTa": "Cầu Rồng và sông Hàn nhìn từ trên cao"}
     ],
     "nguoiDang": "Khánh Nguyên"
   },
@@ -95,8 +95,8 @@
     "muaDep": [2, 3, 4, 5],
     "anh": ["images/tours/hoi-an-2n1d-1.webp", "images/tours/hoi-an-2n1d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Steffen Schmitz", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-06.jpg", "moTa": "Dãy nhà tường vàng ở phố cổ Hội An"},
-      {"tacGia": "Steffen Schmitz", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-10.jpg", "moTa": "Con phố treo đèn lồng ở Hội An"}
+      {"tacGia": "@tuanminhdigi", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/20605047/", "moTa": "Dãy nhà tường vàng ở phố cổ Hội An"},
+      {"tacGia": "@kashvishah", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/38116997/", "moTa": "Cửa hàng đèn lồng dưới giàn hoa giấy ở Hội An"}
     ],
     "nguoiDang": "Khánh Nguyên"
   },
@@ -128,8 +128,8 @@
     "muaDep": [3, 4, 5, 6, 7, 8],
     "anh": ["images/tours/phong-nha-2n1d-1.webp", "images/tours/phong-nha-2n1d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Tycho", "giayPhep": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:Phong_Nha-Ke_Bang_cave3.jpg", "moTa": "Lòng hang động ở Phong Nha - Kẻ Bàng"},
-      {"tacGia": "Andre Hospers", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Dong_Hoi_Phong_Nha_grotten_(68776).jpg", "moTa": "Thuyền chở khách vào động Phong Nha"}
+      {"tacGia": "Quang Nguyen Vinh", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/2131950/", "moTa": "Thuyền chở khách vào hang động ở Phong Nha"},
+      {"tacGia": "Tác giả trên Pexels", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/4732409/", "moTa": "Nhũ đá trong hang động ở Phong Nha - Kẻ Bàng"}
     ],
     "nguoiDang": "Khánh Nguyên"
   },
@@ -162,8 +162,8 @@
     "muaDep": [3, 4, 5, 6, 7, 8],
     "anh": ["images/tours/quy-nhon-3n2d-1.webp", "images/tours/quy-nhon-3n2d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Lê Hồ Bắc", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Ky_Co_beach,_Quy_Nhon_city,_Binh_Dinh_province,_Vietnam.jpg", "moTa": "Bãi Kỳ Co nhìn từ trên cao"},
-      {"tacGia": "Lê Hồ Bắc", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Queen%27s_beach,_Quy_Nhon_city,_Binh_Dinh_province,_Vietnam.jpg", "moTa": "Bãi Trứng ở Quy Nhơn lúc hoàng hôn"}
+      {"tacGia": "@daothan", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/13415305/", "moTa": "Con đường ven biển xanh ngọc ở Quy Nhơn"},
+      {"tacGia": "@quangvinh", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/35468807/", "moTa": "Làng chài bên vịnh ở Quy Nhơn"}
     ],
     "nguoiDang": "Khánh Nguyên"
   }

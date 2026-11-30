@@ -28,8 +28,8 @@
     "muaDep": [1, 2, 3, 11, 12],
     "anh": ["images/tours/da-lat-3n2d-1.webp", "images/tours/da-lat-3n2d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "P. Hughes", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Da_Lat_-_Xuan_Huong_Lake.jpg", "moTa": "Hồ Xuân Hương, Đà Lạt"},
-      {"tacGia": "Hmoong", "giayPhep": "CC BY 2.0", "link": "https://commons.wikimedia.org/wiki/File:Doi_che_Cau_Dat.jpg", "moTa": "Đồi chè Cầu Đất, Đà Lạt"}
+      {"tacGia": "@dongdilac", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/30317702/", "moTa": "Nắng sớm xuyên qua sương trên rừng thông Đà Lạt"},
+      {"tacGia": "@nguyndoanfoto", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/30979900/", "moTa": "Hàng thông trên đồi ở Đà Lạt"}
     ],
     "nguoiDang": "Nhật Phi"
   },
@@ -62,8 +62,8 @@
     "muaDep": [2, 3, 4, 5, 6, 7, 8],
     "anh": ["images/tours/nha-trang-3n2d-1.webp", "images/tours/nha-trang-3n2d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Makarenko Sasha", "giayPhep": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:Th%C3%A1p_B%C3%A0_PONAGAR_-_panoramio.jpg", "moTa": "Tháp Bà Ponagar, Nha Trang"},
-      {"tacGia": "Christophe95", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Nha_Trang_Beach_10.jpg", "moTa": "Bãi biển Nha Trang lúc chiều tà"}
+      {"tacGia": "@lethangmr", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/8100035/", "moTa": "Bờ biển và thành phố Nha Trang nhìn từ trên cao"},
+      {"tacGia": "Tong Quan", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/31141965/", "moTa": "Thuyền đánh cá trước dãy cao ốc Nha Trang lúc chiều"}
     ],
     "nguoiDang": "Nhật Phi"
   },
@@ -95,8 +95,8 @@
     "muaDep": [1, 2, 3, 4, 11, 12],
     "anh": ["images/tours/mui-ne-2n1d-1.webp", "images/tours/mui-ne-2n1d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Vyacheslav Argenberg", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Vietnam,_Mui_Ne_sand_dune.jpg", "moTa": "Đồi cát ở Mũi Né"},
-      {"tacGia": "Vyacheslav Argenberg", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:Vietnam,_Mui_Ne_sand_dunes,_trees_on_the_sand.jpg", "moTa": "Cây xanh trên đồi cát Mũi Né"}
+      {"tacGia": "Quang Nguyen Vinh", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/2155754/", "moTa": "Người đi bộ trên đồi cát ở Mũi Né"},
+      {"tacGia": "Quang Nguyen Vinh", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/8259999/", "moTa": "Thúng chai nhiều màu ở làng chài Mũi Né"}
     ],
     "nguoiDang": "Nhật Phi"
   },
@@ -129,8 +129,8 @@
     "muaDep": [1, 2, 3, 11, 12],
     "anh": ["images/tours/buon-ma-thuot-3n2d-1.webp", "images/tours/buon-ma-thuot-3n2d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Sketyl", "giayPhep": "CC BY 2.0", "link": "https://commons.wikimedia.org/wiki/File:Dray_Nur_Waterfall_(49483462012).jpg", "moTa": "Thác Dray Nur, Đắk Lắk"},
-      {"tacGia": "Y Kpia Mlo", "giayPhep": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:Dray_nur_waterfall.jpg", "moTa": "Thác Dray Nur mùa nước"}
+      {"tacGia": "Quang Nguyen Vinh", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/6872686/", "moTa": "Thác nước giữa núi rừng Đắk Lắk"},
+      {"tacGia": "Long Ba Mui", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/21046963/", "moTa": "Chùm cà phê xanh trên cành"}
     ],
     "nguoiDang": "Nhật Phi"
   },
@@ -162,8 +162,8 @@
     "muaDep": [1, 2, 3, 4, 11, 12],
     "anh": ["images/tours/mang-den-2n1d-1.webp", "images/tours/mang-den-2n1d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Trile Media", "giayPhep": "CC BY 3.0", "link": "https://commons.wikimedia.org/wiki/File:Th%E1%BB%8B_tr%E1%BA%A5n_M%C4%83ng_%C4%90en.jpg", "moTa": "Thị trấn Măng Đen"},
-      {"tacGia": "Weendang", "giayPhep": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:Pa_S%C4%A9_Waterfall,_Mang_Den_Vietnam.jpg", "moTa": "Thác Pa Sỹ ở Măng Đen"}
+      {"tacGia": "Quang Nguyen Vinh", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/14020879/", "moTa": "Thác nước giữa rừng Măng Đen nhìn từ trên cao"},
+      {"tacGia": "Tác giả trên Pexels", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/36943977/", "moTa": "Rừng cây xanh ở Măng Đen"}
     ],
     "nguoiDang": "Nhật Phi"
   }

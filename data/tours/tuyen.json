@@ -27,7 +27,7 @@
     "muaDep": [1, 2, 3, 4, 12],
     "anh": ["images/tours/tp-hcm-2n1d-1.webp", "images/tours/tp-hcm-2n1d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Lê Đức Khánh", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/34230016/", "moTa": "Dinh Độc Lập và đài phun nước trước dinh"},
+      {"tacGia": "Tác giả trên Pexels", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/34230016/", "moTa": "Dinh Độc Lập và đài phun nước trước dinh"},
       {"tacGia": "Felix Schickel", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/33101042/", "moTa": "Tòa tháp Landmark 81 và các cao ốc lúc hoàng hôn"}
     ],
     "nguoiDang": "Bùi Tuyển"
@@ -60,8 +60,8 @@
     "muaDep": [9, 10, 11, 12],
     "anh": ["images/tours/can-tho-2n1d-1.webp", "images/tours/can-tho-2n1d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Christophe95", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Cai_Rang_Floating_Market_3.jpg", "moTa": "Ghe hàng ở chợ nổi Cái Răng, Cần Thơ"},
-      {"tacGia": "Christophe95", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Cai_Rang_Floating_Market_1.jpg", "moTa": "Đi thuyền trong chợ nổi Cái Răng"}
+      {"tacGia": "Quang Nguyen Vinh", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/2134829/", "moTa": "Ghe thuyền họp chợ nổi ở Cần Thơ"},
+      {"tacGia": "Tran Le Tuan", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/9690987/", "moTa": "Ghe bán nông sản trên chợ nổi Cần Thơ"}
     ],
     "nguoiDang": "Bùi Tuyển"
   },
@@ -95,8 +95,8 @@
     "muaDep": [1, 2, 3, 4, 11, 12],
     "anh": ["images/tours/phu-quoc-4n3d-1.webp", "images/tours/phu-quoc-4n3d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Elmschrat", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Phu_Quoc_beach_01.jpg", "moTa": "Bãi biển Phú Quốc"},
-      {"tacGia": "Elmschrat", "giayPhep": "CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:2_Phu_Quoc_beach.jpg", "moTa": "Biển xanh ở Phú Quốc"}
+      {"tacGia": "@minhle17vn", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/746756/", "moTa": "Dinh Cậu trên mỏm đá ven biển Phú Quốc"},
+      {"tacGia": "@thejourneyofframes", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/31636647/", "moTa": "Hoàng hôn trên biển Phú Quốc"}
     ],
     "nguoiDang": "Bùi Tuyển"
   },
@@ -129,8 +129,8 @@
     "muaDep": [3, 4, 5, 6, 7, 8, 9],
     "anh": ["images/tours/con-dao-3n2d-1.webp", "images/tours/con-dao-3n2d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "Terminalwlyonline", "giayPhep": "CC BY 4.0", "link": "https://commons.wikimedia.org/wiki/File:M%C5%A9i_C%C3%A1_M%E1%BA%ADp_(ph%C3%ADa_nh%C3%ACn_ra_H%C3%B2n_B%C3%A0)_-_C%C3%B4n_%C4%90%E1%BA%A3o.jpg", "moTa": "Mũi Cá Mập nhìn ra Hòn Bà, Côn Đảo"},
-      {"tacGia": "Tycho", "giayPhep": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:C%C3%B4n_%C4%90%E1%BA%A3o_National_Park.jpg", "moTa": "Rừng ven biển ở Vườn quốc gia Côn Đảo"}
+      {"tacGia": "Quang Nguyen Vinh", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/11331487/", "moTa": "Bãi biển hoang sơ dưới chân núi ở Côn Đảo"},
+      {"tacGia": "Quang Nguyen Vinh", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/11331383/", "moTa": "Bãi đá ven biển Côn Đảo dưới trời xanh"}
     ],
     "nguoiDang": "Bùi Tuyển"
   },
@@ -162,8 +162,8 @@
     "muaDep": [1, 2, 3, 4, 11, 12],
     "anh": ["images/tours/vung-tau-2n1d-1.webp", "images/tours/vung-tau-2n1d-2.webp"],
     "nguonAnh": [
-      {"tacGia": "BrightRaven", "giayPhep": "CC BY 3.0", "link": "https://commons.wikimedia.org/wiki/File:Vung_Tau_Cap_Saint-Jacques.JPG", "moTa": "Bờ biển Vũng Tàu nhìn từ trên cao"},
-      {"tacGia": "Chris Phan", "giayPhep": "CC BY-SA 2.0", "link": "https://commons.wikimedia.org/wiki/File:Statue_of_Jesus_in_Vung_Tau.jpg", "moTa": "Tượng Chúa Kitô Vua trên núi Nhỏ, Vũng Tàu"}
+      {"tacGia": "Uyen Mai", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/38072169/", "moTa": "Thuyền đánh cá neo dưới chân núi ở Vũng Tàu"},
+      {"tacGia": "@quantranphotography", "giayPhep": "Pexels License", "link": "https://www.pexels.com/photo/27941529/", "moTa": "Con đường ven biển treo cờ ở Vũng Tàu"}
     ],
     "nguoiDang": "Bùi Tuyển"
   }
